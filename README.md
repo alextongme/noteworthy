@@ -1,13 +1,15 @@
 # noteworthy
 ## Live Demo
-[noteworthy](http://note-worthy.herokuapp.com)
+**https://noteworthy-zmkd.onrender.com**
+
+Click **DEMO** on the login form to sign in as the demo user, with sample notes, notebooks and tags. It runs on Render's free plan, so the first load after a quiet spell takes about half a minute while the server wakes up. Best on a desktop browser.
 
 ## Introduction
 ### Notes worthy for any moment.
 - noteworthy originally started as a clone of the popular note taking app, [Evernote](https://www.evernote.com), but quickly became its own unique app. Influenced by design aspects from Mattia Astorino's Material theme and functional aspects from Evernote's note taking editor, noteworthy is a new note editor designed to make your daily note taking activities a simple and visually pleasant experience. Document your thoughts and your life, with noteworthy.
 
 <p align="center">
-	<img width="800" src="https://github.com/tongsalex/noteworthy/blob/master/app/assets/images/readme_images/home.png?raw=true"/>
+	<img width="800" src="https://github.com/alextongme/noteworthy/blob/f65d07b408232076691fc7e4df7a5a630a4377b0/app/assets/images/readme_images/home.png?raw=true"/>
 </p>
 
 ## Initial Implementation Timeline
@@ -48,12 +50,14 @@
 - Redux
 
 ### Backend
-- Ruby on Rails
+- Node.js and Express
 - PostgreSQL
-- Bcrypt (Authentication)
+- Passport with JSON Web Tokens, and bcrypt for passwords
+
+The backend was first written in Ruby on Rails and later rebuilt in Node.js and Express.
 
 ### Hosting
-- Heroku
+- Render
 
 ## Getting Started
 1. **Clone the repository:**
@@ -67,24 +71,24 @@
     ```bash
     cd noteworthy
     npm install
-    bundle install
     ```
 
-3. **Create and setup the database:**
+3. **Create a PostgreSQL database, then set two environment variables:** `DATABASE_URL` (its connection string) and `JWT_SECRET` (any long random string).
+
+4. **Create the tables and the demo data:**
 
     ```bash
-    rails db:create
-    rails db:migrate
+    psql "$DATABASE_URL" -f server/database.sql
     ```
 
-4. **Start the Rails server and webpack-dev-server:**
+5. **Build the front end and start the server:**
 
     ```bash
-    bundle exec rails server
-    npm start
+    npm run build
+    PORT=3000 npm start
     ```
 
-5. **Visit [http://localhost:3000](http://localhost:3000) in your browser.**
+6. **Visit [http://localhost:3000](http://localhost:3000) in your browser.**
 
 ## Future Improvements
 ### Write Unit Tests
@@ -99,13 +103,13 @@
 ### Dark mode
 - Easily switch between light and dark modes on the note editor, through the sidebar button, if your eyes need a rest or your writing creativity needs a bright boost. <br></br>
 <p align="center">
-	<img width="800" src="https://github.com/tongsalex/noteworthy/blob/master/app/assets/images/readme_images/darkMode.gif?raw=true" />
+	<img width="800" src="https://github.com/alextongme/noteworthy/blob/f65d07b408232076691fc7e4df7a5a630a4377b0/app/assets/images/readme_images/darkMode.gif?raw=true" />
 </p>
 
 ### Organize by Tags
 - Currently tags are only implemented on the demo login, and only existing tags and their corresponding notes can be viewed. <br></br>
 <p align="center">
-	<img width="800" src="https://github.com/tongsalex/noteworthy/blob/master/app/assets/images/readme_images/tags.gif?raw=true" />
+	<img width="800" src="https://github.com/alextongme/noteworthy/blob/f65d07b408232076691fc7e4df7a5a630a4377b0/app/assets/images/readme_images/tags.gif?raw=true" />
 </p>
 
 ### Convert Notebook Menu to Match Tag Menu Styling
@@ -116,28 +120,28 @@
 
 ## Screenshots
 <p align="center">
-	<img width="800" src="https://github.com/tongsalex/noteworthy/blob/master/app/assets/images/readme_images/userAuth.gif?raw=true"/>
+	<img width="800" src="https://github.com/alextongme/noteworthy/blob/f65d07b408232076691fc7e4df7a5a630a4377b0/app/assets/images/readme_images/userAuth.gif?raw=true"/>
 </p>
 <p align="center">
-	<img width="800" src="https://github.com/tongsalex/noteworthy/blob/master/app/assets/images/readme_images/logout.gif?raw=true" />
+	<img width="800" src="https://github.com/alextongme/noteworthy/blob/f65d07b408232076691fc7e4df7a5a630a4377b0/app/assets/images/readme_images/logout.gif?raw=true" />
 </p>
 <p align="center">
-	<img width="800" src="https://github.com/tongsalex/noteworthy/blob/master/app/assets/images/readme_images/loginSplash.png?raw=true" />
+	<img width="800" src="https://github.com/alextongme/noteworthy/blob/f65d07b408232076691fc7e4df7a5a630a4377b0/app/assets/images/readme_images/loginSplash.png?raw=true" />
 </p>
 <p align="center">
-	<img width="800" src="https://github.com/tongsalex/noteworthy/blob/master/app/assets/images/readme_images/videosInEditor.gif?raw=true" />
+	<img width="800" src="https://github.com/alextongme/noteworthy/blob/f65d07b408232076691fc7e4df7a5a630a4377b0/app/assets/images/readme_images/videosInEditor.gif?raw=true" />
 </p>
 <p align="center">
-	<img width="800" src="https://github.com/tongsalex/noteworthy/blob/master/app/assets/images/readme_images/makeNoteInSpecificNB.gif?raw=true" />
+	<img width="800" src="https://github.com/alextongme/noteworthy/blob/f65d07b408232076691fc7e4df7a5a630a4377b0/app/assets/images/readme_images/makeNoteInSpecificNB.gif?raw=true" />
 </p>
 <p align="center">
-	<img width="800" src="https://github.com/tongsalex/noteworthy/blob/master/app/assets/images/readme_images/expandNb.gif?raw=true" />
+	<img width="800" src="https://github.com/alextongme/noteworthy/blob/f65d07b408232076691fc7e4df7a5a630a4377b0/app/assets/images/readme_images/expandNb.gif?raw=true" />
 </p>
 <p align="center">
-	<img width="800" src="https://github.com/tongsalex/noteworthy/blob/master/app/assets/images/readme_images/renameNb.gif?raw=true" />
+	<img width="800" src="https://github.com/alextongme/noteworthy/blob/f65d07b408232076691fc7e4df7a5a630a4377b0/app/assets/images/readme_images/renameNb.gif?raw=true" />
 </p>
 <p align="center">
-	<img width="800" src="https://github.com/tongsalex/noteworthy/blob/master/app/assets/images/readme_images/noNotebooks.gif?raw=true" />
+	<img width="800" src="https://github.com/alextongme/noteworthy/blob/f65d07b408232076691fc7e4df7a5a630a4377b0/app/assets/images/readme_images/noNotebooks.gif?raw=true" />
 </p>
 
 ## Contributing
