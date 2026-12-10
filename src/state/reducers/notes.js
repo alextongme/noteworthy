@@ -9,8 +9,25 @@ import {
 } from "../actions/notebook";
 
 import {
-    RECEIVE_TAG
+    RECEIVE_TAG,
+    REMOVE_TAG
 } from "../actions/tag";
+
+// Gives every note in the store the right copy of one tag: added where
+// tag.note_ids lists the note, dropped everywhere else. Notes that do not
+// change keep the same object, so React only redraws the ones that did.
+function syncTag(notes, tag, noteIdsWithTag) {
+    const nextNotes = Object.assign({}, notes);
+    Object.values(notes).forEach((note) => {
+        const others = note.tags.filter((t) => t.id !== tag.id);
+        const hasTag = noteIdsWithTag.includes(note.id);
+        if (!hasTag && others.length === note.tags.length) return;
+        nextNotes[note.id] = Object.assign({}, note, {
+            tags: hasTag ? others.concat(tag) : others
+        });
+    });
+    return nextNotes;
+}
 
 export default (prevState = {}, action) => {
     Object.freeze(prevState);
@@ -44,12 +61,14 @@ export default (prevState = {}, action) => {
             })
             return nextState;
         
-        // when a new tag is added, the note should also update itself with the corresponding tag in its array of "tags"
+        // a tag was added to or taken off a note: the server sends the tag
+        // with the ids of every note that still has it
         case RECEIVE_TAG:
-            action.tag.note_ids.forEach((noteId) => {
-                nextState[noteId].tags.push(action.tag)
-            })
-            return nextState;
+            return syncTag(prevState, action.tag, action.tag.note_ids);
+
+        // a tag was deleted outright: no note has it any more
+        case REMOVE_TAG:
+            return syncTag(prevState, action.tag, []);
 
         default:
             return prevState;

@@ -149,7 +149,11 @@ $drac-yellow: #f1fa8c;
     .noteEditor__button { filter: invert(0.7); }
 
     .noteEditor__link--tags { background: $drac-pink; color: $drac-bg; }
-    .noteEditor__tags--icon:hover { color: $drac-red; }
+    .noteEditor__tags--remove:hover,
+    .noteEditor__tags--remove:focus-visible { color: $drac-red; background: $drac-bg; }
+    .noteEditor__tags--label { color: $drac-comment; }
+    .noteEditor__form--input { color: $drac-fg; }
+    .noteEditor__form--input::placeholder { color: $drac-comment; }
 
     // ── Notebooks view ──
     .notebooks {

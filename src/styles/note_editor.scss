@@ -16,7 +16,7 @@ $radius-sm: 6px;
 .noteEditor {
     grid-row: 1 / 2;
     grid-column: 3 / 4;
-    grid-template-rows: 56px 64px 1fr 48px;
+    grid-template-rows: 56px 64px minmax(0, 1fr) auto 48px;
     display: grid;
     padding: 24px 40px;
     background: $bg-white;
@@ -154,43 +154,35 @@ $radius-sm: 6px;
     width: auto !important;
 }
 
-// Tags section
+// Tags row
 .noteEditor__tags {
-    width: 100%;
+    grid-row: 4 / 5;
     display: flex;
-    justify-content: center;
-}
-
-.noteEditor__form--tag {
-    width: 30%;
-    display: flex;
-    justify-content: center;
-}
-
-.noteEditor__form--input {
-    margin-top: 12px;
-    width: 80%;
-    height: 40px;
-}
-
-.noteEditor__tags--rightSection {
-    margin-top: 12px;
-    width: 70%;
-    overflow-x: auto;
-    height: 48px;
-    display: flex;
-    gap: 8px;
+    flex-wrap: wrap;
     align-items: center;
+    gap: 8px;
+    padding: 8px 0;
 }
 
-.noteEditor__tags--icon:hover {
-    color: $accent-danger;
+.noteEditor__tags--label {
+    font-size: 13px;
+    color: $text-light;
+}
+
+.noteEditor__tags--list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
 }
 
 .noteEditor__link--tags {
-    display: inline-block;
-    padding: 6px 14px;
-    margin-right: 4px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 6px 4px 12px;
     background: $accent-primary;
     color: white;
     border-radius: 20px;
@@ -200,9 +192,52 @@ $radius-sm: 6px;
     font-family: $font-sans;
 }
 
+.noteEditor__tags--remove {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    color: inherit;
+    font-size: 10px;
+    cursor: pointer;
+    opacity: 0.7;
+
+    &:hover,
+    &:focus-visible {
+        opacity: 1;
+        color: $accent-danger;
+        background: $bg-white;
+    }
+}
+
+.noteEditor__form--tag {
+    flex: 1 1 120px;
+    max-width: 200px;
+}
+
+.noteEditor__form--input {
+    width: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-family: $font-sans;
+    font-size: 13px;
+    color: $text-dark;
+    padding: 4px 2px;
+
+    &::placeholder {
+        color: $text-light;
+    }
+}
+
 // Footer
 .noteEditor__footer {
-    grid-row: 4 / 5;
+    grid-row: 5 / 6;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -267,20 +302,12 @@ em {
 // ============================================
 @media (max-width: 900px) {
     .noteEditor {
-        grid-template-rows: 48px 56px minmax(0, 1fr) 44px;
+        grid-template-rows: 48px 56px minmax(0, 1fr) auto 44px;
         padding: 4px 16px 8px;
     }
 
     .noteEditor__input--title {
         font-size: 22px;
-    }
-
-    .noteEditor__tags--rightSection {
-        width: 100%;
-    }
-
-    .noteEditor__form--tag {
-        width: 50%;
     }
 
     .noteEditor__header--right {

@@ -1,6 +1,7 @@
 import React from "react";
 import ReactQuill from 'react-quill';
 import {NavLink} from 'react-router-dom';
+import NoteTags from './NoteTags';
 
 // How long typing has to pause before the note saves.
 const SAVE_DELAY_MS = 1000;
@@ -14,7 +15,6 @@ class NoteEditor extends React.Component {
             id,
             title,
             body,
-            name: "",
             length: 0
         };
         // What the server has, so a save goes out only when something changed.
@@ -30,7 +30,8 @@ class NoteEditor extends React.Component {
         this.save = this.save.bind(this);
         this.hideToolbarAndSave = this.hideToolbarAndSave.bind(this);
         this.trash = this.trash.bind(this);
-        this.handleTagSubmit = this.handleTagSubmit.bind(this);
+        this.addTag = this.addTag.bind(this);
+        this.removeTag = this.removeTag.bind(this);
     }
 
     handleChange(field) {
@@ -95,29 +96,18 @@ class NoteEditor extends React.Component {
         this.save();
     }
 
-    componentDidUpdate(prevProps, prevState) {
-        if(this.props.note.tags !== prevProps.note.tags) {
-            this.props.fetchNotes();
-        }
-    }
-
     trash() {
         this.deleted = true;
         clearTimeout(this.saveTimer);
         this.props.deleteNote(this.props.note.id).then(() => (this.props.history.push('/main/notes') ) );
     }
 
-    handleTagSubmit(event) {
-        event.preventDefault();
-        let tempTag = {
-            name: this.state.name,
-            note_id: this.props.noteId
-        };
-        const tag = Object.assign({}, tempTag);
-        this.props.createTag(tag);
-        this.setState({
-            name: ""
-        })
+    addTag(name) {
+        this.props.createTag({ name, note_id: this.props.note.id });
+    }
+
+    removeTag(tag) {
+        this.props.deleteNoteTag({ id: tag.id, note_id: this.props.note.id });
     }
 
     // *************************** AIRBNB CODING SAMPLE - END ***************************
@@ -188,6 +178,10 @@ class NoteEditor extends React.Component {
                         modules={modules}
                         formats={formats} />
                 </div>
+                <NoteTags
+                    tags={this.props.note.tags}
+                    onAdd={this.addTag}
+                    onRemove={this.removeTag} />
                 <section className="noteEditor__footer">
                     <h3 className="universal__h3 footer__characterLength">
                     {this.state.length} / ∞</h3>
