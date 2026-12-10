@@ -1,0 +1,446 @@
+// ============================================
+// SAVANNA: the lion's surroundings
+//
+// Decoration only. Nothing here takes a click or is read by a screen reader.
+// Shapes are flat fills in two tones of the panel behind them, so they sit
+// in the background; only the sun, moon and mane shards carry colour.
+//
+// Motion: everything is drawn in its resting place first, and the animations
+// are added inside prefers-reduced-motion: no-preference. At most one thing
+// loops in each panel.
+// ============================================
+$mane-red: #EC1C24;
+$mane-crimson: #C1272D;
+$mane-wine: #7A1F2B;
+$mane-orange: #F15A24;
+$mane-amber: #F7931E;
+$mane-gold: #FBB03B;
+$mane-yellow: #FCD20A;
+$sun-gold: #F5B625;
+$cream: #FDF6E4;
+
+// Panels that hold a savanna. isolation makes the z-index: -1 strip sit over
+// the panel's own background and under everything else in it.
+.home__content--first,
+.home__content--second,
+.home__content--third,
+.home__content--fourth,
+.notesIntro,
+.notebooksIntro {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+}
+
+.savanna {
+    --sav-far: #2e3d45;
+    --sav-near: #1b2529;
+    --sav-sun: #{$sun-gold};
+    --sav-star: #{$cream};
+
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.home__content--second .savanna {
+    --sav-far: #223539;
+    --sav-near: #111b1e;
+    --sav-sun: #{$mane-orange};
+}
+
+.home__content--third .savanna {
+    --sav-far: #27483f;
+    --sav-near: #142823;
+}
+
+.home__content--fourth .savanna {
+    --sav-far: #37294b;
+    --sav-near: #1c1428;
+}
+
+// The drawing is 1440 by 160. Height follows width so the treetops are never
+// cut off; under about 900px wide the sides are cropped instead.
+.savanna__land {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 11.2vw;
+    min-height: 100px;
+    overflow: visible;
+}
+
+.savanna--narrow .savanna__land {
+    height: 12.4vw;
+    min-height: 120px;
+}
+
+.savanna__far { fill: var(--sav-far); }
+.savanna__near { fill: var(--sav-near); }
+.savanna__grass { fill: var(--sav-near); }
+.savanna__sun { fill: var(--sav-sun); }
+.savanna__glow { fill: var(--sav-sun); opacity: 0.07; }
+
+.savanna--sunset .savanna__sunGroup {
+    transform: translateY(20px);
+}
+
+// ── Sky: stars and moon ──
+.savanna__sky {
+    position: absolute;
+    inset: 0 0 24% 0;
+}
+
+.savanna__star {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: var(--sav-star);
+    transform: rotate(45deg);
+    opacity: 0.55;
+}
+
+// left, top, size, twinkle seconds. Kept to the side gutters and the band
+// under the navbar, clear of the panel's text. Dusk shows the first five.
+$stars: (
+    (3%, 20%, 4px, 4.2s),
+    (95%, 17%, 3px, 5.6s),
+    (41%, 12%, 5px, 3.8s),
+    (97%, 54%, 3px, 6.1s),
+    (5.5%, 62%, 4px, 4.9s),
+    (27%, 14.5%, 3px, 5.2s),
+    (58%, 13%, 4px, 4.4s),
+    (73%, 15%, 5px, 6.4s),
+    (2%, 90%, 3px, 3.6s),
+    (94.5%, 82%, 4px, 5.8s),
+    (66%, 11%, 3px, 4.6s),
+    (6%, 40%, 3px, 5.1s)
+);
+
+@for $i from 1 through length($stars) {
+    $star: nth($stars, $i);
+
+    .savanna__star:nth-child(#{$i}) {
+        left: nth($star, 1);
+        top: nth($star, 2);
+        width: nth($star, 3);
+        height: nth($star, 3);
+        animation-duration: nth($star, 4);
+        animation-delay: nth($star, 4) * -0.37 * $i;
+    }
+}
+
+.savanna__moon {
+    position: absolute;
+    top: 20%;
+    right: 11%;
+    width: clamp(34px, 3.6vw, 52px);
+    fill: var(--sav-star);
+    opacity: 0.9;
+    transform: rotate(-18deg);
+}
+
+// ── Birds ──
+// Parked two thirds of the way across unless motion is allowed.
+.savanna__flock {
+    position: absolute;
+    top: 13%;
+    left: 64%;
+    width: 86px;
+    height: 44px;
+    color: var(--sav-star);
+    opacity: 0.28;
+}
+
+.savanna__bird {
+    position: absolute;
+    width: 22px;
+    fill: currentColor;
+    transform-origin: 50% 70%;
+
+    &:nth-child(1) { left: 0; top: 14px; }
+    &:nth-child(2) { left: 30px; top: 0; width: 26px; }
+    &:nth-child(3) { left: 62px; top: 22px; width: 18px; }
+}
+
+// ── Mane shards (hero) ──
+.maneShards {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.maneShards__shard {
+    position: absolute;
+    opacity: 0;
+}
+
+// left, top, size, colour, drift x, drift y, turn, seconds, shape.
+// They start along the top edge of the mane and lift off into the sky above
+// it; over the mane itself they would not show.
+$shards: (
+    (22%, 9%, 20px, $mane-red, 70px, -90px, 140deg, 13s, polygon(0 100%, 60% 0, 100% 80%)),
+    (40%, 6%, 14px, $mane-orange, 90px, -70px, -120deg, 11s, polygon(0 20%, 100% 0, 40% 100%)),
+    (55%, 4%, 16px, $mane-gold, 110px, -80px, 200deg, 14s, polygon(10% 0, 100% 50%, 0 100%)),
+    (68%, 5%, 24px, $mane-crimson, 120px, -75px, 90deg, 15s, polygon(0 100%, 60% 0, 100% 80%)),
+    (80%, 9%, 16px, $mane-red, 100px, -95px, -160deg, 12s, polygon(0 20%, 100% 0, 40% 100%)),
+    (90%, 13%, 12px, $mane-yellow, 80px, -100px, 180deg, 10s, polygon(10% 0, 100% 50%, 0 100%)),
+    (30%, 11%, 18px, $mane-wine, 60px, -105px, 110deg, 16s, polygon(0 100%, 60% 0, 100% 80%)),
+    (62%, 8%, 13px, $mane-amber, 130px, -60px, -90deg, 13s, polygon(0 20%, 100% 0, 40% 100%)),
+    (48%, 10%, 10px, $mane-red, 50px, -110px, 240deg, 12s, polygon(10% 0, 100% 50%, 0 100%))
+);
+
+
+@for $i from 1 through length($shards) {
+    $shard: nth($shards, $i);
+
+    .maneShards__shard:nth-child(#{$i}) {
+        --dx: #{nth($shard, 5)};
+        --dy: #{nth($shard, 6)};
+        --turn: #{nth($shard, 7)};
+
+        left: nth($shard, 1);
+        top: nth($shard, 2);
+        width: nth($shard, 3);
+        height: nth($shard, 3);
+        background: nth($shard, 4);
+        clip-path: nth($shard, 9);
+        animation-duration: nth($shard, 8);
+        animation-delay: nth($shard, 8) * -0.11 * $i;
+    }
+}
+
+// ── Paw prints ──
+.paw {
+    display: block;
+    width: 100%;
+    fill: currentColor;
+}
+
+.pawTrail {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+// Toes point the way the lion is walking: to the right. Left and right feet
+// land either side of the line.
+.pawTrail__step {
+    display: block;
+    width: 16px;
+    transform: translateY(-4px) rotate(84deg);
+
+    &:nth-child(even) {
+        transform: translateY(4px) rotate(96deg);
+    }
+}
+
+.pawTrail--whenSeen .pawTrail__step {
+    opacity: 0.5;
+}
+
+// How it works: one line of tracks under the four steps.
+.home__fourthDiv__trail {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    margin-top: 8px;
+    padding: 0 6%;
+    box-sizing: border-box;
+    color: $sun-gold;
+
+    .pawTrail__step {
+        width: clamp(15px, 1.6vw, 22px);
+    }
+}
+
+// DEMO, while the server wakes.
+.sessionForm__button--demo .pawTrail {
+    gap: 5px;
+    margin-left: 4px;
+
+    .pawTrail__step {
+        width: 11px;
+    }
+}
+
+// The empty note list.
+.notesNav__paw {
+    width: 34px;
+    margin: 0 auto 14px;
+    opacity: 0.28;
+    transform: rotate(-14deg);
+}
+
+// "Saved", stamped with a print.
+.noteEditor__saveStatus--saved::before {
+    content: '';
+    display: inline-block;
+    width: 11px;
+    height: 11px;
+    margin-right: 5px;
+    vertical-align: -1px;
+    background: currentColor;
+    transform: rotate(-12deg);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 14.5c-5 0-9 4.3-9 8.3 0 3 2.5 4.5 5 4 1.6-.3 2.6-1 4-1s2.4.7 4 1c2.5.5 5-1 5-4 0-4-4-8.3-9-8.3z'/%3E%3Cellipse cx='6.4' cy='13' rx='2.5' ry='3.3' transform='rotate(-24 6.4 13)'/%3E%3Cellipse cx='12.1' cy='7.2' rx='2.6' ry='3.6' transform='rotate(-8 12.1 7.2)'/%3E%3Cellipse cx='19.9' cy='7.2' rx='2.6' ry='3.6' transform='rotate(8 19.9 7.2)'/%3E%3Cellipse cx='25.6' cy='13' rx='2.5' ry='3.3' transform='rotate(24 25.6 13)'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 14.5c-5 0-9 4.3-9 8.3 0 3 2.5 4.5 5 4 1.6-.3 2.6-1 4-1s2.4.7 4 1c2.5.5 5-1 5-4 0-4-4-8.3-9-8.3z'/%3E%3Cellipse cx='6.4' cy='13' rx='2.5' ry='3.3' transform='rotate(-24 6.4 13)'/%3E%3Cellipse cx='12.1' cy='7.2' rx='2.6' ry='3.6' transform='rotate(-8 12.1 7.2)'/%3E%3Cellipse cx='19.9' cy='7.2' rx='2.6' ry='3.6' transform='rotate(8 19.9 7.2)'/%3E%3Cellipse cx='25.6' cy='13' rx='2.5' ry='3.3' transform='rotate(24 25.6 13)'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+// ── Tongula Mode: the app's empty panels go from low sun to moonlight ──
+.savanna--tongula {
+    display: none;
+}
+
+.main--dark-mode {
+    .savanna {
+        --sav-far: #353848;
+        --sav-near: #1d1e27;
+        --sav-star: #f8f8f2;
+    }
+
+    .savanna--daylight { display: none; }
+    .savanna--tongula { display: block; }
+}
+
+// ── Phones: fewer pieces, not smaller ones ──
+@media (max-width: 768px) {
+    .maneShards,
+    .home__fourthDiv__trail,
+    .savanna__flock {
+        display: none;
+    }
+
+    // Twice the screen's width, so the half in view is the acacia and the
+    // sun and not the empty middle of the drawing.
+    .savanna__land {
+        width: 200%;
+    }
+}
+
+// ============================================
+// MOTION
+// ============================================
+@keyframes shardDrift {
+    0% { transform: translate(0, 0) rotate(0deg); opacity: 0; }
+    12% { opacity: 0.9; }
+    70% { opacity: 0.6; }
+    100% { transform: translate(var(--dx), var(--dy)) rotate(var(--turn)); opacity: 0; }
+}
+
+@keyframes starTwinkle {
+    0%, 100% { opacity: 0.25; }
+    50% { opacity: 0.9; }
+}
+
+@keyframes flockDrift {
+    from { transform: translateX(-120px); }
+    to { transform: translateX(100vw); }
+}
+
+@keyframes birdFlap {
+    from { transform: scaleY(1); }
+    to { transform: scaleY(0.45); }
+}
+
+// The lion throws its head back, as it does to roar.
+@keyframes lionToss {
+    0% { transform: rotate(0deg) scale(1); }
+    30% { transform: rotate(-16deg) scale(1.16); }
+    58% { transform: rotate(5deg) scale(1.06); }
+    100% { transform: rotate(0deg) scale(1); }
+}
+
+@keyframes lionGreet {
+    0% { transform: rotate(0deg) scale(1); }
+    30% { transform: rotate(-16deg) scale(1.16); }
+    58% { transform: rotate(5deg) scale(1.06); }
+    100% { transform: rotate(0deg) scale(1); }
+}
+
+@keyframes pawWalk {
+    0% { opacity: 0; }
+    12%, 55% { opacity: 1; }
+    100% { opacity: 0; }
+}
+
+@keyframes pawLand {
+    from { opacity: 0; }
+    to { opacity: 0.5; }
+}
+
+@keyframes pawStamp {
+    from { transform: rotate(-30deg) scale(1.9); opacity: 0; }
+    to { transform: rotate(-12deg) scale(1); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .maneShards__shard {
+        animation-name: shardDrift;
+        animation-timing-function: linear;
+        animation-iteration-count: infinite;
+    }
+
+    .savanna__star {
+        animation-name: starTwinkle;
+        animation-timing-function: ease-in-out;
+        animation-iteration-count: infinite;
+    }
+
+    .savanna__flock {
+        left: 0;
+        animation: flockDrift 80s linear -30s infinite;
+    }
+
+    .savanna__bird {
+        animation: birdFlap 620ms ease-in-out infinite alternate;
+
+        &:nth-child(2) { animation-delay: -230ms; }
+        &:nth-child(3) { animation-delay: -460ms; }
+    }
+
+    // Once when the page arrives, on the link so it does not replay when a
+    // hover on the image ends.
+    .home__navbar--left a {
+        display: inline-flex;
+        transform-origin: 40% 70%;
+        animation: lionGreet 0.9s cubic-bezier(0.4, 0, 0.2, 1) 0.6s 1 both;
+    }
+
+    .home__image--logo,
+    .sidebar__image--logo {
+        transform-origin: 40% 70%;
+    }
+
+    .home__image--logo:hover,
+    .sidebar__navlink:hover .sidebar__image--logo {
+        animation: lionToss 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .pawTrail--walking .pawTrail__step {
+        opacity: 0;
+        animation: pawWalk 2.4s ease-out infinite;
+
+        @for $i from 1 through 8 {
+            &:nth-child(#{$i}) { animation-delay: ($i - 1) * 0.3s; }
+        }
+    }
+
+    .pawTrail--whenSeen .pawTrail__step {
+        opacity: 0;
+    }
+
+    .pawTrail--seen .pawTrail__step {
+        animation: pawLand 0.35s ease-out forwards;
+
+        @for $i from 1 through 16 {
+            &:nth-child(#{$i}) { animation-delay: ($i - 1) * 0.16s; }
+        }
+    }
+
+    .noteEditor__saveStatus--saved::before {
+        animation: pawStamp 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+    }
+}

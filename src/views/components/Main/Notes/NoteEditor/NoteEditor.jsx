@@ -193,7 +193,7 @@ class NoteEditor extends React.Component {
                     </div>
                     <div className="noteEditor__header--right">
                         <span
-                            className={`noteEditor__saveStatus${SAVE_FAILED.includes(this.state.saveStatus) ? ' noteEditor__saveStatus--error' : ''}`}
+                            className={`noteEditor__saveStatus${SAVE_FAILED.includes(this.state.saveStatus) ? ' noteEditor__saveStatus--error' : ''}${this.state.saveStatus === 'saved' ? ' noteEditor__saveStatus--saved' : ''}`}
                             role="status">
                             {SAVE_STATUS_TEXT[this.state.saveStatus] || ''}
                         </span>

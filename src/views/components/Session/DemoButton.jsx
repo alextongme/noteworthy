@@ -1,4 +1,5 @@
 import React from 'react';
+import { PawTrail } from '../utils/Savanna';
 
 // The DEMO button on the login and signup pages. Render's free plan takes
 // about 30 seconds to wake the server, so while the request runs the button
@@ -36,7 +37,7 @@ class DemoButton extends React.Component {
                 onClick={this.start}
                 disabled={waiting}
                 aria-busy={waiting}>
-                {waiting ? 'Waking the server…' : 'DEMO'}
+                {waiting ? <>Waking the server…<PawTrail walking count={4} /></> : 'DEMO'}
             </button>
         );
     }
