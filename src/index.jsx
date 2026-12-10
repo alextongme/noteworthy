@@ -6,7 +6,14 @@ import Root from './routes/root';
 import { checkSession } from './state/util/sessionApi';
 import { setUnauthorizedHandler } from './state/util/apiHelper';
 import { sessionEndedHandler } from './state/util/sessionEnded';
+import 'react-quill/dist/quill.snow.css';
 import './styles/index.scss';
+
+// Image paths the components read at render. They were set by an inline
+// script in index.html, which the CSP's script-src now blocks.
+window.lionHome = '/images/lionHome.png';
+window.nLogo = '/images/logo.png';
+window.github = '/images/github.png';
 
 document.addEventListener('DOMContentLoaded', async () => {
   let store;
