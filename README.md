@@ -1,4 +1,6 @@
 # noteworthy
+[![CI](https://github.com/alextongme/noteworthy/actions/workflows/ci.yml/badge.svg)](https://github.com/alextongme/noteworthy/actions/workflows/ci.yml)
+
 ## Live Demo
 **https://noteworthy-zmkd.onrender.com**
 
@@ -26,6 +28,13 @@ Click **DEMO** on the login form to sign in as the demo user, with sample notes,
 - Personalized welcome screen.
 - Users can save notes and mark them down with specific formatting rules like indentation, fonts, sizes, colors, background colors, all with the click of one button.
 - Users can also save photos, videos & links within each note.
+- Notes save on their own a second after you stop typing, and when you click away or close the tab.
+
+### Dark mode
+- Switch between light and dark modes through the sidebar's Tongula Mode button, if your eyes need a rest or your writing creativity needs a bright boost. <br></br>
+<p align="center">
+	<img width="800" src="https://github.com/alextongme/noteworthy/blob/f65d07b408232076691fc7e4df7a5a630a4377b0/app/assets/images/readme_images/darkMode.gif?raw=true" />
+</p>
 
 ### Organize by Notebooks
 - Choose which notebook you would like to store your note in, each note needs to be in a notebook.
@@ -53,6 +62,10 @@ Click **DEMO** on the login form to sign in as the demo user, with sample notes,
 - Node.js and Express
 - PostgreSQL
 - Passport with JSON Web Tokens, and bcrypt for passwords
+
+### Testing
+- Node's built-in test runner, run against [PGlite](https://pglite.dev) (PostgreSQL compiled to WebAssembly), so the tests need no database server
+- GitHub Actions runs the tests and the production build on every push and pull request
 
 The backend was first written in Ruby on Rails and later rebuilt in Node.js and Express.
 
@@ -90,9 +103,16 @@ The backend was first written in Ruby on Rails and later rebuilt in Node.js and 
 
 6. **Visit [http://localhost:3000](http://localhost:3000) in your browser.**
 
+## Running the Tests
+```bash
+npm test
+```
+
+The tests start the real Express app against an in-memory PostgreSQL database built from `server/database.sql`, so they need no `DATABASE_URL` and never touch a real database. They cover sign-up and login (the demo login included), creating, saving, moving and deleting notes, notebooks and tags, and that one user can never read or change another user's notes, notebooks or tags.
+
 ## Future Improvements
-### Write Unit Tests
-- Write unit tests to ensure a bug-free experience.
+### Front-end Tests
+- The tests cover the API. Add tests for the React components and Redux reducers.
 
 ### Migrate to TypeScript
 - Move codebase to TypeScript.
@@ -100,14 +120,8 @@ The backend was first written in Ruby on Rails and later rebuilt in Node.js and 
 ### Migrate to Modern React
 - Use React hooks and ensure entire project is utilizing modern React principles.
 
-### Dark mode
-- Easily switch between light and dark modes on the note editor, through the sidebar button, if your eyes need a rest or your writing creativity needs a bright boost. <br></br>
-<p align="center">
-	<img width="800" src="https://github.com/alextongme/noteworthy/blob/f65d07b408232076691fc7e4df7a5a630a4377b0/app/assets/images/readme_images/darkMode.gif?raw=true" />
-</p>
-
 ### Organize by Tags
-- Currently tags are only implemented on the demo login, and only existing tags and their corresponding notes can be viewed. <br></br>
+- The Tags page in the sidebar lists your tags and the notes under each. Adding a tag to a note from the editor is not built yet, so only the demo account has tags. <br></br>
 <p align="center">
 	<img width="800" src="https://github.com/alextongme/noteworthy/blob/f65d07b408232076691fc7e4df7a5a630a4377b0/app/assets/images/readme_images/tags.gif?raw=true" />
 </p>

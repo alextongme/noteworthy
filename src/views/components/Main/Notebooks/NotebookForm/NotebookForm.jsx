@@ -49,20 +49,18 @@ class NotebookForm extends React.Component {
                 </div>
                 
                 <h3 className="universal__h3">
-                    Notebooks are useful for grouping notes around a common topic. They can be private or shared.
+                    Notebooks are useful for grouping notes around a common topic.
                 </h3>
 
                 <form onSubmit={this.handleSubmit} className="notebookForm__form">
                     <label className="universal__h3 notebookForm__label">
                         Name
                     </label>
-                    <br></br>
                         <input 
                             type="text" 
                             value={this.state.name} 
                             onChange ={this.handleChange('name')} className="notebookForm__input universal__input" 
                             placeholder="Notebook name" />
-                    <hr></hr>
 
                     <div className="notebookForm__buttonContainer">
                         <button

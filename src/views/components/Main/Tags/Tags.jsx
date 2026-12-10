@@ -1,7 +1,6 @@
 import { useDispatch, useSelector } from "react-redux";
 import React from 'react';
 import { deleteTag } from '../../../../state/actions/tag';
-import { fetchNotes } from '../../../../state/actions/note';
 
 import {NavLink} from 'react-router-dom';
 
@@ -10,32 +9,23 @@ const Tags = (props) => {
     const dispatch = useDispatch();
 
     const tagBoxes = () => {
-        return (tagsObj.map((tag, idx) => {
-            let randNum = Math.floor(Math.random() * Math.floor(8));
+        // A tag no note uses any more is hidden, not deleted: rendering
+        // should never change data.
+        return tagsObj.filter((tag) => tag.note_ids.length > 0).map((tag) => (
+            <div className={`tag__container tag__container--${tag.id % 8}`} key={tag.id}>
+                <NavLink 
+                    to={`/main/tags/${tag.id}/notes`}
+                    className="tag__link">
+                    {tag.name}
+                </NavLink>
 
-            if(tag.note_ids.length === 0) {
-                dispatch(deleteTag(tag.id));
-                return null;
-            } else {
-                return (
-                    <div className={`tag__container tag__container--${randNum}`} key={idx}>
-                        <NavLink 
-                            to={`/main/tags/${tag.id}/notes`}
-                            className="tag__link">
-                            {tag.name}
-                        </NavLink>
-    
-                        <h2 className="universal__h2 tag__numOfItems">{tag.note_ids.length} notes</h2>
-    
-                        <section className="tag__footer--container">
-                            <i className="fas fa-trash-alt tag__icon" onClick={() => {
-                                dispatch(deleteTag(tag.id));
-                                } } />
-                        </section>
-    
-                    </div>);
-            }
-        }));
+                <h2 className="universal__h2 tag__numOfItems">{tag.note_ids.length} {tag.note_ids.length === 1 ? 'note' : 'notes'}</h2>
+
+                <section className="tag__footer--container">
+                    <i className="fas fa-trash-alt tag__icon" onClick={() => dispatch(deleteTag(tag.id))} />
+                </section>
+            </div>
+        ));
     }
 
     return (
