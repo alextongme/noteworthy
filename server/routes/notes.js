@@ -10,47 +10,37 @@ router.use(userAuth);
 router.use(refuseDemoWrites);
 router.param("id", numericId("Note"));
 
-// Helper: fetch one of the user's notes with its notebook and tags, formatted
-// for the frontend. Returns null when the note is missing or someone else's.
+// One query for all of a user's notes (or one of them), each with its
+// notebook and tags, in the shape the frontend reads.
+const NOTES_SQL = `
+    SELECT n.id, n.title, n.body, n.created_at, n.updated_at, n.notebook_id,
+           json_build_object('id', nb.id, 'name', nb.name) AS notebook,
+           COALESCE((
+               SELECT json_agg(json_build_object(
+                          'id', t.id, 'name', t.name, 'created_at', t.created_at,
+                          'updated_at', t.updated_at, 'author_id', t.author_id))
+               FROM note_tags nt
+               JOIN tags t ON t.id = nt.tag_id
+               WHERE nt.note_id = n.id
+           ), '[]') AS tags,
+           json_build_array(n.user_id) AS user_ids
+    FROM notes n
+    JOIN notebooks nb ON nb.id = n.notebook_id
+    WHERE n.user_id = $1`;
+
+// One of the user's notes, or null when it is missing or someone else's.
 async function formatNote(noteId, userId) {
-    const noteRes = await pool.query(
-        `SELECT n.id, n.title, n.body, n.created_at, n.updated_at, n.user_id, n.notebook_id,
-                json_build_object('id', nb.id, 'name', nb.name) AS notebook
-         FROM notes n
-         JOIN notebooks nb ON nb.id = n.notebook_id
-         WHERE n.id = $1 AND n.user_id = $2`,
-        [noteId, userId]
-    );
-    const note = noteRes.rows[0];
-    if (!note) return null;
-
-    const tagsRes = await pool.query(
-        `SELECT t.id, t.name, t.created_at, t.updated_at, t.author_id
-         FROM tags t
-         JOIN note_tags nt ON nt.tag_id = t.id
-         WHERE nt.note_id = $1`,
-        [noteId]
-    );
-    note.tags = tagsRes.rows;
-    note.user_ids = [note.user_id];
-    delete note.user_id;
-
-    return note;
+    const { rows } = await pool.query(`${NOTES_SQL} AND n.id = $2`, [userId, noteId]);
+    return rows[0] || null;
 }
 
 // GET all notes for current user
 router.get("/", async (req, res) => {
     try {
-        const { rows } = await pool.query(
-            "SELECT id FROM notes WHERE user_id = $1 ORDER BY updated_at DESC",
-            [req.user.id]
-        );
+        const { rows } = await pool.query(`${NOTES_SQL} ORDER BY n.updated_at DESC`, [req.user.id]);
 
         const result = {};
-        for (const row of rows) {
-            const note = await formatNote(row.id, req.user.id);
-            result[note.id] = note;
-        }
+        for (const note of rows) result[note.id] = note;
 
         res.json(result);
     } catch (error) {

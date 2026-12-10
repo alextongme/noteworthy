@@ -10,40 +10,32 @@ router.use(userAuth);
 router.use(refuseDemoWrites);
 router.param("id", numericId("Tag"));
 
-// Helper: format one of the user's tags with note_ids for the frontend.
-// Returns null when the tag is missing or someone else's.
+// One query for all of a user's tags (or one of them), each with the ids of
+// the user's notes that carry it, in the shape the frontend reads.
+const TAGS_SQL = `
+    SELECT t.id, t.name, t.author_id, t.created_at, t.updated_at,
+           COALESCE((
+               SELECT json_agg(nt.note_id)
+               FROM note_tags nt
+               JOIN notes n ON n.id = nt.note_id
+               WHERE nt.tag_id = t.id AND n.user_id = t.author_id
+           ), '[]') AS note_ids
+    FROM tags t
+    WHERE t.author_id = $1`;
+
+// One of the user's tags, or null when it is missing or someone else's.
 async function formatTag(tagId, userId) {
-    const tagRes = await pool.query(
-        "SELECT id, name, author_id, created_at, updated_at FROM tags WHERE id = $1 AND author_id = $2",
-        [tagId, userId]
-    );
-    const tag = tagRes.rows[0];
-    if (!tag) return null;
-
-    const notesRes = await pool.query(
-        `SELECT nt.note_id FROM note_tags nt
-         JOIN notes n ON n.id = nt.note_id
-         WHERE nt.tag_id = $1 AND n.user_id = $2`,
-        [tagId, userId]
-    );
-    tag.note_ids = notesRes.rows.map(r => r.note_id);
-
-    return tag;
+    const { rows } = await pool.query(`${TAGS_SQL} AND t.id = $2`, [userId, tagId]);
+    return rows[0] || null;
 }
 
 // GET all tags for current user
 router.get("/", async (req, res) => {
     try {
-        const { rows } = await pool.query(
-            "SELECT id FROM tags WHERE author_id = $1 ORDER BY name ASC",
-            [req.user.id]
-        );
+        const { rows } = await pool.query(`${TAGS_SQL} ORDER BY t.name ASC`, [req.user.id]);
 
         const result = {};
-        for (const row of rows) {
-            const tag = await formatTag(row.id, req.user.id);
-            result[tag.id] = tag;
-        }
+        for (const tag of rows) result[tag.id] = tag;
 
         res.json(result);
     } catch (error) {
