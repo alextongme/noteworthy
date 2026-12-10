@@ -2,10 +2,12 @@ const express = require("express");
 const router = express.Router();
 const pool = require("../db");
 const { userAuth } = require("../middlewares/auth");
+const { refuseDemoWrites } = require("../middlewares/demoReadOnly");
 const { ownsNote } = require("../ownership");
 const { numericId } = require("../middlewares/numericId");
 
 router.use(userAuth);
+router.use(refuseDemoWrites);
 router.param("id", numericId("Tag"));
 
 // Helper: format one of the user's tags with note_ids for the frontend.

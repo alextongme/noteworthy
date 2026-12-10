@@ -2,9 +2,11 @@ const express = require("express");
 const router = express.Router();
 const pool = require("../db");
 const { userAuth } = require("../middlewares/auth");
+const { refuseDemoWrites } = require("../middlewares/demoReadOnly");
 const { numericId } = require("../middlewares/numericId");
 
 router.use(userAuth);
+router.use(refuseDemoWrites);
 router.param("id", numericId("Notebook"));
 
 // Helper: format one of the user's notebooks with note_ids and user_ids for

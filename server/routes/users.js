@@ -2,9 +2,11 @@ const express = require("express");
 const router = express.Router();
 const pool = require("../db");
 const { userAuth } = require("../middlewares/auth");
+const { refuseDemoWrites } = require("../middlewares/demoReadOnly");
 const { ownsNotebook } = require("../ownership");
 
 router.use(userAuth);
+router.use(refuseDemoWrites);
 
 // UPDATE default notebook
 router.patch("/", async (req, res) => {

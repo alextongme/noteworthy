@@ -2,10 +2,12 @@ const express = require("express");
 const router = express.Router();
 const pool = require("../db");
 const { userAuth } = require("../middlewares/auth");
+const { refuseDemoWrites } = require("../middlewares/demoReadOnly");
 const { ownsNotebook } = require("../ownership");
 const { numericId } = require("../middlewares/numericId");
 
 router.use(userAuth);
+router.use(refuseDemoWrites);
 router.param("id", numericId("Note"));
 
 // Helper: fetch one of the user's notes with its notebook and tags, formatted

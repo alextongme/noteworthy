@@ -3,15 +3,18 @@ const db = require("../db");
 const { compare } = require("bcryptjs");
 
 // EMAIL
-const emailExists = check("email").custom(async (value) => {
-    const {rows} = await db.query("SELECT * FROM users WHERE email = $1", [value]);
+// isString() first: express-validator checks each item of an array, so
+// {"email": ["a@b.co"]} would pass isEmail() and reach the controller as an array.
+const validEmail = check("email")
+    .isString().withMessage('Email must be a valid email.').bail()
+    .isEmail().withMessage('Email must be a valid email.').bail()
+    .custom(async (value) => {
+        const {rows} = await db.query("SELECT * FROM users WHERE email = $1", [value]);
 
-    if (rows.length) {
-        throw new Error('There is an existing user with this email already.')
-    };
-});
-
-const validEmail = check("email").isEmail().withMessage('Email must be a valid email.');
+        if (rows.length) {
+            throw new Error('There is an existing user with this email already.')
+        };
+    });
 
 // USERNAME
 const usernameExists = check("username").custom(async (value) => {
@@ -28,7 +31,7 @@ const validUsername = check("username").isLength({min: 4, max: 24}).withMessage(
 const validPassword = check("password").isLength({min: 6, max: 15}).withMessage('Password must be between 6 and 15 characters');
 
 // LOGIN — look up by email (frontend sends email + password)
-const validLoginFields = check("email").custom(async (value, {req}) => {
+const validLoginFields = check("email").isString().withMessage("User does not exist").bail().custom(async (value, {req}) => {
     const user = await db.query("SELECT * FROM users WHERE email = $1", [value]);
 
     if (!user.rows.length) {
@@ -52,6 +55,6 @@ const optionalUsernameExists = check("username").optional().custom(async (value)
 });
 
 module.exports = {
-    userValidation: [emailExists, validEmail, optionalUsernameExists, validPassword],
+    userValidation: [validEmail, optionalUsernameExists, validPassword],
     loginValidation: [validLoginFields]
 };

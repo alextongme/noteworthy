@@ -40,8 +40,9 @@ async function startApp() {
 }
 
 // A tiny HTTP client that keeps the login cookie between calls, like a browser.
-function client(baseUrl) {
-    let cookie = "";
+// Pass a cookie ("token=...") to start out logged in.
+function client(baseUrl, startCookie = "") {
+    let cookie = startCookie;
 
     async function request(method, url, body) {
         const headers = { "Content-Type": "application/json" };
@@ -51,6 +52,8 @@ function client(baseUrl) {
             method,
             headers,
             body: body === undefined ? undefined : JSON.stringify(body),
+            // A request the server never answers fails the test instead of hanging it.
+            signal: AbortSignal.timeout(10000),
         });
 
         const setCookie = res.headers.get("set-cookie");
@@ -63,7 +66,7 @@ function client(baseUrl) {
         } catch (error) {
             json = null;
         }
-        return { status: res.status, body: json };
+        return { status: res.status, body: json, headers: res.headers };
     }
 
     return {
@@ -71,6 +74,7 @@ function client(baseUrl) {
         post: (url, body) => request("POST", url, body),
         patch: (url, body) => request("PATCH", url, body),
         delete: (url, body) => request("DELETE", url, body),
+        cookie: () => cookie,
     };
 }
 
@@ -84,4 +88,10 @@ async function signUp(baseUrl, email) {
     return { api, user: res.body };
 }
 
-module.exports = { startApp, client, signUp };
+// A client holding a login token for any user id, signed with the test secret.
+function clientAs(baseUrl, userId) {
+    const { sign } = require("jsonwebtoken");
+    return client(baseUrl, `token=${sign({ id: userId }, process.env.JWT_SECRET)}`);
+}
+
+module.exports = { startApp, client, clientAs, signUp };

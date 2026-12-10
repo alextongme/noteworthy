@@ -17,6 +17,12 @@ const usersRoute = require("./routes/users");
 
 const port = PORT || 3001;
 
+// Express 4 does not catch errors thrown in async handlers. Without this, one
+// such error rejects a promise nobody handles and Node exits. Log it instead.
+process.on("unhandledRejection", (reason) => {
+    console.error("Unhandled rejection:", reason instanceof Error ? reason.stack : reason);
+});
+
 // MIDDLEWARE
 if (process.env.NODE_ENV !== "test") app.use(morgan("dev"));
 app.use(express.json());

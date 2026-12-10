@@ -5,8 +5,8 @@ const { SECRET } = require("../constants");
 
 const register = async (req, res) => {
     const { email, password } = req.body;
-    const username = req.body.username || email.split('@')[0];
     try {
+        const username = req.body.username || email.split('@')[0];
         const hashedPassword = await hash(password, 10);
 
         const { rows } = await db.query(
