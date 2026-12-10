@@ -59,50 +59,6 @@ a {
   text-decoration: none;
 }
 
-// Mobile block screen
-#mobile-block {
-  display: none;
-}
-
-@media (max-width: 768px) {
-  #mobile-block {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    height: 100vh;
-    background: #282a36;
-    color: #f8f8f2;
-    text-align: center;
-    padding: 2rem;
-  }
-
-  .mobile-block__logo {
-    width: 64px;
-    height: 64px;
-    margin-bottom: 1rem;
-  }
-
-  .mobile-block__title {
-    font-family: 'ShoppingScriptDemo', cursive;
-    font-size: 2rem;
-    color: #bd93f9;
-    margin-bottom: 1.5rem;
-  }
-
-  .mobile-block__message {
-    font-family: 'Inter', sans-serif;
-    font-size: 1rem;
-    line-height: 1.6;
-    color: #6272a4;
-    max-width: 300px;
-  }
-
-  #root {
-    display: none;
-  }
-}
-
 // Base styles
 @import 'reset';
 @import 'universal';
@@ -125,3 +81,15 @@ a {
 @import 'tags';
 @import 'notebooks_intro';
 @import 'dark_mode';
+
+// iOS Safari zooms the whole page when a text field under 16px gets focus,
+// and leaves it zoomed. !important because each field sets its own size
+// with a class. The note title is already larger, so it keeps its size.
+@media (max-width: 900px) {
+    input:not(.noteEditor__input--title),
+    select,
+    textarea,
+    .ql-container {
+        font-size: 16px !important;
+    }
+}

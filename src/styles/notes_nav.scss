@@ -154,15 +154,14 @@ $radius-sm: 6px;
 // ============================================
 // MOBILE RESPONSIVE
 // ============================================
-@media (max-width: 768px) {
+@media (max-width: 900px) {
     .notesNav {
-        grid-column: 1 / -1;
-        grid-row: 1 / 2;
+        grid-template-rows: auto minmax(0, 1fr);
+        border-right: none;
     }
 
     .notesNav__header {
-        padding: 0 16px;
-        padding-top: 56px;
+        padding: 16px;
     }
 
     .noteNavItem {

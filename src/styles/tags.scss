@@ -129,14 +129,9 @@ $tag-colors: (
     }
 }
 
-@media (max-width: 768px) {
-    .tags {
-        grid-column: 1 / -1;
-    }
-
+@media (max-width: 900px) {
     .tags__header {
         padding: 0 16px;
-        padding-top: 48px;
     }
 
     .tags__grid {

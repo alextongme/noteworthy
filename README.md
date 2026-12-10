@@ -2,7 +2,7 @@
 ## Live Demo
 **https://noteworthy-zmkd.onrender.com**
 
-Click **DEMO** on the login form to sign in as the demo user, with sample notes, notebooks and tags. It runs on Render's free plan, so the first load after a quiet spell takes about half a minute while the server wakes up. Best on a desktop browser.
+Click **DEMO** on the login form to sign in as the demo user, with sample notes, notebooks and tags. It runs on Render's free plan, so the first load after a quiet spell takes about half a minute while the server wakes up. Works on a phone, a tablet or a desktop browser.
 
 ## Introduction
 ### Notes worthy for any moment.
