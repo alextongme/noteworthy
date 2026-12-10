@@ -2,15 +2,12 @@
 // TONGULA MODE (Dracula Theme)
 // https://draculatheme.com/contribute
 //
-// Color philosophy:
-//   Purple  = primary accent (links, active states, headings, brand)
-//   Cyan    = secondary accent (info, metadata, hover states)
-//   Green   = creation / success / positive actions
-//   Red     = destructive / danger
-//   Pink    = labels, tags, decorative
-//   Orange  = warm highlights (timestamps, counts, icons)
-//   Yellow  = special emphasis (blockquotes, warnings)
-//   Comment = muted text, placeholders, disabled
+// The same four rules as the light theme, in Dracula colours:
+//   Purple  = the one accent (main button, what is active, small marks)
+//   Red     = delete
+//   Comment = muted text, placeholders, icons
+// Cyan, green, yellow and pink appear only inside a note's own content
+// (links, code, quotes), where they mean something.
 // ============================================
 $drac-bg: #282a36;
 $drac-current: #44475a;
@@ -24,7 +21,34 @@ $drac-purple: #bd93f9;
 $drac-red: #ff5555;
 $drac-yellow: #f1fa8c;
 
+// Comment blue is too dim for words on the Dracula background, so small
+// text uses this lighter mix.
+$drac-muted: mix($drac-comment, $drac-fg, 70%);
+
+@mixin drac-field-focus {
+    outline: none;
+    border-color: $drac-purple;
+    box-shadow: 0 0 0 3px rgba($drac-purple, 0.3);
+}
+
 .main--dark-mode {
+
+    // ── Universal overrides ──
+    // First, so the more specific buttons below (Cancel) win over them.
+    .universal__button {
+        background: $drac-purple;
+        color: $drac-bg;
+        @include hover { background: lighten($drac-purple, 6%); }
+        &:active { background: darken($drac-purple, 6%); }
+    }
+
+    .universal__input {
+        background: $drac-current;
+        border-color: $drac-comment;
+        color: $drac-fg;
+        &:focus { @include drac-field-focus; background: $drac-current; }
+        &::placeholder { color: $drac-muted; }
+    }
 
     // ── Sidebar ──
     .sidebar {
@@ -32,26 +56,28 @@ $drac-yellow: #f1fa8c;
         border-right-color: $drac-current;
     }
 
-    .sidebar__logo { color: $drac-purple; }
-    .sidebar__navlink { color: $drac-comment; }
-    .sidebar__navlink:hover { @media (hover: hover) { background: $drac-current; color: $drac-fg; } }
-    .sidebar__navlink--active { background: rgba($drac-purple, 0.15); color: $drac-purple; border-right-color: $drac-purple; }
-    .sidebar__navlink--disable:hover { color: $drac-comment; background-color: transparent; }
+    .sidebar__logo { color: $drac-fg; }
+    .sidebar__navlink {
+        color: $drac-muted;
+        @include hover { background: $drac-current; color: $drac-fg; }
+    }
+    .sidebar__navlink--active { background: rgba($drac-purple, 0.15); color: $drac-fg; border-right-color: $drac-purple; }
+    .sidebar__navlink--disable {
+        @media (hover: hover) and (pointer: fine) {
+            &:hover { color: $drac-muted; background-color: transparent; }
+        }
+    }
 
-    .custom__select:hover { @media (hover: hover) { background: $drac-current; color: $drac-fg; } }
-    .custom__select:hover select { @media (hover: hover) { color: $drac-fg !important; } }
-    .custom__select select { color: $drac-comment; }
+    .custom__select {
+        @media (hover: hover) and (pointer: fine) {
+            &:hover { background: $drac-current; color: $drac-fg; }
+            &:hover select { color: $drac-fg; }
+        }
 
-    // Sidebar icons — each gets its own Dracula color
-    .fa-user-circle { color: $drac-purple; }
-    .fa-chalkboard-teacher { color: $drac-cyan; }
-    .fa-edit { color: $drac-green; }
-    .fa-book { color: $drac-orange; }
-    .fa-sticky-note { color: $drac-pink; }
-    .fa-tags { color: $drac-cyan; }
-    .fa-moon { color: $drac-yellow; }
-    .fa-sign-out-alt { color: $drac-red; }
-    .fa-arrows-alt-h { color: $drac-comment; }
+        &:focus-within { background: $drac-current; color: $drac-fg; }
+        &:focus-within select { color: $drac-fg; }
+    }
+    .custom__select select { color: $drac-muted; }
 
     // ── Notes Nav (middle column) ──
     .notesNav {
@@ -64,25 +90,26 @@ $drac-yellow: #f1fa8c;
         border-bottom-color: $drac-current;
     }
 
-    .notesNav__navbar--left { color: $drac-comment; }
-    .notesNav__h2--noNotes { color: $drac-comment; }
+    .notesNav__navbar--left { color: $drac-muted; }
+    .notesNav__h2--noNotes { color: $drac-muted; }
 
     .noteNavItem {
         color: $drac-fg;
         border-bottom-color: $drac-current;
 
-        &:hover { background: rgba($drac-purple, 0.06); }
+        @include hover { background: rgba($drac-fg, 0.04); }
     }
 
     .noteNavItem--active {
         color: $drac-fg;
         background: rgba($drac-purple, 0.12);
         border-left-color: $drac-purple;
-        border-bottom-color: rgba($drac-purple, 0.15);
+
+        @include hover { background: rgba($drac-purple, 0.12); }
     }
 
     .noteNavItem__title { color: $drac-fg; }
-    .noteNavItem__timestamp { color: $drac-comment; }
+    .noteNavItem__timestamp { color: $drac-muted; }
     .noteNavItem__snippet { color: rgba($drac-fg, 0.7); }
 
     // ── Note Editor (right panel) ──
@@ -90,45 +117,49 @@ $drac-yellow: #f1fa8c;
         background: $drac-bg;
     }
 
-    .noteEditor__icons { color: $drac-purple; }
-    .noteEditor__saveStatus { color: $drac-comment; }
+    .noteEditor__icons { color: $drac-muted; }
+    .noteEditor__saveStatus { color: $drac-muted; }
     .noteEditor__saveStatus--error { color: $drac-red; }
-    .noteEditor__h2--header {
-        color: $drac-purple;
-        &:hover { color: $drac-cyan; }
+    .noteEditor__h2--header { color: $drac-muted; }
+    .noteEditor__header--left a {
+        @include hover {
+            .noteEditor__h2--header { color: $drac-fg; }
+        }
     }
 
     .noteEditor__button--move {
-        color: $drac-comment;
-        &:hover { color: $drac-cyan; background: rgba($drac-cyan, 0.1); }
+        color: $drac-muted;
+        @include hover { color: $drac-fg; background: $drac-current; }
     }
 
     .noteEditor__button--trash {
-        color: $drac-comment;
-        &:hover { color: $drac-red; background: rgba($drac-red, 0.1); }
+        color: $drac-muted;
+        @include hover { color: $drac-red; background: rgba($drac-red, 0.12); }
     }
 
     .noteEditor__input--title {
         color: $drac-fg;
-        &::placeholder { color: $drac-comment; }
+        &::placeholder { color: $drac-muted; }
     }
 
     .ql-snow .ql-editor { color: $drac-fg; }
     .ql-toolbar { border-bottom-color: $drac-current !important; }
 
     // Quill toolbar
-    .ql-snow .ql-stroke { stroke: $drac-comment !important; }
-    .ql-snow .ql-fill { fill: $drac-comment !important; }
-    .ql-snow .ql-picker { color: $drac-comment !important; }
+    .ql-snow .ql-stroke { stroke: $drac-muted !important; }
+    .ql-snow .ql-fill { fill: $drac-muted !important; }
+    .ql-snow .ql-picker { color: $drac-muted !important; }
     .ql-snow .ql-picker-options { background: $drac-current !important; border-color: $drac-comment !important; }
-    .ql-snow .ql-picker-label:hover .ql-stroke { stroke: $drac-fg !important; }
-    .ql-snow button:hover .ql-stroke { stroke: $drac-purple !important; }
-    .ql-snow button:hover .ql-fill { fill: $drac-purple !important; }
-    .ql-snow button.ql-active .ql-stroke { stroke: $drac-cyan !important; }
-    .ql-snow button.ql-active .ql-fill { fill: $drac-cyan !important; }
-    .ql-editor.ql-blank::before { color: $drac-comment !important; }
+    @media (hover: hover) and (pointer: fine) {
+        .ql-snow .ql-picker-label:hover .ql-stroke { stroke: $drac-fg !important; }
+        .ql-snow button:hover .ql-stroke { stroke: $drac-fg !important; }
+        .ql-snow button:hover .ql-fill { fill: $drac-fg !important; }
+    }
+    .ql-snow button.ql-active .ql-stroke { stroke: $drac-purple !important; }
+    .ql-snow button.ql-active .ql-fill { fill: $drac-purple !important; }
+    .ql-editor.ql-blank::before { color: $drac-muted !important; }
 
-    // Quill rich content
+    // A note's own content keeps the Dracula syntax colours.
     .ql-snow .ql-editor {
         blockquote {
             border-left-color: $drac-yellow;
@@ -147,15 +178,16 @@ $drac-yellow: #f1fa8c;
     }
 
     .noteEditor__footer { border-top-color: $drac-current; }
-    .footer__characterLength { color: $drac-comment; }
+    .footer__characterLength { color: $drac-muted; }
     .noteEditor__button { filter: invert(0.7); }
 
-    .noteEditor__link--tags { background: $drac-pink; color: $drac-bg; }
-    .noteEditor__tags--remove:hover,
-    .noteEditor__tags--remove:focus-visible { color: $drac-red; background: $drac-bg; }
-    .noteEditor__tags--label { color: $drac-comment; }
+    .noteEditor__link--tags { background: $drac-current; color: $drac-fg; }
+    .noteEditor__tags--remove {
+        @include hover { color: $drac-red; background: $drac-bg; }
+    }
+    .noteEditor__tags--label { color: $drac-muted; }
     .noteEditor__form--input { color: $drac-fg; }
-    .noteEditor__form--input::placeholder { color: $drac-comment; }
+    .noteEditor__form--input::placeholder { color: $drac-muted; }
 
     // ── Notebooks view ──
     .notebooks {
@@ -169,16 +201,17 @@ $drac-yellow: #f1fa8c;
         background: $drac-current;
         border-color: $drac-comment;
         color: $drac-fg;
-        &:focus { border-color: $drac-purple; box-shadow: 0 0 0 3px rgba($drac-purple, 0.15); }
-        &::placeholder { color: $drac-comment; }
+        &:focus { @include drac-field-focus; }
+        &::placeholder { color: $drac-muted; }
     }
 
-    .notebooks__h2--title { color: $drac-comment; }
+    .notebooks__h2--title { color: $drac-muted; }
 
     .notebooks__button--add {
-        color: $drac-green;
-        border-color: rgba($drac-green, 0.3);
-        &:hover { background: rgba($drac-green, 0.1); border-color: $drac-green; }
+        color: $drac-bg;
+        background: $drac-purple;
+        border-color: $drac-purple;
+        @include hover { background: lighten($drac-purple, 6%); border-color: lighten($drac-purple, 6%); }
     }
 
     .notebooks__table { border-top-color: $drac-comment; }
@@ -186,124 +219,121 @@ $drac-yellow: #f1fa8c;
     .notebooks__tableRow--header {
         background-color: $drac-current;
         color: $drac-fg;
-        &:hover { background-color: lighten($drac-current, 5%); }
     }
 
-    .notebooks__tableCol--header { color: $drac-comment; }
+    .notebooks__tableCol--header { color: $drac-muted; }
 
     .notebooks__tableRow--even { background-color: $drac-bg; }
     .notebooks__tableRow--odd { background-color: darken($drac-bg, 2%); }
-    .notebooks__tableRow:hover { background-color: rgba($drac-purple, 0.08); }
+    .notebooks__tableRow {
+        @media (hover: hover) and (pointer: fine) {
+            &:hover { background-color: rgba($drac-fg, 0.04); }
+        }
+    }
 
     .notebooks__tableCol { color: rgba($drac-fg, 0.7); }
-    .notebooks__links {
-        color: $drac-fg;
-        &:hover { color: $drac-purple; }
-    }
+    .notebooks__links { color: $drac-fg; }
 
-    .fa-running {
-        color: $drac-comment;
-        &:hover { color: $drac-cyan; }
-    }
-
-    .chevron-right--notebooks,
-    .chevron-down--notebooks {
-        color: $drac-comment;
-        &:hover { color: $drac-purple; }
+    .notebooks__actions,
+    .notebooks__expand {
+        color: $drac-muted;
+        @include hover { color: $drac-fg; background: $drac-current; }
     }
 
     // ── Notebook note items (expanded) ──
     .notebookNoteItems__tableRow--even { background-color: $drac-bg; }
     .notebookNoteItems__tableRow--odd { background-color: darken($drac-bg, 2%); }
-    .notebookNoteItems__links { color: $drac-fg; &:hover { color: $drac-purple; } }
-    .notebookNoteItems__delete { color: $drac-comment; &:hover { color: $drac-red; } }
-    .notebookNoteItems__addButton { color: $drac-green; }
+    .notebookNoteItems__links { color: $drac-fg; }
+    .notebookNoteItems__delete {
+        color: $drac-muted;
+        @include hover { color: $drac-red; background: rgba($drac-red, 0.12); }
+    }
+    .notebookNoteItems__addButton {
+        color: $drac-muted;
+        @include hover { color: $drac-fg; }
+    }
+
+    // ── Notebook menu ──
+    .dropdown {
+        background-color: $drac-current;
+        border-color: $drac-comment;
+    }
+
+    .dropdown__button {
+        color: $drac-fg;
+        @include hover { background-color: rgba($drac-fg, 0.08); color: $drac-fg; }
+    }
 
     // ── Notebook form (modal) ──
     .notebookForm {
         background-color: $drac-bg;
-        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
         border: 1px solid $drac-current;
     }
 
     .notebookForm__h2--header { color: $drac-fg; }
-    .fa-times-circle { color: $drac-comment; &:hover { color: $drac-red; } }
-    .notebookForm__label { color: $drac-comment; }
+    .notebookForm__close {
+        color: $drac-muted;
+        @include hover { color: $drac-fg; }
+    }
+    .notebookForm__label { color: $drac-muted; }
 
     .notebookForm__input {
         background: $drac-current;
         border-color: $drac-comment;
         color: $drac-fg;
-        &:focus { border-color: $drac-purple; box-shadow: 0 0 0 3px rgba($drac-purple, 0.15); }
+        &:focus { @include drac-field-focus; }
     }
 
     .notebookForm__button--submit {
         background: $drac-purple;
-        color: $drac-fg;
-        &:hover { background: lighten($drac-purple, 8%); }
+        color: $drac-bg;
+        @include hover { background: lighten($drac-purple, 6%); }
     }
 
     .notebookForm__button--cancel {
         background-color: $drac-current;
         border-color: $drac-comment;
-        color: $drac-comment;
-        &:hover { background-color: lighten($drac-current, 5%); color: $drac-fg; }
+        color: $drac-fg;
+        @include hover { background-color: lighten($drac-current, 5%); color: $drac-fg; }
     }
 
     // ── Notes Intro / Notebooks Intro ──
     .notesIntro { background: $drac-bg; }
-    .notesIntro__h1 {
-        background: linear-gradient(135deg, $drac-purple, $drac-pink) !important;
-        -webkit-background-clip: text !important;
-        background-clip: text !important;
-    }
-    .notesIntro__h2 { color: $drac-comment; }
+    .notesIntro__h1 { color: $drac-fg; }
+    .notesIntro__h2 { color: $drac-muted; }
+    .notesIntro__avatar { border-color: $drac-fg; }
 
     .notebooksIntro { background: $drac-bg; }
-    .notebooksIntro__h1 { color: $drac-purple; }
-    .notebooksIntro__subtitle { color: $drac-comment; }
+    .notebooksIntro__h1 { color: $drac-fg; }
+    .notebooksIntro__subtitle { color: $drac-muted; }
 
     // ── Tags ──
-    .tags { background-color: $drac-bg; }
-    .tags__header { color: $drac-fg; }
+    .tags { background-color: darken($drac-bg, 2%); }
+    .tags__header {
+        color: $drac-fg;
+        background: $drac-bg;
+        border-bottom-color: $drac-current;
+    }
+    .tags__header--icon { color: $drac-muted; }
 
     .tag__container {
-        background: $drac-current;
-        border-color: rgba($drac-comment, 0.3);
+        background: $drac-bg;
+        border-color: $drac-current;
         color: $drac-fg;
 
-        &:hover { border-color: $drac-purple; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4); }
+        @media (hover: hover) and (pointer: fine) {
+            &:hover { border-color: $drac-comment; }
+        }
+
+        &:focus-within { border-color: $drac-comment; }
     }
 
-    // Each tag card gets a Dracula accent color
-    .tag__container--0 { border-left: 3px solid $drac-purple; .tag__link { color: $drac-purple; } }
-    .tag__container--1 { border-left: 3px solid $drac-pink; .tag__link { color: $drac-pink; } }
-    .tag__container--2 { border-left: 3px solid $drac-cyan; .tag__link { color: $drac-cyan; } }
-    .tag__container--3 { border-left: 3px solid $drac-green; .tag__link { color: $drac-green; } }
-    .tag__container--4 { border-left: 3px solid $drac-orange; .tag__link { color: $drac-orange; } }
-    .tag__container--5 { border-left: 3px solid $drac-yellow; .tag__link { color: $drac-yellow; } }
-    .tag__container--6 { border-left: 3px solid $drac-red; .tag__link { color: $drac-red; } }
-    .tag__container--7 { border-left: 3px solid $drac-fg; .tag__link { color: $drac-fg; } }
-
-    .tag__numOfItems { color: $drac-comment; }
-    .tag__icon { color: $drac-comment; &:hover { color: $drac-red; } }
+    .tag__numOfItems { color: $drac-muted; }
+    .tag__icon {
+        color: $drac-muted;
+        @include hover { color: $drac-red; background: rgba($drac-red, 0.12); }
+    }
 
     // ── Modal overlay ──
-    .modal__background { background: rgba(0, 0, 0, 0.7); }
-
-    // ── Universal overrides ──
-    .universal__button {
-        background: $drac-purple;
-        color: $drac-fg;
-        &:hover { background: lighten($drac-purple, 8%); box-shadow: 0 4px 15px rgba($drac-purple, 0.35); }
-        &:active { background: $drac-pink; }
-    }
-
-    .universal__input {
-        background: $drac-current;
-        border-color: $drac-comment;
-        color: $drac-fg;
-        &:focus { border-color: $drac-purple; box-shadow: 0 0 0 3px rgba($drac-purple, 0.15); background: $drac-current; }
-        &::placeholder { color: $drac-comment; }
-    }
+    .modal__background { background: rgba(0, 0, 0, 0.6); }
 }

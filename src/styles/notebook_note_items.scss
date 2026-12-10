@@ -7,22 +7,6 @@ $accent-primary: #01A82D;
 $text-dark: #2d3436;
 $font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 
-.notebookNoteItems__tableRow--even,
-.notebookNoteItems__tableRow--odd {
-    animation: noteItemSlideIn 0.2s ease-out;
-}
-
-@keyframes noteItemSlideIn {
-    from {
-        opacity: 0;
-        transform: translateY(-4px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
 .notebookNoteItems__tableRow--even {
     background-color: $bg-light;
 }
@@ -40,23 +24,26 @@ $font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans
     color: $text-dark;
     font-family: $font-sans;
     font-size: 13px;
-    transition: color 0.15s ease;
 
-    &:hover {
-        color: $accent-primary;
+    @include hover {
+        text-decoration: underline;
+        text-underline-offset: 3px;
     }
 }
 
 .notebookNoteItems__delete {
+    @include bare-button;
     font-size: 13px;
-    color: $text-dark;
-    opacity: 0.3;
+    line-height: 1;
+    padding: 6px 8px;
+    border-radius: 6px;
+    color: #636e72;
     cursor: pointer;
-    transition: all 0.2s ease;
+    transition: color 0.15s ease, background-color 0.15s ease;
 
-    &:hover {
-        opacity: 1;
+    @include hover {
         color: #F07178;
+        background: rgba(240, 113, 120, 0.1);
     }
 }
 
@@ -72,7 +59,7 @@ $font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans
     font-family: $font-sans;
     font-size: 12px;
     font-weight: 600;
-    color: $accent-primary;
+    color: #636e72;
     background: transparent;
     border: none;
     cursor: pointer;
@@ -80,10 +67,9 @@ $font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans
     display: flex;
     align-items: center;
     gap: 6px;
-    transition: opacity 0.2s ease;
-    opacity: 0.7;
+    transition: color 0.15s ease;
 
-    &:hover {
-        opacity: 1;
+    @include hover {
+        color: $text-dark;
     }
 }

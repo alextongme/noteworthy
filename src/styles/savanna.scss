@@ -415,9 +415,11 @@ $shards: (
         transform-origin: 40% 70%;
     }
 
-    .home__image--logo:hover,
-    .sidebar__navlink:hover .sidebar__image--logo {
-        animation: lionToss 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+    @media (hover: hover) and (pointer: fine) {
+        .home__image--logo:hover,
+        .sidebar__navlink:hover .sidebar__image--logo {
+            animation: lionToss 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+        }
     }
 
     .pawTrail--walking .pawTrail__step {

@@ -25,10 +25,13 @@ $text-inverse-muted: rgba(253, 246, 228, 0.6);
 $border-light: rgba(0, 0, 0, 0.06);
 $border-dark: rgba(255, 255, 255, 0.08);
 
-$shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08);
-$shadow-md: 0 4px 12px rgba(0, 0, 0, 0.1);
-$shadow-lg: 0 8px 30px rgba(0, 0, 0, 0.12);
-$shadow-xl: 0 20px 60px rgba(0, 0, 0, 0.15);
+// The one shadow, for things that float over the page: the notebook menu,
+// the notebook form and the phone menu. Everything else is flat with a 1px
+// border, and nothing lifts on hover.
+$shadow-float: 0 10px 30px rgba(38, 50, 56, 0.14), 0 1px 3px rgba(38, 50, 56, 0.08);
+
+// Green is the one accent: the main button on a screen, what is active, and
+// small marks. Gold belongs to the lion's sun and stays in the decoration.
 
 $radius-sm: 6px;
 $radius-md: 10px;
@@ -41,6 +44,38 @@ $font-display: 'CaeciliaLTStd-Bold', Georgia, serif;
 $transition-fast: 0.15s ease;
 $transition-base: 0.25s ease;
 $transition-slow: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+
+// ============================================
+// HOVER AND FOCUS
+// ============================================
+// Hover styles only where there is a mouse, so a tap on a phone doesn't
+// leave a stuck hover. The same style shows on keyboard focus.
+@mixin hover {
+    @media (hover: hover) and (pointer: fine) {
+        &:hover { @content; }
+    }
+    &:focus-visible { @content; }
+}
+
+// A bordered text field with focus: a green border and a soft green ring,
+// in place of the outline every other control gets.
+@mixin field-focus {
+    outline: none;
+    border-color: $accent-primary;
+    box-shadow: 0 0 0 3px rgba(1, 168, 45, 0.22);
+}
+
+// An icon or text button with no box of its own.
+@mixin bare-button {
+    appearance: none;
+    background: none;
+    border: 0;
+    padding: 0;
+    margin: 0;
+    font: inherit;
+    color: inherit;
+    text-align: inherit;
+}
 
 // ============================================
 // BASE
@@ -62,18 +97,25 @@ select,
     cursor: pointer;
 }
 
-// Keyboard focus. Buttons set outline: none for mouse clicks; :focus-visible
-// puts a ring back only for the keyboard. :is() lifts this above those
-// single-class rules. Green holds 3:1 on both the dark and light backgrounds.
-:is(a, button, [role="button"], input[type="submit"], input[type="button"]):focus-visible {
-    outline: 2px solid $accent-primary;
-    outline-offset: 3px;
+// One focus ring for everything: ink on the light panels, cream on the dark
+// ones. Bordered text fields use field-focus instead.
+:root {
+    --ring: #{$text-dark};
 }
 
-// The landing, login and signup pages are dark and their main buttons are
-// green, so the ring there is cream.
-:is(.home, .sessionForm) :is(a, button, [role="button"], input[type="submit"], input[type="button"]):focus-visible {
-    outline-color: $text-inverse;
+.home,
+.sessionForm,
+.sidebar,
+.main__mobileBar,
+.notesIntro,
+.notebooksIntro,
+.main--dark-mode {
+    --ring: #{$text-inverse};
+}
+
+:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
 }
 
 // ============================================
@@ -90,26 +132,21 @@ select,
     padding: 12px 28px;
     border: none;
     border-radius: $radius-md;
-    transition: all $transition-base;
+    transition: background-color $transition-fast;
     letter-spacing: 0.02em;
-    outline: none;
     cursor: pointer;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 8px;
-}
 
-.universal__button:hover {
-    background: $accent-primary-dark;
-    transform: translateY(-1px);
-    box-shadow: 0 4px 15px rgba(1, 168, 45, 0.35);
-}
+    @include hover {
+        background: $accent-primary-dark;
+    }
 
-.universal__button:active {
-    transform: translateY(0);
-    box-shadow: none;
-    background: rgb(182, 106, 232);
+    &:active {
+        background: $accent-primary-dark;
+    }
 }
 
 // ============================================
@@ -124,15 +161,12 @@ select,
     font-size: 14px;
     box-sizing: border-box;
     background-color: $bg-white;
-    transition: all $transition-fast;
+    transition: border-color $transition-fast, box-shadow $transition-fast;
     color: $text-dark;
 }
 
 .universal__input:focus {
-    outline: none;
-    border-color: $accent-primary;
-    box-shadow: 0 0 0 3px rgba(1, 168, 45, 0.12);
-    background-color: #fcf3cc;
+    @include field-focus;
 }
 
 .universal__input::placeholder {

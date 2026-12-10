@@ -1,146 +1,148 @@
 // ============================================
 // TAGS VIEW
+// A light page with a header like Notebooks: tags are content, and the dark
+// slate is for the sidebar and the empty welcome panels.
 // ============================================
-$bg-dark: #263238;
-$bg-dark-secondary: #2c3940;
-$accent-primary: #01A82D;
-$accent-primary-light: #21C0FF;
-$accent-secondary: #89DDFF;
+$bg-light: #f8f9fc;
+$bg-white: #ffffff;
 $accent-danger: #F07178;
-$accent-warning: #F5B625;
-$accent-success: #269814;
-$text-inverse: #FDF6E4;
-$text-inverse-muted: rgba(253, 246, 228, 0.6);
+$text-dark: #2d3436;
+$text-medium: #636e72;
 $font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-$radius-lg: 16px;
-
-// Tag palette
-$tag-colors: (
-    0: #01A82D,
-    1: #e17055,
-    2: #F5B625,
-    3: #269814,
-    4: #21C0FF,
-    5: #fd79a8,
-    6: #2d3436,
-    7: #FDF6E4,
-);
+$radius-md: 10px;
 
 .tags {
     grid-column: 2 / 4;
     grid-row: 1 / 2;
-    background-color: $bg-dark;
-    display: grid;
-    grid-template-rows: 100px 1fr 60px;
+    background-color: $bg-light;
+    display: flex;
+    flex-direction: column;
     overflow-y: auto;
 }
 
 .tags__header {
     width: 100%;
-    grid-row: 1 / 2;
+    height: 72px;
+    min-height: 72px;
     display: flex;
     align-items: center;
-    font-size: 20px;
+    gap: 12px;
     font-family: $font-sans;
-    font-weight: 700;
-    color: $text-inverse;
-    padding: 0 32px;
-}
+    color: $text-dark;
+    padding: 0 40px;
+    background: $bg-white;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.06);
 
-.tags__header--icon {
-    margin-right: 12px;
-    font-size: 24px;
-}
-
-.tags__grid {
-    grid-row: 2 / 3;
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-    gap: 20px;
-    padding: 0 32px 32px;
-}
-
-.tag__container {
-    height: 240px;
-    background: rgba(255, 255, 255, 0.03);
-    border: 1px solid rgba(255, 255, 255, 0.06);
-    border-radius: $radius-lg;
-    color: $text-inverse;
-    padding: 28px;
-    display: grid;
-    grid-template-rows: 1fr auto auto;
-    gap: 8px;
-    transition: all 0.3s ease;
-    cursor: pointer;
-
-    &:hover {
-        transform: translateY(-4px);
-        border-color: rgba(1, 168, 45, 0.3);
-        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+    .universal__h2 {
+        font-size: 22px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
     }
 }
 
-@each $num, $color in $tag-colors {
-    .tag__container--#{$num}:hover {
-        background: $color;
-        border-color: $color;
-        color: white !important;
+.tags__header--icon {
+    font-size: 18px;
+    color: $text-medium;
+}
+
+.tags__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 16px;
+    padding: 32px 40px;
+}
+
+// The whole card opens the tag: the name's link stretches over it, and the
+// delete button sits above that.
+.tag__container {
+    position: relative;
+    min-height: 132px;
+    background: $bg-white;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: $radius-md;
+    color: $text-dark;
+    padding: 20px 20px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    transition: border-color 0.15s ease;
+
+    @media (hover: hover) and (pointer: fine) {
+        &:hover {
+            border-color: rgba(0, 0, 0, 0.24);
+        }
+    }
+
+    &:focus-within {
+        border-color: rgba(0, 0, 0, 0.24);
     }
 }
 
 .tag__link {
-    grid-row: 1 / 2;
     font-family: $font-sans;
-    font-size: 36px;
-    font-weight: 800;
+    font-size: 22px;
+    font-weight: 700;
     color: inherit;
     text-overflow: ellipsis;
     overflow: hidden;
     white-space: nowrap;
     text-decoration: none;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.01em;
+
+    &::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+    }
 }
 
 .tag__numOfItems {
-    grid-row: 2 / 3;
-    align-self: center;
     font-family: $font-sans;
     font-size: 13px;
-    color: $text-inverse-muted;
+    color: $text-medium;
     font-weight: 500;
 }
 
 .tag__footer--container {
-    grid-row: 3 / 4;
-    width: 100%;
+    margin-top: auto;
     display: flex;
-    justify-content: space-between;
-    align-self: flex-end;
+    justify-content: flex-end;
 }
 
 .tag__icon {
-    font-size: 16px;
-    color: $text-inverse-muted;
-    cursor: pointer !important;
-    transition: color 0.2s ease;
+    @include bare-button;
+    position: relative;
+    z-index: 1;
+    font-size: 14px;
+    line-height: 1;
+    padding: 8px;
+    margin: 0 -8px -4px 0;
+    border-radius: 6px;
+    color: $text-medium;
+    cursor: pointer;
+    transition: color 0.15s ease, background-color 0.15s ease;
 
-    &:hover {
+    @include hover {
         color: $accent-danger;
+        background: rgba(240, 113, 120, 0.1);
     }
 }
 
 @media (max-width: 900px) {
     .tags__header {
         padding: 0 16px;
+        height: 64px;
+        min-height: 64px;
     }
 
     .tags__grid {
         grid-template-columns: 1fr;
-        padding: 0 16px 16px;
+        padding: 16px;
+        gap: 12px;
     }
 
     .tag__container {
-        height: 180px;
-        padding: 20px;
+        min-height: 112px;
     }
 }

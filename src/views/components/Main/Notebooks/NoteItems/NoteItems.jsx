@@ -66,10 +66,14 @@ const NoteItems = ({notebook, notes, users}) => {
 
                 <td
                     className="notebooks__tableCol notebookNoteItems__tableCol">
-                    <i
-                        className="fas fa-trash-alt notebookNoteItems__delete"
-                        onClick={(e) => handleDeleteNote(e, note_id)}
-                    />
+                    <button
+                        type="button"
+                        className="notebookNoteItems__delete"
+                        aria-label="Delete note"
+                        title="Delete note"
+                        onClick={(e) => handleDeleteNote(e, note_id)}>
+                        <i className="fas fa-trash-alt" aria-hidden="true" />
+                    </button>
                 </td>
             </tr>
         );

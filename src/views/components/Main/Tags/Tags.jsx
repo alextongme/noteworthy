@@ -22,7 +22,14 @@ const Tags = (props) => {
                 <h2 className="universal__h2 tag__numOfItems">{tag.note_ids.length} {tag.note_ids.length === 1 ? 'note' : 'notes'}</h2>
 
                 <section className="tag__footer--container">
-                    <i className="fas fa-trash-alt tag__icon" onClick={() => dispatch(deleteTag(tag.id))} />
+                    <button
+                        type="button"
+                        className="tag__icon"
+                        aria-label={`Delete tag ${tag.name}`}
+                        title="Delete tag"
+                        onClick={() => dispatch(deleteTag(tag.id))}>
+                        <i className="fas fa-trash-alt" aria-hidden="true" />
+                    </button>
                 </section>
             </div>
         ));
@@ -31,7 +38,7 @@ const Tags = (props) => {
     return (
         <div className="tags">
             <section className="tags__header">
-                <i className="fas fa-tag tags__header--icon"></i>
+                <i className="fas fa-tag tags__header--icon" aria-hidden="true"></i>
                 <h2 className="universal__h2">Tags</h2>
             </section>
 

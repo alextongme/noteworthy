@@ -20,12 +20,6 @@ $radius-sm: 6px;
     display: grid;
     padding: 24px 40px;
     background: $bg-white;
-    animation: editorFadeIn 0.3s ease-out;
-}
-
-@keyframes editorFadeIn {
-    from { opacity: 0; }
-    to { opacity: 1; }
 }
 
 // Header
@@ -51,7 +45,7 @@ $radius-sm: 6px;
 .noteEditor__saveStatus {
     font-family: $font-sans;
     font-size: 12px;
-    color: $text-light;
+    color: $text-medium;
 }
 
 .noteEditor__saveStatus--error {
@@ -60,51 +54,56 @@ $radius-sm: 6px;
 
 .noteEditor__icons {
     font-size: 16px;
-    color: $accent-primary;
+    color: $text-medium;
     cursor: default;
 }
 
+// The notebook the note is in, as a link back to it.
 .noteEditor__h2--header {
     font-size: 14px;
     font-family: $font-sans;
     font-weight: 600;
-    color: $accent-primary;
+    color: $text-medium;
     text-decoration: none;
+}
 
-    &:hover {
-        text-decoration: underline;
+.noteEditor__header--left a {
+    @include hover {
+        .noteEditor__h2--header {
+            color: $text-dark;
+            text-decoration: underline;
+        }
     }
 }
 
-.noteEditor__button--move {
+.noteEditor__button--move,
+.noteEditor__button--trash {
+    @include bare-button;
     font-size: 18px;
-    color: $text-light;
+    line-height: 1;
+    color: $text-medium;
     cursor: pointer;
-    transition: all 0.2s ease;
+    transition: color 0.15s ease, background-color 0.15s ease;
     padding: 6px;
     border-radius: $radius-sm;
+}
 
-    &:hover {
-        color: $accent-primary;
-        background: rgba(1, 168, 45, 0.08);
+.noteEditor__button--move {
+    @include hover {
+        color: $text-dark;
+        background: rgba(0, 0, 0, 0.05);
     }
 }
 
 .noteEditor__button--trash {
-    font-size: 18px;
-    color: $text-light;
-    cursor: pointer;
-    transition: all 0.2s ease;
-    padding: 6px;
-    border-radius: $radius-sm;
-
-    &:hover {
+    @include hover {
         color: $accent-danger;
-        background: rgba(240, 113, 120, 0.08);
+        background: rgba(240, 113, 120, 0.1);
     }
 }
 
-// Title input
+// Title input. Like the note body and the tag field, it has no box: it is
+// part of the page, and the caret shows where you are typing.
 .noteEditor__input--title {
     width: 100%;
     grid-row: 2 / 3;
@@ -176,7 +175,7 @@ $radius-sm: 6px;
 
 .noteEditor__tags--label {
     font-size: 13px;
-    color: $text-light;
+    color: $text-medium;
 }
 
 .noteEditor__tags--list {
@@ -193,8 +192,8 @@ $radius-sm: 6px;
     align-items: center;
     gap: 6px;
     padding: 4px 6px 4px 12px;
-    background: $accent-primary;
-    color: white;
+    background: #eef0f6;
+    color: $text-dark;
     border-radius: 20px;
     white-space: nowrap;
     font-size: 12px;
@@ -217,8 +216,7 @@ $radius-sm: 6px;
     cursor: pointer;
     opacity: 0.7;
 
-    &:hover,
-    &:focus-visible {
+    @include hover {
         opacity: 1;
         color: $accent-danger;
         background: $bg-white;
@@ -241,7 +239,7 @@ $radius-sm: 6px;
     padding: 4px 2px;
 
     &::placeholder {
-        color: $text-light;
+        color: $text-medium;
     }
 }
 
@@ -260,7 +258,7 @@ $radius-sm: 6px;
     transition: opacity 0.3s ease;
     font-size: 13px;
     font-family: $font-sans;
-    color: $text-light;
+    color: $text-medium;
     font-weight: 500;
 }
 
@@ -272,22 +270,15 @@ $radius-sm: 6px;
     margin-left: 12px;
     width: 18px;
     opacity: 0.4;
-    transition: opacity 0.2s ease;
-
-    &:hover {
-        opacity: 0.8;
-    }
+    transition: opacity 0.15s ease;
 }
 
-.noteEditor__link--personalWeb {
-    font-family: 'Signerica_Fat';
-    text-decoration: none;
-    font-size: 16px;
-    color: $accent-primary-light;
-    transition: color 0.2s ease;
-
-    &:hover {
-        color: $accent-primary;
+// The icons are inside the links, so the link's hover brings them up.
+.noteEditor__footer a {
+    @include hover {
+        .noteEditor__button {
+            opacity: 0.8;
+        }
     }
 }
 

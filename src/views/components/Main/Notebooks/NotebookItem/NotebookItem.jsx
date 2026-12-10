@@ -10,7 +10,7 @@ class NotebookItem extends React.Component {
         // debugger
         this.state = {
             expanded: false,
-            expandButton: "fas fa-chevron-circle-right chevron-right--notebooks",
+            expandButton: "fas fa-chevron-circle-right",
             dropdown: false,
         }
         this.cssName = props.cssName;
@@ -48,12 +48,12 @@ class NotebookItem extends React.Component {
         if (this.state.expanded == true){
             this.setState({
                 expanded: false,
-                expandButton: "fas fa-chevron-circle-right chevron-right--notebooks"
+                expandButton: "fas fa-chevron-circle-right"
             });
         } else {
             this.setState({
                 expanded: true,
-                expandButton: "fas fa-chevron-circle-down chevron-down--notebooks"
+                expandButton: "fas fa-chevron-circle-down"
             });
         }
     }
@@ -110,7 +110,14 @@ class NotebookItem extends React.Component {
                 <tr className={this.cssName}>
                     <td
                         className="notebooks__tableCol">
-                        <i className={this.state.expandButton} onClick={this.toggleNoteIndex} />
+                        <button
+                            type="button"
+                            className="notebooks__expand"
+                            aria-expanded={this.state.expanded}
+                            aria-label={`Show the notes in ${this.props.notebook.name}`}
+                            onClick={this.toggleNoteIndex}>
+                            <i className={this.state.expandButton} aria-hidden="true" />
+                        </button>
                         <NavLink
                             to={`/main/notebooks/${this.props.notebook.id}/notes`}
                             className="notebooks__links">
@@ -132,10 +139,15 @@ class NotebookItem extends React.Component {
 
                     <td
                         className="notebooks__tableCol">
-                        <i 
-                            className="fas fa-running"
-                            onClick={this.toggleDropdown} 
-                            />
+                        <button
+                            type="button"
+                            className="notebooks__actions"
+                            aria-haspopup="true"
+                            aria-expanded={this.state.dropdown}
+                            aria-label={`Actions for ${this.props.notebook.name}`}
+                            onClick={this.toggleDropdown}>
+                            <i className="fas fa-ellipsis-h" aria-hidden="true" />
+                        </button>
                         {this.dropdown()}
                     </td>
                 </tr>

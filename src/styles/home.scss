@@ -17,6 +17,7 @@ $radius-lg: 16px;
 $radius-xl: 24px;
 $mane-red: #EC1C24;
 $mane-gold: #FBB03B;
+$sun-gold: #F5B625;
 
 .home {
     background-color: $bg-dark;
@@ -46,7 +47,6 @@ $mane-gold: #FBB03B;
 
 .home__image--logo {
     width: 32px;
-    filter: drop-shadow(5px 5px 5px #222);
 }
 
 .home__h1--logo {
@@ -99,7 +99,7 @@ $mane-gold: #FBB03B;
     line-height: 1.15;
     width: 80%;
     font-size: clamp(36px, 4vw, 64px);
-    color: $accent-primary-light;
+    color: $text-inverse;
 }
 
 .home__h2--left {
@@ -129,14 +129,12 @@ $mane-gold: #FBB03B;
     font-family: $font-sans;
     font-weight: 600;
     letter-spacing: 0.04em;
-    transition: all 0.3s ease;
+    transition: background-color 0.15s ease;
     text-decoration: none;
     display: inline-block;
 
-    &:hover {
+    @include hover {
         background: lighten($accent-primary, 5%);
-        transform: translateY(-2px);
-        box-shadow: 0 8px 25px rgba(1, 168, 45, 0.35);
     }
 }
 
@@ -150,12 +148,11 @@ $mane-gold: #FBB03B;
     background: transparent;
     border: 1px solid rgba(253, 246, 228, 0.35);
     border-radius: $radius-md;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
 
-    &:hover {
+    @include hover {
         background: rgba(253, 246, 228, 0.08);
         border-color: $text-inverse;
-        box-shadow: none;
-        transform: translateY(-2px);
     }
 
     &:active {
@@ -168,7 +165,6 @@ $mane-gold: #FBB03B;
         border-color: rgba(253, 246, 228, 0.35);
         opacity: 0.8;
         cursor: progress;
-        transform: none;
     }
 }
 
@@ -186,7 +182,6 @@ $mane-gold: #FBB03B;
 .home__image--rick {
     height: 85vh;
     max-height: 900px;
-    filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.3));
     object-fit: contain;
 }
 
@@ -202,12 +197,7 @@ $mane-gold: #FBB03B;
     align-items: center;
     gap: 14px;
     z-index: 2;
-    animation: hintPulse 2.5s ease-in-out infinite;
-}
-
-@keyframes hintPulse {
-    0%, 100% { opacity: 0.5; }
-    50% { opacity: 1; }
+    opacity: 0.7;
 }
 
 .home__scrollHint__keys {
@@ -274,7 +264,7 @@ $mane-gold: #FBB03B;
     font-family: $font-display;
     font-size: clamp(28px, 2.8vw, 44px);
     line-height: 1.2;
-    color: $accent-primary;
+    color: $text-inverse;
 }
 
 .home__secondDiv__section {
@@ -294,13 +284,6 @@ $mane-gold: #FBB03B;
     border-radius: $radius-lg;
     background: rgba(255, 255, 255, 0.03);
     border: 1px solid rgba(255, 255, 255, 0.06);
-    transition: all 0.3s ease;
-
-    &:hover {
-        background: rgba(255, 255, 255, 0.06);
-        border-color: rgba(1, 168, 45, 0.2);
-        transform: translateY(-2px);
-    }
 }
 
 .home__secondDiv__feature {
@@ -308,16 +291,9 @@ $mane-gold: #FBB03B;
     border-radius: $radius-lg;
     background: rgba(255, 255, 255, 0.03);
     border: 1px solid rgba(255, 255, 255, 0.06);
-    transition: all 0.3s ease;
     display: flex;
     flex-direction: column;
     gap: 6px;
-
-    &:hover {
-        background: rgba(255, 255, 255, 0.06);
-        border-color: rgba(1, 168, 45, 0.2);
-        transform: translateY(-2px);
-    }
 }
 
 .home__secondDiv__featureTitle {
@@ -327,12 +303,12 @@ $mane-gold: #FBB03B;
     font-family: $font-sans;
     font-size: 16px;
     font-weight: 600;
-    color: $accent-warning;
+    color: $text-inverse;
 }
 
 .home__secondDiv__featureIcon {
     font-size: 14px;
-    color: $accent-warning;
+    color: $sun-gold;
 }
 
 .home__secondDiv__featureText {
@@ -350,8 +326,7 @@ $mane-gold: #FBB03B;
     border-radius: 12px;
     overflow: hidden;
     background: #11191c;
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
+    border: 1px solid rgba(255, 255, 255, 0.12);
 }
 
 .browserFrame__bar {
@@ -424,7 +399,7 @@ $mane-gold: #FBB03B;
 
 .home__thirdDiv__img {
     font-size: clamp(48px, 6vw, 80px);
-    color: $accent-secondary;
+    color: $sun-gold;
 }
 
 .home__thirdDiv__h1 {
@@ -432,7 +407,7 @@ $mane-gold: #FBB03B;
     font-family: $font-display;
     font-size: clamp(28px, 3vw, 48px);
     line-height: 1.2;
-    color: $accent-warning;
+    color: $text-inverse;
 }
 
 .home__thirdDiv__h2 {
@@ -468,7 +443,7 @@ $mane-gold: #FBB03B;
     font-family: $font-sans;
     font-size: 16px;
     font-weight: 600;
-    color: $accent-primary;
+    color: $text-inverse;
 }
 
 .home__thirdDiv__cardText {
@@ -522,14 +497,7 @@ $mane-gold: #FBB03B;
     border-radius: $radius-lg;
     background: rgba(255, 255, 255, 0.03);
     border: 1px solid rgba(255, 255, 255, 0.06);
-    transition: all 0.3s ease;
     position: relative;
-
-    &:hover {
-        background: rgba(255, 255, 255, 0.06);
-        border-color: rgba(245, 182, 37, 0.3);
-        transform: translateY(-4px);
-    }
 }
 
 .home__fourthDiv__stepNumber {
@@ -561,7 +529,7 @@ $mane-gold: #FBB03B;
     font-weight: 700;
     font-size: 14px;
     letter-spacing: 0.08em;
-    color: $accent-primary;
+    color: $text-inverse;
     text-align: center;
 }
 
@@ -621,10 +589,9 @@ $mane-gold: #FBB03B;
     display: flex;
     flex-direction: column;
     padding: 40px;
-    background: rgba(38, 50, 56, 0.8);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: $bg-dark;
+    border: 1px solid rgba(255, 255, 255, 0.12);
     border-radius: $radius-lg;
-    backdrop-filter: blur(10px);
 }
 
 .home__signupForm__input {
@@ -638,9 +605,7 @@ $mane-gold: #FBB03B;
 
     &:focus {
         background: rgba(255, 255, 255, 0.08);
-        border-color: $accent-primary;
-        box-shadow: 0 0 0 3px rgba(1, 168, 45, 0.15);
-        outline: none;
+        @include field-focus;
     }
 
     &::placeholder {
@@ -665,7 +630,7 @@ $mane-gold: #FBB03B;
 .home__fifthDiv__h1 {
     font-family: $font-display;
     font-size: clamp(28px, 3vw, 44px);
-    color: $accent-warning;
+    color: $text-inverse;
     line-height: 1.2;
     text-shadow: 1px 1px 1px black;
 }
@@ -703,7 +668,6 @@ $mane-gold: #FBB03B;
 
 .home__fifthDiv__footerLogo {
     width: 24px;
-    filter: drop-shadow(2px 2px 4px rgba(0, 0, 0, 0.5));
 }
 
 .home__fifthDiv__footerName {
@@ -729,10 +693,15 @@ $mane-gold: #FBB03B;
     object-fit: cover;
     opacity: 1;
     filter: invert(95%) sepia(11%) saturate(704%) hue-rotate(317deg) brightness(105%) contrast(98%);
-    transition: opacity 0.2s ease;
+    transition: opacity 0.15s ease;
+}
 
-    &:hover {
-        opacity: 0.5;
+// The icon is an image inside the link, so the link's hover dims it.
+.home__fifthDiv__footerRight a {
+    @include hover {
+        .home__button {
+            opacity: 0.6;
+        }
     }
 }
 
@@ -746,14 +715,12 @@ $mane-gold: #FBB03B;
 // ============================================
 @media (max-width: 768px) {
     // Content scrolls under the navbar here (no snapping), so it gets a
-    // frosted backing.
+    // solid backing.
     .home__navbar {
         height: 56px;
         padding: 0 16px;
-        background: rgba(30, 40, 45, 0.72);
-        backdrop-filter: blur(12px);
-        -webkit-backdrop-filter: blur(12px);
-        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        background: $bg-dark;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
 
     // Narrower, so the two sit side by side on a phone.
