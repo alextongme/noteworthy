@@ -53,7 +53,7 @@ module.exports = {
       favicon: './public/favicon.ico'
     }),
     new MiniCssExtractPlugin({
-      filename: 'application.css'
+      filename: 'application.[contenthash:8].css'
     })
   ],
   devtool: 'source-map',
