@@ -103,21 +103,25 @@ $cream: #FDF6E4;
     opacity: 0.55;
 }
 
-// left, top, size, twinkle seconds. Kept to the side gutters and the band
-// under the navbar, clear of the panel's text. Dusk shows the first five.
+// left, top, size, twinkle seconds. Scattered over the whole sky, the middle
+// included; the moon's corner is left clear. Dusk shows the first five.
 $stars: (
-    (3%, 20%, 4px, 4.2s),
-    (95%, 17%, 3px, 5.6s),
-    (41%, 12%, 5px, 3.8s),
-    (97%, 54%, 3px, 6.1s),
-    (5.5%, 62%, 4px, 4.9s),
-    (27%, 14.5%, 3px, 5.2s),
-    (58%, 13%, 4px, 4.4s),
-    (73%, 15%, 5px, 6.4s),
-    (2%, 90%, 3px, 3.6s),
-    (94.5%, 82%, 4px, 5.8s),
-    (66%, 11%, 3px, 4.6s),
-    (6%, 40%, 3px, 5.1s)
+    (8%, 22%, 4px, 4.2s),
+    (52%, 8%, 3px, 5.6s),
+    (34%, 31%, 5px, 3.8s),
+    (71%, 44%, 3px, 6.1s),
+    (17%, 58%, 4px, 4.9s),
+    (24%, 12%, 3px, 5.2s),
+    (62%, 23%, 4px, 4.4s),
+    (93%, 9%, 5px, 6.4s),
+    (4%, 86%, 3px, 3.6s),
+    (88%, 64%, 4px, 5.8s),
+    (37%, 41%, 3px, 4.6s),
+    (79%, 33%, 3px, 5.1s),
+    (13%, 39%, 3px, 4.8s),
+    (96%, 41%, 4px, 5.4s),
+    (11%, 71%, 3px, 6.2s),
+    (77%, 84%, 3px, 4.1s)
 );
 
 @for $i from 1 through length($stars) {

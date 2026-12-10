@@ -79,6 +79,19 @@ $drac-muted: mix($drac-comment, $drac-fg, 70%);
     }
     .custom__select select { color: $drac-muted; }
 
+    // Sidebar icons: each its own Dracula color
+    .sidebar {
+        .fa-user-circle { color: $drac-purple; }
+        .fa-chalkboard-teacher { color: $drac-cyan; }
+        .fa-edit { color: $drac-green; }
+        .fa-book { color: $drac-orange; }
+        .fa-sticky-note { color: $drac-pink; }
+        .fa-tags { color: $drac-cyan; }
+        .fa-moon, .fa-sun { color: $drac-yellow; }
+        .fa-sign-out-alt { color: $drac-red; }
+        .fa-arrows-alt-h { color: $drac-comment; }
+    }
+
     // ── Notes Nav (middle column) ──
     .notesNav {
         background-color: darken($drac-bg, 2%);
@@ -308,25 +321,26 @@ $drac-muted: mix($drac-comment, $drac-fg, 70%);
     .notebooksIntro__subtitle { color: $drac-muted; }
 
     // ── Tags ──
-    .tags { background-color: darken($drac-bg, 2%); }
-    .tags__header {
-        color: $drac-fg;
-        background: $drac-bg;
-        border-bottom-color: $drac-current;
-    }
-    .tags__header--icon { color: $drac-muted; }
+    .tags { background-color: $drac-bg; }
+    .tags__header { color: $drac-fg; }
 
     .tag__container {
-        background: $drac-bg;
-        border-color: $drac-current;
+        background: $drac-current;
+        border-color: rgba($drac-comment, 0.3);
         color: $drac-fg;
 
-        @media (hover: hover) and (pointer: fine) {
-            &:hover { border-color: $drac-comment; }
-        }
-
-        &:focus-within { border-color: $drac-comment; }
+        &:hover { border-color: $drac-purple; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4); }
     }
+
+    // Each tag card gets a Dracula accent color
+    .tag__container--0 { border-left: 3px solid $drac-purple; .tag__link { color: $drac-purple; } }
+    .tag__container--1 { border-left: 3px solid $drac-pink; .tag__link { color: $drac-pink; } }
+    .tag__container--2 { border-left: 3px solid $drac-cyan; .tag__link { color: $drac-cyan; } }
+    .tag__container--3 { border-left: 3px solid $drac-green; .tag__link { color: $drac-green; } }
+    .tag__container--4 { border-left: 3px solid $drac-orange; .tag__link { color: $drac-orange; } }
+    .tag__container--5 { border-left: 3px solid $drac-yellow; .tag__link { color: $drac-yellow; } }
+    .tag__container--6 { border-left: 3px solid $drac-red; .tag__link { color: $drac-red; } }
+    .tag__container--7 { border-left: 3px solid $drac-fg; .tag__link { color: $drac-fg; } }
 
     .tag__numOfItems { color: $drac-muted; }
     .tag__icon {

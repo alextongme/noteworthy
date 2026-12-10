@@ -100,7 +100,7 @@ function Flock() {
     );
 }
 
-const STARS = 12;
+const STARS = 16;
 
 // The strip of land at the foot of a panel, and the sky over it. `time`
 // sets where the day has got to: "day" (low sun), "sunset" (sun half gone),

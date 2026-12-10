@@ -70,6 +70,8 @@ const Sidebar = ({ mobileOpen = false, onCloseMobile = () => {} }) => {
         
         const defaultNbId = parseInt(event.target.value);
         dispatch(updateDefaultNotebook(defaultNbId));
+        // Done choosing: drop focus so the row doesn't stay highlighted.
+        event.target.blur();
     }
 
     function notebookSelector() {

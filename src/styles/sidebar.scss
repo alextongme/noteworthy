@@ -117,6 +117,20 @@ $radius-sm: 6px;
     place-self: center;
 }
 
+// Each icon keeps its own color. Scoped to .sidebar so the same
+// Font Awesome classes elsewhere (the landing page's tag icon) stay unstyled.
+.sidebar {
+    .fa-user-circle { color: $text-inverse-muted; }
+    .fa-chalkboard-teacher { color: $accent-success; }
+    .fa-edit { color: $accent-danger; }
+    .fa-book { color: $accent-primary-light; }
+    .fa-sticky-note { color: $accent-warning; }
+    .fa-tags { color: #fd79a8; }
+    .fa-moon, .fa-sun { color: $accent-warning; }
+    .fa-sign-out-alt { color: rgba(240, 113, 120, 0.7); }
+    .fa-arrows-alt-h { color: $text-inverse-muted; }
+}
+
 // A DEMO guest's photo in place of the person icon.
 .sidebar__avatar {
     width: 24px;
@@ -169,6 +183,13 @@ $radius-sm: 6px;
     &:focus-within select {
         color: $text-inverse;
     }
+
+    // The keyboard ring goes round the whole row, icon included, so it
+    // isn't drawn tight against the text.
+    &:has(select:focus-visible) {
+        outline: 2px solid var(--ring);
+        outline-offset: -2px;
+    }
 }
 
 // appearance: none drops the browser's own padding, so the text starts where
@@ -193,7 +214,7 @@ $radius-sm: 6px;
     text-overflow: ellipsis;
 
     &:focus-visible {
-        outline-offset: -2px;
+        outline: none;
     }
 }
 
