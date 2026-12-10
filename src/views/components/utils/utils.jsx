@@ -29,9 +29,10 @@ export const snippet = (html, maxLength = 200) => {
 
 // A DEMO guest: server/demo/guest.js names each one guest_ plus 16 hex
 // digits. Signups through the app get their email as username, so never
-// match. Guests play Mike Demo (template.json) and get his photo.
+// match. Guests play Mike Demo (template.json) and get his avatar: the
+// drawing from alextong.me (public/brand/alex-cartoon.png) on a square.
 export const isGuest = (user) => !!user && /^guest_[0-9a-f]{16}$/.test(user.username || '');
-export const GUEST_PHOTO = '/images/mike-demo.jpg';
+export const GUEST_PHOTO = '/images/mike-demo.png';
 
 // First and last name, or the username when neither was filled in.
 export const displayName = (user) => {
