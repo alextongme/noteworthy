@@ -46,6 +46,7 @@
   "scripts": {
     "build": "webpack --mode production",
     "dev": "webpack --watch --mode=development",
+    "dev:local": "webpack --mode development && node bin/dev-local.js",
     "start": "node server/app.js",
     "test": "node --test"
   },
