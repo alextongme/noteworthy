@@ -1,5 +1,5 @@
 import React from "react";
-import { Link } from "react-router-dom";
+import { Link, Redirect, Route, Switch } from "react-router-dom";
 
 import Modal from './Modal/Modal';
 import Sidebar from "./Sidebar/Sidebar";
@@ -13,6 +13,18 @@ import NoteEditorContainer from "./Notes/NoteEditor/NoteEditorContainer";
 import Tags from './Tags/Tags'
 
 import { PrivateRoute } from '../../../state/util/route';
+
+// Every page under /main. Any other /main address goes to the notes list.
+const MAIN_PAGES = [
+    '/main/notebooks',
+    '/main/notebooks/:notebookId/notes',
+    '/main/notebooks/:notebookId/notes/:noteId',
+    '/main/notes',
+    '/main/notes/:noteId',
+    '/main/tags',
+    '/main/tags/:tagId/notes',
+    '/main/tags/:tagId/notes/:noteId',
+];
 
 // A path that ends in /notes/<id> has a note open.
 const OPEN_NOTE = /\/notes\/\d+\/?$/;
@@ -138,6 +150,11 @@ class Main extends React.Component {
                     exact path='/main/tags/:tagId/notes/:noteId'
                     component={NoteEditorContainer}
                 />
+
+                <Switch>
+                    <Route exact path={MAIN_PAGES} />
+                    <Redirect to="/main/notes" />
+                </Switch>
         </div>
         );
     }

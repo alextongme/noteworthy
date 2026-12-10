@@ -1,56 +1,16 @@
-import React, { useState} from 'react';
-import { useSelector, useDispatch } from 'react-redux';
+import React from 'react';
 import { NavLink } from 'react-router-dom';
-
-// export function LoginForm({lookForUser, login}) {
-//     const [emailFound, setEmailFound] = useState(false);
-//     const [email, setEmail] = useState('');
-//     const [password, setPassword] = useState('');
-
-//     function handleChange(field) {
-//         // return ((event) => {
-//         //     this.setState({
-//         //         [field]: event.currentTarget.value
-//         //     });
-//         // });
-//     }
-
-//     async function handleSubmit(event) {
-//         event.preventDefault();
-
-//         if(emailFound === false) {
-//             await lookForUser(email);
-//             setEmailFound(true);
-//         } else {
-//             const user = {
-//                 "email": email,
-//                 "password": password
-//             };
-//             login(user);
-//         }
-//     }
-
-//     function loginAsDemoUser() {
-
-//     }
-
-//     function showPasswordField() {
-
-//     }
-// }
+import DemoButton from './DemoButton';
 
 class LoginForm extends React.Component {
     constructor(props) {
         super(props);
         this.state = {
-            emailFound: false,
             email: '',
             password: '',
         };
         this.handleSubmit = this.handleSubmit.bind(this);
         this.handleChange = this.handleChange.bind(this);
-        this.loginAsDemo = this.loginAsDemo.bind(this);
-        this.showPasswordField = this.showPasswordField.bind(this)
     }
 
     componentWillUnmount() {
@@ -67,20 +27,10 @@ class LoginForm extends React.Component {
 
     handleSubmit(event) {
         event.preventDefault();
-
-        if(this.state.emailFound === false) {
-            this.props.lookForUser(this.state.email).then(() => {
-                return (this.setState({
-                    emailFound: true
-                }));
-            })
-        } else {
-            const user = {
-                email: this.state.email,
-                password: this.state.password
-            };
-            this.props.login(user);
-        }
+        this.props.login({
+            email: this.state.email,
+            password: this.state.password
+        });
     }
 
     renderErrors() {
@@ -93,28 +43,6 @@ class LoginForm extends React.Component {
                 })}
             </>
         );
-    }
-
-    showPasswordField() {
-        if(this.state.emailFound === true) {
-            return (
-                <input 
-                    type="password"
-                    autoComplete="current-password"
-                    className="universal__input sessionForm__input sessionForm__input--login" 
-                    value={this.state.password} 
-                    onChange={this.handleChange('password')} placeholder="Password" 
-                >
-                </input>
-            )}
-    }
-
-    loginAsDemo() {
-        const demo = {
-            email: 'demo@gmail.com',
-            password: '123456',
-        };
-        this.props.login(demo);
     }
 
     render() {
@@ -131,13 +59,20 @@ class LoginForm extends React.Component {
                         <form onSubmit={this.handleSubmit} className="sessionForm__form">
                             
                             <input 
-                                type="text" 
+                                type="email" 
+                                autoComplete="email"
                                 className="universal__input sessionForm__input" 
                                 value={this.state.email} 
                                 onChange={this.handleChange('email')} placeholder="Email" 
                             />
 
-                            {this.showPasswordField()}
+                            <input 
+                                type="password"
+                                autoComplete="current-password"
+                                className="universal__input sessionForm__input" 
+                                value={this.state.password} 
+                                onChange={this.handleChange('password')} placeholder="Password" 
+                            />
 
                             {this.renderErrors()}
 
@@ -149,11 +84,7 @@ class LoginForm extends React.Component {
 
                         </form>
 
-                        <button 
-                            className="universal__button sessionForm__button sessionForm__button--demo" 
-                            onClick={this.loginAsDemo}>
-                            DEMO
-                        </button>
+                        <DemoButton startDemo={this.props.startDemo} />
                     </div>
 
                     <h2 className="universal__h3 sessionForm__h3--create">

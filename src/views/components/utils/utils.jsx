@@ -7,3 +7,28 @@ export const time = (timestamp) => {
     let timeObj = new Date(timestamp);
     return (timeAgo.format(timeObj));
 }
+
+const ENTITIES = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ' };
+
+// A note's body as a short line of plain text, for the note list. Rendering
+// the stored HTML there would run a Quill per note and load every embedded
+// video; text React escapes runs nothing.
+export const snippet = (html, maxLength = 200) => {
+    const text = String(html || '')
+        .replace(/<(br|\/p|\/li|\/h\d|\/div|\/blockquote|\/pre)\b[^>]*>/gi, ' ')
+        .replace(/<[^>]*>/g, '')
+        .replace(/&(#x[\da-f]+|#\d+|[a-z]+);/gi, (match, code) => {
+            if (code[0] !== '#') return ENTITIES[code.toLowerCase()] || match;
+            const point = code[1].toLowerCase() === 'x' ? parseInt(code.slice(2), 16) : parseInt(code.slice(1), 10);
+            return point > 0 && point <= 0x10ffff ? String.fromCodePoint(point) : match;
+        })
+        .replace(/\s+/g, ' ')
+        .trim();
+    return text.length > maxLength ? `${text.slice(0, maxLength).trimEnd()}…` : text;
+};
+
+// First and last name, or the username when neither was filled in.
+export const displayName = (user) => {
+    const name = [user.first_name, user.last_name].filter(Boolean).join(' ');
+    return name || user.username;
+};

@@ -4,6 +4,8 @@ import ReactDOM from 'react-dom';
 import configureStore from './state/store/store';
 import Root from './routes/root';
 import { checkSession } from './state/util/sessionApi';
+import { setUnauthorizedHandler } from './state/util/apiHelper';
+import { sessionEndedHandler } from './state/util/sessionEnded';
 import './styles/index.scss';
 
 document.addEventListener('DOMContentLoaded', async () => {
@@ -25,6 +27,8 @@ document.addEventListener('DOMContentLoaded', async () => {
   } catch (e) {
     store = configureStore();
   }
+
+  setUnauthorizedHandler(sessionEndedHandler(store));
 
   window.getState = store.getState;
 

@@ -149,3 +149,15 @@ select,
     line-height: 1.5;
     color: $text-medium;
 }
+
+// ============================================
+// ERROR BOUNDARY
+// ============================================
+.errorBoundary {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    padding: 96px 24px;
+    text-align: center;
+}

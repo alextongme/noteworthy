@@ -140,15 +140,12 @@ $radius-sm: 6px;
     align-items: center;
 }
 
-.ql-bubble .ql-editor {
-    background: none;
-    height: inherit;
-    overflow: hidden;
-    cursor: pointer;
-    padding: 0;
+.noteNavItem__snippet {
+    font-family: $font-sans;
     font-size: 13px;
     color: $text-medium;
     line-height: 1.5;
+    overflow-wrap: anywhere;
 }
 
 // ============================================

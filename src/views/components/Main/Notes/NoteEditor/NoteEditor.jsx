@@ -2,9 +2,19 @@ import React from "react";
 import ReactQuill from 'react-quill';
 import {NavLink} from 'react-router-dom';
 import NoteTags from './NoteTags';
+import NoteSaver from '../../../../../state/util/noteSaver';
 
 // How long typing has to pause before the note saves.
 const SAVE_DELAY_MS = 1000;
+
+const SAVE_STATUS_TEXT = {
+    saving: 'Saving…',
+    saved: 'Saved',
+    retrying: "Couldn't save. Trying again…",
+    error: "Couldn't save",
+    'too-large': "Couldn't save: this note is too large. Try a smaller image.",
+};
+const SAVE_FAILED = ['retrying', 'error', 'too-large'];
 
 // *************************** AIRBNB CODING SAMPLE - START ***************************
 class NoteEditor extends React.Component {
@@ -15,10 +25,17 @@ class NoteEditor extends React.Component {
             id,
             title,
             body,
-            length: 0
+            length: 0,
+            saveStatus: null
         };
-        // What the server has, so a save goes out only when something changed.
-        this.lastSaved = { title, body };
+        this.saver = new NoteSaver({
+            id,
+            title,
+            body,
+            read: () => ({ title: this.state.title, body: this.state.body }),
+            send: (note, options) => this.props.updateNote(note, options),
+            onStatus: (saveStatus) => { if (this.mounted) this.setState({ saveStatus }); },
+        });
         this.saveTimer = null;
         this.quill = React.createRef();
         // The full toolbar wraps onto three rows on a phone, and its font,
@@ -28,6 +45,9 @@ class NoteEditor extends React.Component {
         this.compactToolbar = window.matchMedia('(max-width: 900px)').matches;
         this.handleQuillChange = this.handleQuillChange.bind(this);
         this.save = this.save.bind(this);
+        this.flush = this.flush.bind(this);
+        this.flushOnHide = this.flushOnHide.bind(this);
+        this.confirmLeave = this.confirmLeave.bind(this);
         this.hideToolbarAndSave = this.hideToolbarAndSave.bind(this);
         this.trash = this.trash.bind(this);
         this.addTag = this.addTag.bind(this);
@@ -49,7 +69,7 @@ class NoteEditor extends React.Component {
             this.setState({ body: content, length }, () => this.scheduleSave());
         } else {
             // Quill rewrote the loaded note into its own HTML: not an edit.
-            this.lastSaved.body = content;
+            this.saver.assumeSaved({ body: content });
             this.setState({ body: content, length });
         }
     }
@@ -63,11 +83,27 @@ class NoteEditor extends React.Component {
     save() {
         clearTimeout(this.saveTimer);
         this.saveTimer = null;
-        const { id, title, body } = this.state;
-        if (this.deleted) return;
-        if (title === this.lastSaved.title && body === this.lastSaved.body) return;
-        this.lastSaved = { title, body };
-        this.props.updateNote({ id, title, body });
+        this.saver.save();
+    }
+
+    // A phone can close a hidden tab without any more events, so a tab that
+    // is hidden or closing sends its last edits now.
+    flushOnHide() {
+        if (document.visibilityState === 'hidden') this.flush();
+    }
+
+    flush() {
+        clearTimeout(this.saveTimer);
+        this.saveTimer = null;
+        return this.saver.flush();
+    }
+
+    // Asks "Leave site?" only when an edit could still be lost: a note too
+    // big to send with keepalive, still on its way.
+    confirmLeave(event) {
+        if (this.flush()) return;
+        event.preventDefault();
+        event.returnValue = '';
     }
 
     showToolbar() {
@@ -85,19 +121,24 @@ class NoteEditor extends React.Component {
     }
 
     componentDidMount() {
+        this.mounted = true;
         this.setState({ length: this.quill.current.getEditor().getLength() - 1 });
-        // Autosaving feature on closing app
-        window.addEventListener('beforeunload', this.save);
+        window.addEventListener('beforeunload', this.confirmLeave);
+        window.addEventListener('pagehide', this.flush);
+        document.addEventListener('visibilitychange', this.flushOnHide);
     }
 
     componentWillUnmount() {
-        window.removeEventListener('beforeunload', this.save);
+        this.mounted = false;
+        window.removeEventListener('beforeunload', this.confirmLeave);
+        window.removeEventListener('pagehide', this.flush);
+        document.removeEventListener('visibilitychange', this.flushOnHide);
         // Opening another note unmounts this one: save what is still waiting.
         this.save();
     }
 
     trash() {
-        this.deleted = true;
+        this.saver.stop();
         clearTimeout(this.saveTimer);
         this.props.deleteNote(this.props.note.id).then(() => (this.props.history.push('/main/notes') ) );
     }
@@ -151,6 +192,11 @@ class NoteEditor extends React.Component {
                         </NavLink>
                     </div>
                     <div className="noteEditor__header--right">
+                        <span
+                            className={`noteEditor__saveStatus${SAVE_FAILED.includes(this.state.saveStatus) ? ' noteEditor__saveStatus--error' : ''}`}
+                            role="status">
+                            {SAVE_STATUS_TEXT[this.state.saveStatus] || ''}
+                        </span>
                         <i className="far fa-folder-open noteEditor__button--move" onClick={() => this.props.moveNote()} />
                         <i className="fas fa-trash-alt noteEditor__button--trash" onClick={this.trash} />
                     </div>

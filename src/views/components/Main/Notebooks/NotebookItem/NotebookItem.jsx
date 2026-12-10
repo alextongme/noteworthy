@@ -120,7 +120,7 @@ class NotebookItem extends React.Component {
 
                     <td
                         className="notebooks__tableCol">
-                        {this.currentUser.first_name} {this.currentUser.last_name}
+                        {ComUtil.displayName(this.currentUser)}
                     </td>
 
                     {this.time()}

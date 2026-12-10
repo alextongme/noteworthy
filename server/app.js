@@ -7,6 +7,7 @@ const morgan = require("morgan");
 const { PORT } = require("./constants");
 const cookieParser = require("cookie-parser");
 const passport = require("passport");
+const { securityHeaders } = require("./middlewares/securityHeaders");
 
 // ROUTES
 const authRoute = require("./routes/auth");
@@ -17,9 +18,24 @@ const usersRoute = require("./routes/users");
 
 const port = PORT || 3001;
 
+// Render sits one proxy in front of the app; trust its X-Forwarded-For so
+// req.ip is the visitor (the DEMO throttle counts per IP).
+app.set("trust proxy", 1);
+app.disable("x-powered-by");
+
+// Express 4 does not catch errors thrown in async handlers. Without this, one
+// such error rejects a promise nobody handles and Node exits. Log it instead.
+process.on("unhandledRejection", (reason) => {
+    console.error("Unhandled rejection:", reason instanceof Error ? reason.stack : reason);
+});
+
 // MIDDLEWARE
+app.use(securityHeaders);
 if (process.env.NODE_ENV !== "test") app.use(morgan("dev"));
-app.use(express.json());
+// Quill stores a pasted image inside the note as base64, so one photo passes
+// express's 100 KB default. Kept at 2 MB because GET /api/notes sends every
+// full body.
+app.use(express.json({ limit: "2mb" }));
 app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());
 app.use(passport.initialize());
@@ -45,6 +61,11 @@ app.use("/api/notes", notesRoute);
 app.use("/api/notebooks", notebooksRoute);
 app.use("/api/tags", tagsRoute);
 app.use("/api/user", usersRoute);
+
+// An API path that doesn't exist gets a JSON 404, not the app's HTML page.
+app.use("/api", (req, res) => {
+    res.status(404).json({ error: "Not found" });
+});
 
 // SPA CATCH-ALL: serve index.html for all non-API routes
 app.get("*", (req, res) => {

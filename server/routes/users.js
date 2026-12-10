@@ -1,10 +1,13 @@
 const express = require("express");
 const router = express.Router();
 const pool = require("../db");
+const { sendError } = require("../errors");
 const { userAuth } = require("../middlewares/auth");
+const { refuseDemoWrites } = require("../middlewares/demoReadOnly");
 const { ownsNotebook } = require("../ownership");
 
 router.use(userAuth);
+router.use(refuseDemoWrites);
 
 // UPDATE default notebook
 router.patch("/", async (req, res) => {
@@ -22,8 +25,7 @@ router.patch("/", async (req, res) => {
 
         res.json({ success: true });
     } catch (error) {
-        console.error(error.message);
-        res.status(422).json({ error: error.message });
+        sendError(res, error);
     }
 });
 

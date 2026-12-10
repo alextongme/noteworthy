@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import { NavLink, useHistory, useRouteMatch } from 'react-router-dom';
 import {matchPath} from 'react-router';
 import { useDispatch, useSelector } from "react-redux";
+import * as ComUtil from '../../utils/utils';
 
 import { logout } from '../../../../state/actions/session';
 import { openModal } from '../../../../state/actions/modal';
@@ -154,7 +155,7 @@ const Sidebar = ({ mobileOpen = false, onCloseMobile = () => {} }) => {
                     <i className="fas fa-user-circle sidebar__icons" />
                     <h3 
                         className="sidebar__titles">
-                        {currentUser.first_name} {currentUser.last_name}
+                        {ComUtil.displayName(currentUser)}
                     </h3>
                     {/* <i className="fas fa-chevron-circle-down chevron-down--sidebar" /> */}
                 </div>

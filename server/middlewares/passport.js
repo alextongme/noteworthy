@@ -13,7 +13,10 @@ const cookieExtractor = (req) => {
 
 const opts = {
     secretOrKey: SECRET,
-    jwtFromRequest: cookieExtractor
+    jwtFromRequest: cookieExtractor,
+    // Logins used to get tokens that never expired. A token older than a
+    // week is refused, whatever it says.
+    jsonWebTokenOptions: { maxAge: "7d" },
 }
 
 passport.use(
