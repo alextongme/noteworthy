@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -o errexit
 
-export NODE_OPTIONS=--openssl-legacy-provider
+
 
 npm install
 npm run build
