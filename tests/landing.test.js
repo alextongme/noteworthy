@@ -1,0 +1,86 @@
+// The landing page says only true things, its keyboard scrolling leaves form
+// fields alone, and index.html describes the live site correctly.
+require("./babel-register");
+
+const { test } = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("fs");
+const path = require("path");
+const React = require("react");
+const { renderToStaticMarkup } = require("react-dom/server");
+const { createStore, applyMiddleware } = require("redux");
+const thunk = require("redux-thunk").default;
+const { Provider } = require("react-redux");
+const { MemoryRouter } = require("react-router-dom");
+
+const rootReducer = require("../src/state/reducers/root").default;
+const Home = require("../src/views/components/Home/Home").default;
+const { isTypingTarget } = require("../src/views/components/Home/Home");
+
+// index.html sets the image paths on window before the bundle runs.
+global.window = { nLogo: "/images/logo.png", lionHome: "/images/lionHome.png", github: "/images/github.png" };
+
+function landingText() {
+    const store = createStore(rootReducer, applyMiddleware(thunk));
+    const html = renderToStaticMarkup(
+        React.createElement(Provider, { store },
+            React.createElement(MemoryRouter, null, React.createElement(Home)))
+    );
+    return html.replace(/<[^>]+>/g, " ").replace(/&#x27;/g, "'").replace(/\s+/g, " ");
+}
+
+test("the landing page has no made-up quotes, numbers or features", () => {
+    const text = landingText();
+
+    for (const made_up of [
+        "Keanu Reeves", "Bernie Sanders", "Barack Obama",
+        "10M+", "47%", "3.2x", "70%", "5x faster", "non-users",
+        "Share your notes", "store your files", "Terms of Service", "Privacy Policy", "powerful search",
+    ]) {
+        assert.ok(!text.includes(made_up), `still says "${made_up}"`);
+    }
+});
+
+test("the landing page lists what the app really does", () => {
+    const text = landingText();
+
+    for (const line of ["Rich text", "Saves as you type", "Notebooks and tags", "Tongula Mode", "Press DEMO"]) {
+        assert.ok(text.includes(line), `missing "${line}"`);
+    }
+});
+
+test("W, S and the arrows scroll the page, but not while typing in a field", () => {
+    assert.equal(isTypingTarget({ tagName: "INPUT" }), true);
+    assert.equal(isTypingTarget({ tagName: "TEXTAREA" }), true);
+    assert.equal(isTypingTarget({ tagName: "SELECT" }), true);
+    assert.equal(isTypingTarget({ tagName: "DIV", isContentEditable: true }), true);
+    assert.equal(isTypingTarget({ tagName: "BODY" }), false);
+    assert.equal(isTypingTarget({ tagName: "DIV", isContentEditable: false }), false);
+    assert.equal(isTypingTarget(null), false);
+});
+
+test("index.html points shares at the live site with a correct image", () => {
+    const html = fs.readFileSync(path.join(__dirname, "..", "src", "index.html"), "utf8");
+    const meta = (property) => {
+        const match = html.match(new RegExp(`<meta property="${property}" content="([^"]*)"`));
+        return match && match[1];
+    };
+
+    assert.match(html, /<html lang="en">/);
+    assert.match(html, /<meta name="description" content="[^"]+">/);
+    assert.equal(meta("og:url"), "https://noteworthy-zmkd.onrender.com/");
+    assert.equal(meta("og:image"), "https://noteworthy-zmkd.onrender.com/images/noteworthy.png");
+    assert.equal(meta("og:image:type"), "image/png");
+    assert.ok(meta("og:description"), "og:description uses property=, not name=");
+    assert.ok(!/tongsalex\.com/.test(html));
+    assert.ok(!/Raleway/.test(html), "Raleway is not used anywhere");
+});
+
+test("the Quill stylesheet matches the bundled Quill version", () => {
+    const html = fs.readFileSync(path.join(__dirname, "..", "src", "index.html"), "utf8");
+    const { version } = require("quill/package.json");
+    const versions = [...html.matchAll(/cdn\.quilljs\.com\/([\d.]+)\//g)].map((m) => m[1]);
+
+    assert.ok(versions.length > 0);
+    assert.deepEqual([...new Set(versions)], [version]);
+});

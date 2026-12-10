@@ -257,7 +257,7 @@ $radius-xl: 24px;
     }
 }
 
-.home__secondDiv__quote {
+.home__secondDiv__feature {
     padding: 28px;
     border-radius: $radius-lg;
     background: rgba(255, 255, 255, 0.03);
@@ -265,7 +265,7 @@ $radius-xl: 24px;
     transition: all 0.3s ease;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
+    gap: 12px;
 
     &:hover {
         background: rgba(255, 255, 255, 0.06);
@@ -274,58 +274,31 @@ $radius-xl: 24px;
     }
 }
 
-.home__secondDiv__quoteText {
+.home__secondDiv__featureTitle {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: $font-sans;
+    font-size: 16px;
+    font-weight: 600;
+    color: $accent-warning;
+}
+
+.home__secondDiv__featureIcon {
+    font-size: 14px;
+    color: $accent-warning;
+}
+
+.home__secondDiv__featureText {
     font-family: $font-sans;
     font-weight: 400;
     font-size: clamp(14px, 1.2vw, 17px);
     line-height: 1.7;
     color: $text-inverse;
-    font-style: italic;
-}
-
-.home__secondDiv__quoteAuthor {
-    margin-top: 16px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-family: $font-sans;
-    font-size: 14px;
-    font-weight: 600;
-    color: $accent-warning;
-}
-
-.home__secondDiv__starIcon {
-    font-size: 12px;
-    color: $accent-warning;
-}
-
-.home__secondDiv__stats {
-    width: 100%;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 40px;
-    margin-top: 20px;
-}
-
-.home__secondDiv__stat {
-    text-align: center;
-}
-
-.home__secondDiv__statNumber {
-    font-family: $font-display;
-    font-size: clamp(32px, 3vw, 52px);
-    color: $accent-primary-light;
-}
-
-.home__secondDiv__statLabel {
-    margin-top: 8px;
-    font-family: $font-sans;
-    font-size: 14px;
-    color: $text-inverse-muted;
 }
 
 // ============================================
-// DATA / GRAPHS SECTION (THIRD)
+// EVERYWHERE SECTION (THIRD)
 // ============================================
 .home__content--third {
     height: 100vh;
@@ -368,93 +341,35 @@ $radius-xl: 24px;
     margin-right: auto;
 }
 
-.home__thirdDiv__graphs {
+.home__thirdDiv__cards {
     width: 100%;
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 32px;
 }
 
-.home__thirdDiv__graph {
+.home__thirdDiv__card {
     padding: 28px;
     border-radius: $radius-lg;
     background: rgba(255, 255, 255, 0.03);
     border: 1px solid rgba(255, 255, 255, 0.06);
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 12px;
 }
 
-.home__thirdDiv__graphTitle {
+.home__thirdDiv__cardTitle {
     font-family: $font-sans;
-    font-size: 14px;
-    font-weight: 600;
-    color: $text-inverse;
-    text-align: center;
-}
-
-.home__thirdDiv__bars {
-    display: flex;
-    justify-content: center;
-    align-items: flex-end;
-    gap: 24px;
-    height: 140px;
-    padding-top: 8px;
-}
-
-.home__thirdDiv__barGroup {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 8px;
-}
-
-.home__thirdDiv__bar {
-    width: 48px;
-    border-radius: 6px 6px 0 0;
-    background: rgba(253, 246, 228, 0.15);
-    transition: height 0.6s ease;
-}
-
-.home__thirdDiv__bar--tall { height: 120px; }
-.home__thirdDiv__bar--medium { height: 100px; }
-.home__thirdDiv__bar--short { height: 36px; }
-.home__thirdDiv__bar--tiny { height: 20px; }
-.home__thirdDiv__bar--green { background: $accent-primary; }
-
-.home__thirdDiv__barLabel {
-    font-family: $font-sans;
-    font-size: 11px;
-    color: $text-inverse-muted;
-    white-space: nowrap;
-}
-
-.home__thirdDiv__graphStat {
-    font-family: $font-sans;
-    font-size: 13px;
+    font-size: 16px;
     font-weight: 600;
     color: $accent-primary;
-    text-align: center;
 }
 
-.home__thirdDiv__sparkline {
-    height: 80px;
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-}
-
-.home__thirdDiv__svg {
-    width: 100%;
-    flex: 1;
-}
-
-.home__thirdDiv__sparkLabels {
-    display: flex;
-    justify-content: space-between;
+.home__thirdDiv__cardText {
     font-family: $font-sans;
-    font-size: 11px;
-    color: $text-inverse-muted;
+    font-size: clamp(14px, 1.2vw, 16px);
+    line-height: 1.7;
+    color: $text-inverse;
 }
 
 // ============================================
@@ -647,15 +562,6 @@ $radius-xl: 24px;
     text-shadow: 1px 1px 1px black;
 }
 
-.home__fifthDiv__h3 {
-    margin-top: 20px;
-    font-size: 13px;
-    font-family: $font-sans;
-    color: $text-inverse;
-    line-height: 1.6;
-    text-shadow: 1px 1px 1px black;
-}
-
 // ============================================
 // FIFTH SECTION FOOTER OVERLAY
 // ============================================
@@ -817,11 +723,6 @@ $radius-xl: 24px;
         gap: 16px;
     }
 
-    .home__secondDiv__stats {
-        grid-template-columns: 1fr;
-        gap: 20px;
-    }
-
     // Data section
     .home__content--third {
         height: auto;
@@ -830,7 +731,7 @@ $radius-xl: 24px;
         gap: 32px;
     }
 
-    .home__thirdDiv__graphs {
+    .home__thirdDiv__cards {
         grid-template-columns: 1fr;
         gap: 20px;
     }

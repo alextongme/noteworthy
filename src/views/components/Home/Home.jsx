@@ -7,6 +7,14 @@ import Typist from "react-typist";
 import HeaderIntro from "./HeaderIntro/HeaderIntro";
 import { signup } from '../../../state/actions/session';
 
+// Keys typed into a field are text, not page navigation: W or S in the
+// signup form must not scroll the page.
+export function isTypingTarget(target) {
+    if (!target) return false;
+    const tag = target.tagName;
+    return tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || !!target.isContentEditable;
+}
+
 export default function Home() {
     // Redux selectors
     const currentUser = useSelector((state) => state.session.id );
@@ -22,7 +30,7 @@ export default function Home() {
     useEffect(() => {
         function handleKeyDown(e) {
             const container = snapRef.current;
-            if (!container) return;
+            if (!container || isTypingTarget(e.target)) return;
             const vh = window.innerHeight;
             if (e.key === 'ArrowDown' || e.key === 's' || e.key === 'S') {
                 container.scrollBy({ top: vh, behavior: 'smooth' });
@@ -97,10 +105,6 @@ export default function Home() {
                         onChange={handleChange('password')} 
                         placeholder="New password: 6 characters minimum" 
                     />
-
-                    <h3 className="universal__h3 home__fifthDiv__h3">
-                        By clicking below, I agree to the <strong>Terms of Service</strong> and <strong>Privacy Policy</strong>.
-                    </h3>
 
                     {errorOutputs}
 
@@ -177,7 +181,7 @@ export default function Home() {
                                 for any moment.
                             </Typist>
                             <h2 className="home__h2--left universal__h2">
-                                A new editor, made for the Kings and Queens of all the jungles. Share your notes, store your files, and work from anywhere. With Noteworthy, you'll never need a pen.
+                                A new editor, made for the Kings and Queens of all the jungles. Write, organize and tag your notes from any browser. With Noteworthy, you'll never need a pen.
                             </h2>
                             
                             <NavLink to="/signup" className="home__signupButton universal__button">SIGN UP</NavLink>
@@ -209,54 +213,39 @@ export default function Home() {
                             </h1>
 
                             <section className="home__secondDiv__section">
-                                <div className="home__secondDiv__quote">
-                                    <p className="home__secondDiv__quoteText">
-                                        "I once took the red pill AND the blue pill. Turns out they were both just Noteworthy tabs. Whoa."
+                                <div className="home__secondDiv__feature">
+                                    <h2 className="home__secondDiv__featureTitle">
+                                        <i className="fas fa-pen-fancy home__secondDiv__featureIcon" />
+                                        Rich text
+                                    </h2>
+                                    <p className="home__secondDiv__featureText">
+                                        Fonts, sizes, lists, code blocks, colors, links, pictures and YouTube videos.
                                     </p>
-                                    <div className="home__secondDiv__quoteAuthor">
-                                        <i className="fas fa-star home__secondDiv__starIcon" />
-                                        <span>Keanu Reeves</span>
-                                    </div>
                                 </div>
-                                <div className="home__secondDiv__quote">
-                                    <p className="home__secondDiv__quoteText">
-                                        "I am once again asking you, the American people, to try out Noteworthy. It is free. It has always been free."
+                                <div className="home__secondDiv__feature">
+                                    <h2 className="home__secondDiv__featureTitle">
+                                        <i className="fas fa-save home__secondDiv__featureIcon" />
+                                        Saves as you type
+                                    </h2>
+                                    <p className="home__secondDiv__featureText">
+                                        Your note saves whenever you pause, and the editor tells you when it has.
                                     </p>
-                                    <div className="home__secondDiv__quoteAuthor">
-                                        <i className="fas fa-star home__secondDiv__starIcon" />
-                                        <span>Bernie Sanders</span>
-                                    </div>
                                 </div>
-                                <div className="home__secondDiv__quote">
-                                    <p className="home__secondDiv__quoteText">
-                                        "Let me be clear — if you like your notes, you can keep your notes. Especially on Noteworthy. Yes we can."
+                                <div className="home__secondDiv__feature">
+                                    <h2 className="home__secondDiv__featureTitle">
+                                        <i className="fas fa-folder home__secondDiv__featureIcon" />
+                                        Notebooks and tags
+                                    </h2>
+                                    <p className="home__secondDiv__featureText">
+                                        Keep notes in notebooks, move them between notebooks, and tag them to find related notes.
                                     </p>
-                                    <div className="home__secondDiv__quoteAuthor">
-                                        <i className="fas fa-star home__secondDiv__starIcon" />
-                                        <span>Barack Obama</span>
-                                    </div>
-                                </div>
-                            </section>
-
-                            <section className="home__secondDiv__stats">
-                                <div className="home__secondDiv__stat">
-                                    <h2 className="home__secondDiv__statNumber">3.2x</h2>
-                                    <p className="home__secondDiv__statLabel">faster note organization</p>
-                                </div>
-                                <div className="home__secondDiv__stat">
-                                    <h2 className="home__secondDiv__statNumber">47%</h2>
-                                    <p className="home__secondDiv__statLabel">more productive workflow</p>
-                                </div>
-                                <div className="home__secondDiv__stat">
-                                    <h2 className="home__secondDiv__statNumber">10M+</h2>
-                                    <p className="home__secondDiv__statLabel">notes created worldwide</p>
                                 </div>
                             </section>
                     </li>
 
                     <li className="home__content home__content--third">
                         <section className="home__thirdDiv__top">
-                            <i className="fas fa-chart-line home__thirdDiv__img" />
+                            <i className="fas fa-globe-americas home__thirdDiv__img" />
                             <h1 className="home__thirdDiv__h1">
                                 At work, at home, and everywhere in between
                             </h1>
@@ -265,64 +254,18 @@ export default function Home() {
                             </h2>
                         </section>
 
-                        <section className="home__thirdDiv__graphs">
-                            <div className="home__thirdDiv__graph">
-                                <h3 className="home__thirdDiv__graphTitle">Ideas forgotten per day</h3>
-                                <div className="home__thirdDiv__bars">
-                                    <div className="home__thirdDiv__barGroup">
-                                        <div className="home__thirdDiv__bar home__thirdDiv__bar--tall"></div>
-                                        <span className="home__thirdDiv__barLabel">Without</span>
-                                    </div>
-                                    <div className="home__thirdDiv__barGroup">
-                                        <div className="home__thirdDiv__bar home__thirdDiv__bar--short home__thirdDiv__bar--green"></div>
-                                        <span className="home__thirdDiv__barLabel">With Noteworthy</span>
-                                    </div>
-                                </div>
-                                <p className="home__thirdDiv__graphStat">70% fewer lost ideas</p>
+                        <section className="home__thirdDiv__cards">
+                            <div className="home__thirdDiv__card">
+                                <h3 className="home__thirdDiv__cardTitle">On your phone</h3>
+                                <p className="home__thirdDiv__cardText">The editor fits a phone screen, with one row of the everyday buttons.</p>
                             </div>
-
-                            <div className="home__thirdDiv__graph">
-                                <h3 className="home__thirdDiv__graphTitle">Time spent searching for notes</h3>
-                                <div className="home__thirdDiv__bars">
-                                    <div className="home__thirdDiv__barGroup">
-                                        <div className="home__thirdDiv__bar home__thirdDiv__bar--medium"></div>
-                                        <span className="home__thirdDiv__barLabel">Sticky notes</span>
-                                    </div>
-                                    <div className="home__thirdDiv__barGroup">
-                                        <div className="home__thirdDiv__bar home__thirdDiv__bar--tiny home__thirdDiv__bar--green"></div>
-                                        <span className="home__thirdDiv__barLabel">Noteworthy</span>
-                                    </div>
-                                </div>
-                                <p className="home__thirdDiv__graphStat">5x faster retrieval</p>
+                            <div className="home__thirdDiv__card">
+                                <h3 className="home__thirdDiv__cardTitle">Tongula Mode</h3>
+                                <p className="home__thirdDiv__cardText">A dark theme for late-night writing, one click away in the sidebar.</p>
                             </div>
-
-                            <div className="home__thirdDiv__graph">
-                                <h3 className="home__thirdDiv__graphTitle">Weekly productivity score</h3>
-                                <div className="home__thirdDiv__sparkline">
-                                    <svg viewBox="0 0 200 60" className="home__thirdDiv__svg">
-                                        <polyline
-                                            points="0,50 30,45 60,48 90,35 120,25 150,15 180,10 200,5"
-                                            fill="none"
-                                            stroke="#01A82D"
-                                            strokeWidth="3"
-                                            strokeLinecap="round"
-                                            strokeLinejoin="round"
-                                        />
-                                        <polyline
-                                            points="0,50 30,50 60,52 90,48 120,50 150,49 180,51 200,48"
-                                            fill="none"
-                                            stroke="rgba(253,246,228,0.25)"
-                                            strokeWidth="2"
-                                            strokeDasharray="4,4"
-                                            strokeLinecap="round"
-                                        />
-                                    </svg>
-                                    <div className="home__thirdDiv__sparkLabels">
-                                        <span>Week 1</span>
-                                        <span>Week 8</span>
-                                    </div>
-                                </div>
-                                <p className="home__thirdDiv__graphStat"><span style={{color: '#01A82D'}}>Noteworthy users</span> vs <span style={{opacity: 0.4}}>non-users</span></p>
+                            <div className="home__thirdDiv__card">
+                                <h3 className="home__thirdDiv__cardTitle">Try it first</h3>
+                                <p className="home__thirdDiv__cardText">Press DEMO for your own copy of the sample notes. No sign-up needed.</p>
                             </div>
                         </section>
                     </li>
@@ -356,12 +299,12 @@ export default function Home() {
                             </div>
                             <div className="home__fourthDiv__steps home__fourthDiv__steps--3">
                                 <div className="home__fourthDiv__stepNumber">3</div>
-                                <i className="fab fa-searchengin home__fourthDiv__icons" />
+                                <i className="fas fa-tags home__fourthDiv__icons" />
                                 <h2 className="home__fourthDiv__h2">
                                     STAY ORGANIZED
                                 </h2>
                                 <h3 className="home__fourthDiv__h3">
-                                    Group notes into notebooks, tag them for cross-referencing, and find anything instantly with powerful search.
+                                    Group notes into notebooks, and tag them to find related notes across notebooks.
                                 </h3>
                             </div>
                             <div className="home__fourthDiv__steps home__fourthDiv__steps--4">
