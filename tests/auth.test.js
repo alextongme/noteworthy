@@ -10,12 +10,14 @@ after(async () => {
     await ctx.close();
 });
 
-test("the seeded demo user can log in (the DEMO button)", async () => {
+test("a user can log in, and the password hash is never sent", async () => {
+    await client(ctx.baseUrl).post("/api/auth/register", { email: "ada@example.com", password: "secret123" });
+
     const api = client(ctx.baseUrl);
-    const res = await api.post("/api/auth/login", { email: "demo@gmail.com", password: "123456" });
+    const res = await api.post("/api/auth/login", { email: "ada@example.com", password: "secret123" });
 
     assert.equal(res.status, 200);
-    assert.equal(res.body.email, "demo@gmail.com");
+    assert.equal(res.body.email, "ada@example.com");
     assert.equal(res.body.password, undefined, "the password hash is never sent");
 
     const session = await api.get("/api/auth/session");
@@ -25,7 +27,7 @@ test("the seeded demo user can log in (the DEMO button)", async () => {
 
 test("a wrong password is refused", async () => {
     const api = client(ctx.baseUrl);
-    const res = await api.post("/api/auth/login", { email: "demo@gmail.com", password: "wrong-one" });
+    const res = await api.post("/api/auth/login", { email: "ada@example.com", password: "wrong-one" });
 
     assert.equal(res.status, 400);
     assert.deepEqual(res.body, ["Wrong password."]);
@@ -79,7 +81,7 @@ test("signing up checks the email and the password", async () => {
 
 test("logging out ends the session", async () => {
     const api = client(ctx.baseUrl);
-    await api.post("/api/auth/login", { email: "demo@gmail.com", password: "123456" });
+    await api.post("/api/auth/login", { email: "ada@example.com", password: "secret123" });
     assert.equal((await api.get("/api/auth/session")).status, 200);
 
     assert.equal((await api.post("/api/auth/logout")).status, 200);

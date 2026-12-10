@@ -26,6 +26,14 @@ export function errorMessages(status, data) {
     return [fallbackMessage(status)];
 }
 
+// Called on every 401, so an expired login (a guest after 24 hours) sends the
+// browser back to the login page instead of leaving a broken app. index.jsx
+// sets it once the store exists.
+let onUnauthorized = null;
+export function setUnauthorizedHandler(handler) {
+    onUnauthorized = handler;
+}
+
 export async function apiFetch(url, options = {}) {
     let res;
     try {
@@ -47,6 +55,7 @@ export async function apiFetch(url, options = {}) {
         const error = new Error(res.statusText);
         error.status = res.status;
         error.responseJSON = errorMessages(res.status, data);
+        if (res.status === 401 && onUnauthorized) onUnauthorized();
         throw error;
     }
 

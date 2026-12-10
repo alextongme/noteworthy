@@ -1,7 +1,7 @@
 const express = require("express");
 const router = express.Router();
 const db = require("../db");
-const { register, login, session, logout } = require("../controllers/auth");
+const { register, login, session, logout, guest } = require("../controllers/auth");
 const { userAuth } = require("../middlewares/auth");
 const { userValidation, loginValidation } = require("../validators/auth");
 const { validationMiddleware } = require("../middlewares/validations");
@@ -11,6 +11,7 @@ require("../middlewares/passport");
 router.post("/register", userValidation, validationMiddleware, register);
 router.post("/login", loginValidation, validationMiddleware, login);
 router.post("/logout", logout);
+router.post("/guest", guest);
 router.get("/session", userAuth, session);
 
 // Check if email exists (used by login form before showing password field)

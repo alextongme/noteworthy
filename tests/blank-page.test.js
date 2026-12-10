@@ -293,3 +293,44 @@ test("the error boundary shows its message instead of the children after an erro
     assert.match(html, /Something went wrong\./);
     assert.match(html, /Reload/);
 });
+
+// ---- the per-visitor demo (batch 3) ----
+
+test("DEMO asks the server for a guest, and no password leaves the browser", async () => {
+    const { startDemo } = require("../src/state/actions/session");
+    let sent;
+    const fake = async (url, options) => {
+        sent = { url, method: options.method, body: options.body };
+        return new Response(JSON.stringify({ id: 42, first_name: "Demo" }), { status: 201 });
+    };
+    const store = createStore(rootReducer, applyMiddleware(thunk));
+
+    await withFetch(fake, () => store.dispatch(startDemo()));
+
+    assert.deepEqual(sent, { url: "/api/auth/guest", method: "POST", body: undefined });
+    assert.equal(store.getState().session.id, 42);
+});
+
+test("a 401 while logged in logs out and sends the browser to the login page", async () => {
+    const { setUnauthorizedHandler } = require("../src/state/util/apiHelper");
+    const { sessionEndedHandler, SESSION_ENDED } = require("../src/state/util/sessionEnded");
+    const store = createStore(rootReducer, { session: { id: 42 } }, applyMiddleware(thunk));
+    const location = { hash: "#/main/notes" };
+    setUnauthorizedHandler(sessionEndedHandler(store, location));
+
+    try {
+        await rejection(respond(401, "Unauthorized", "text/plain"));
+
+        assert.equal(store.getState().session.id, null);
+        assert.deepEqual(store.getState().errors.session, [SESSION_ENDED]);
+        assert.equal(location.hash, "#/login");
+
+        // a failed login while logged out (also a 401) is left alone
+        location.hash = "#/login";
+        store.dispatch({ type: "CLEAR_SESSION_ERRORS" });
+        await rejection(respond(401, "Unauthorized", "text/plain"));
+        assert.deepEqual(store.getState().errors.session, []);
+    } finally {
+        setUnauthorizedHandler(null);
+    }
+});

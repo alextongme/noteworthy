@@ -59,6 +59,14 @@ export const login = (user) => (dispatch) => {
     });
 };
 
+export const startDemo = () => (dispatch) => {
+    return APIUtil.startDemo().then((user) => {
+        return dispatch(receiveCurrentUser(user));
+    }, (error) => {
+        return dispatch(receiveErrors(error.responseJSON));
+    });
+};
+
 export const logout = () => (dispatch) => {
     return APIUtil.logout().then((user) => {
         return dispatch(logoutCurrentUser())

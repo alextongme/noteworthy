@@ -26,6 +26,13 @@ test("an email sent as an array is refused, and the server keeps running", async
 });
 
 test("the shared demo account (user 1) can read but not write", async () => {
+    // The seed no longer fills user 1, but the live database still has its
+    // old notes, and old user-1 tokens never expire.
+    await ctx.db.query(`
+        WITH nb AS (INSERT INTO notebooks (user_id, name) VALUES (1, 'Getting Started') RETURNING id),
+        n AS (INSERT INTO notes (user_id, notebook_id, title, body) SELECT 1, id, 'Welcome', '<p>hi</p>' FROM nb RETURNING id),
+        t AS (INSERT INTO tags (author_id, name) VALUES (1, 'tutorial') RETURNING id)
+        INSERT INTO note_tags (note_id, tag_id) SELECT n.id, t.id FROM n, t`);
     const demo = clientAs(ctx.baseUrl, 1);
     const notes = (await demo.get("/api/notes")).body;
     const notebooks = (await demo.get("/api/notebooks")).body;

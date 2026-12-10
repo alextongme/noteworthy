@@ -1,6 +1,7 @@
 const { check } = require("express-validator");
 const db = require("../db");
 const { compare } = require("bcryptjs");
+const { DEMO_USER_ID } = require("../constants");
 
 // EMAIL
 // isString() first: express-validator checks each item of an array, so
@@ -36,6 +37,12 @@ const validLoginFields = check("email").isString().withMessage("User does not ex
 
     if (!user.rows.length) {
         throw new Error("User does not exist");
+    };
+
+    // The old shared demo account and the per-visitor guests have no usable
+    // password; the DEMO button is the way in.
+    if (user.rows[0].id === DEMO_USER_ID || user.rows[0].is_guest) {
+        throw new Error("Use the DEMO button to try Noteworthy.");
     };
 
     const validPassword = await compare(req.body.password, user.rows[0].password);

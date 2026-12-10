@@ -17,6 +17,10 @@ const usersRoute = require("./routes/users");
 
 const port = PORT || 3001;
 
+// Render sits one proxy in front of the app; trust its X-Forwarded-For so
+// req.ip is the visitor (the DEMO throttle counts per IP).
+app.set("trust proxy", 1);
+
 // Express 4 does not catch errors thrown in async handlers. Without this, one
 // such error rejects a promise nobody handles and Node exits. Log it instead.
 process.on("unhandledRejection", (reason) => {

@@ -2,6 +2,9 @@ const db = require("../db");
 const { hash } = require("bcryptjs");
 const { sign } = require("jsonwebtoken");
 const { SECRET } = require("../constants");
+const { createGuest, deleteExpiredGuests, createThrottle, GUEST_TTL_HOURS } = require("../demo/guest");
+
+const allowGuest = createThrottle();
 
 const register = async (req, res) => {
     const { email, password } = req.body;
@@ -82,6 +85,34 @@ const session = async (req, res) => {
     }
 };
 
+// The DEMO button: a throwaway account with its own copy of the demo notes,
+// so no visitor sees what another one wrote.
+const guest = async (req, res) => {
+    if (!allowGuest(req.ip)) {
+        return res.status(429).json({ error: "Too many demo accounts were started recently. Please try again later." });
+    }
+
+    try {
+        await deleteExpiredGuests();
+    } catch (error) {
+        console.error("Guest cleanup failed:", error.message);
+    }
+
+    try {
+        const user = await createGuest();
+        const token = sign({ id: user.id }, SECRET, { expiresIn: `${GUEST_TTL_HOURS}h` });
+
+        return res.status(201).cookie("token", token, {
+            httpOnly: true,
+            sameSite: "lax",
+            maxAge: GUEST_TTL_HOURS * 60 * 60 * 1000,
+        }).json(user);
+    } catch (error) {
+        console.error("Guest creation failed:", error.message);
+        return res.status(500).json({ error: "Couldn't start the demo. Please try again." });
+    }
+};
+
 const logout = async (req, res) => {
     try {
         return res.status(200).clearCookie("token", { httpOnly: true, sameSite: "lax" }).json({
@@ -97,5 +128,6 @@ module.exports = {
     register,
     login,
     session,
-    logout
+    logout,
+    guest
 };

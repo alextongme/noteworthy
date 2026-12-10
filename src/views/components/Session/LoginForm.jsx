@@ -110,11 +110,7 @@ class LoginForm extends React.Component {
     }
 
     loginAsDemo() {
-        const demo = {
-            email: 'demo@gmail.com',
-            password: '123456',
-        };
-        this.props.login(demo);
+        this.props.startDemo();
     }
 
     render() {
