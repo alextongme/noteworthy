@@ -129,3 +129,24 @@ test("the default notebook can be changed", async () => {
     const note = (await api.post("/api/notes", { note: { title: "lands in Inbox" } })).body;
     assert.equal(note.notebook.id, notebook.id);
 });
+
+test("an id that is not a whole number is a 404, not a 500", async () => {
+    for (const id of ["abc", "1.5", "-1", "99999999999"]) {
+        assert.equal((await api.get(`/api/notes/${id}`)).status, 404, `GET /api/notes/${id}`);
+        assert.equal((await api.patch(`/api/notes/${id}`, { note: { title: "x" } })).status, 404);
+        assert.equal((await api.delete(`/api/notes/${id}`)).status, 404);
+        assert.equal((await api.get(`/api/notebooks/${id}`)).status, 404, `GET /api/notebooks/${id}`);
+        assert.equal((await api.delete(`/api/tags/${id}`)).status, 404, `DELETE /api/tags/${id}`);
+    }
+});
+
+test("a tag needs a name, and the name is trimmed", async () => {
+    const note = (await api.post("/api/notes", { note: { title: "needs a tag" } })).body;
+
+    assert.equal((await api.post("/api/tags", { tag: { name: "   ", note_id: note.id } })).status, 422);
+    assert.equal((await api.post("/api/tags", { tag: { note_id: note.id } })).status, 422);
+
+    const tag = await api.post("/api/tags", { tag: { name: "  trimmed  ", note_id: note.id } });
+    assert.equal(tag.status, 201);
+    assert.equal(tag.body.name, "trimmed");
+});

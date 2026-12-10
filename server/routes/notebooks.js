@@ -2,8 +2,10 @@ const express = require("express");
 const router = express.Router();
 const pool = require("../db");
 const { userAuth } = require("../middlewares/auth");
+const { numericId } = require("../middlewares/numericId");
 
 router.use(userAuth);
+router.param("id", numericId("Notebook"));
 
 // Helper: format one of the user's notebooks with note_ids and user_ids for
 // the frontend. Returns null when the notebook is missing or someone else's.

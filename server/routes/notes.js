@@ -3,8 +3,10 @@ const router = express.Router();
 const pool = require("../db");
 const { userAuth } = require("../middlewares/auth");
 const { ownsNotebook } = require("../ownership");
+const { numericId } = require("../middlewares/numericId");
 
 router.use(userAuth);
+router.param("id", numericId("Note"));
 
 // Helper: fetch one of the user's notes with its notebook and tags, formatted
 // for the frontend. Returns null when the note is missing or someone else's.
