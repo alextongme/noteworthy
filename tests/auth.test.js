@@ -30,16 +30,40 @@ test("a wrong password is refused", async () => {
     const res = await api.post("/api/auth/login", { email: "ada@example.com", password: "wrong-one" });
 
     assert.equal(res.status, 400);
-    assert.deepEqual(res.body, ["Wrong password."]);
+    assert.deepEqual(res.body, ["Wrong email or password."]);
     assert.equal((await api.get("/api/auth/session")).status, 401);
 });
 
-test("an unknown email is refused", async () => {
+test("an unknown email gets the same answer as a wrong password", async () => {
     const api = client(ctx.baseUrl);
     const res = await api.post("/api/auth/login", { email: "nobody@example.com", password: "123456" });
 
     assert.equal(res.status, 400);
-    assert.deepEqual(res.body, ["User does not exist"]);
+    assert.deepEqual(res.body, ["Wrong email or password."]);
+
+    const notString = await api.post("/api/auth/login", { email: "ada@example.com", password: ["secret123"] });
+    assert.equal(notString.status, 400);
+    assert.deepEqual(notString.body, ["Wrong email or password."]);
+});
+
+test("emails are stored lower-cased and logins ignore case", async () => {
+    const api = client(ctx.baseUrl);
+    const signup = await api.post("/api/auth/register", { email: " Grace@Example.COM ", password: "secret123" });
+    assert.equal(signup.status, 201);
+    assert.equal(signup.body.email, "grace@example.com");
+
+    const again = await api.post("/api/auth/register", { email: "GRACE@example.com", password: "secret123" });
+    assert.equal(again.status, 400);
+    assert.deepEqual(again.body, ["There is an existing user with this email already."]);
+
+    const login = await client(ctx.baseUrl).post("/api/auth/login", { email: "grace@EXAMPLE.com", password: "secret123" });
+    assert.equal(login.status, 200);
+    assert.equal(login.body.email, "grace@example.com");
+
+    // A row saved before emails were lower-cased.
+    await ctx.db.query("UPDATE users SET email = 'Grace@Example.com' WHERE email = 'grace@example.com'");
+    const old = await client(ctx.baseUrl).post("/api/auth/login", { email: "grace@example.com", password: "secret123" });
+    assert.equal(old.status, 200);
 });
 
 test("the API refuses requests without a login", async () => {

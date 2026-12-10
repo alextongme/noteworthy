@@ -1,6 +1,7 @@
 const express = require("express");
 const router = express.Router();
 const pool = require("../db");
+const { sendError } = require("../errors");
 const { userAuth } = require("../middlewares/auth");
 const { refuseDemoWrites } = require("../middlewares/demoReadOnly");
 const { ownsNotebook } = require("../ownership");
@@ -44,8 +45,7 @@ router.get("/", async (req, res) => {
 
         res.json(result);
     } catch (error) {
-        console.error(error.message);
-        res.status(500).json({ error: error.message });
+        sendError(res, error);
     }
 });
 
@@ -56,8 +56,7 @@ router.get("/:id", async (req, res) => {
         if (!note) return res.status(404).json({ error: "Note not found" });
         res.json(note);
     } catch (error) {
-        console.error(error.message);
-        res.status(500).json({ error: error.message });
+        sendError(res, error);
     }
 });
 
@@ -88,8 +87,7 @@ router.post("/", async (req, res) => {
         const note = await formatNote(rows[0].id, req.user.id);
         res.status(201).json(note);
     } catch (error) {
-        console.error(error.message);
-        res.status(422).json({ error: error.message });
+        sendError(res, error);
     }
 });
 
@@ -131,8 +129,7 @@ router.patch("/:id", async (req, res) => {
         const note = await formatNote(req.params.id, req.user.id);
         res.json(note);
     } catch (error) {
-        console.error(error.message);
-        res.status(422).json({ error: error.message });
+        sendError(res, error);
     }
 });
 
@@ -162,8 +159,7 @@ router.delete("/:id", async (req, res) => {
 
         res.json({ id: note.id, notebook_id: note.notebook_id, tag_ids });
     } catch (error) {
-        console.error(error.message);
-        res.status(500).json({ error: error.message });
+        sendError(res, error);
     }
 });
 

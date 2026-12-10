@@ -1,6 +1,7 @@
 const express = require("express");
 const router = express.Router();
 const pool = require("../db");
+const { sendError } = require("../errors");
 const { userAuth } = require("../middlewares/auth");
 const { refuseDemoWrites } = require("../middlewares/demoReadOnly");
 const { ownsNote } = require("../ownership");
@@ -39,8 +40,7 @@ router.get("/", async (req, res) => {
 
         res.json(result);
     } catch (error) {
-        console.error(error.message);
-        res.status(500).json({ error: error.message });
+        sendError(res, error);
     }
 });
 
@@ -83,8 +83,7 @@ router.post("/", async (req, res) => {
         const tag = await formatTag(tagId, req.user.id);
         res.status(201).json(tag);
     } catch (error) {
-        console.error(error.message);
-        res.status(422).json({ error: error.message });
+        sendError(res, error);
     }
 });
 
@@ -117,8 +116,7 @@ router.delete("/:id", async (req, res) => {
 
         res.json({ id: parseInt(req.params.id) });
     } catch (error) {
-        console.error(error.message);
-        res.status(500).json({ error: error.message });
+        sendError(res, error);
     }
 });
 

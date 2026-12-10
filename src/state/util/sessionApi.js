@@ -22,6 +22,3 @@ export const logout = () =>
 
 export const checkSession = () =>
     apiFetch('/api/auth/session');
-
-export const lookForUser = (email) =>
-    apiFetch(`/api/auth/lookForUser?email=${encodeURIComponent(email)}`);

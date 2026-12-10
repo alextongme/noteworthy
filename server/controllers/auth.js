@@ -3,6 +3,18 @@ const { hash } = require("bcryptjs");
 const { sign } = require("jsonwebtoken");
 const { SECRET } = require("../constants");
 const { createGuest, deleteExpiredGuests, createThrottle, GUEST_TTL_HOURS } = require("../demo/guest");
+const { sendError } = require("../errors");
+
+// A login lasts a week. Guests get a day (GUEST_TTL_HOURS).
+const LOGIN_TTL = "7d";
+
+// Read NODE_ENV each time: the tests set it after this file can load.
+const cookieOptions = (extra) => ({
+    httpOnly: true,
+    sameSite: "lax",
+    secure: process.env.NODE_ENV === "production",
+    ...extra,
+});
 
 const allowGuest = createThrottle();
 
@@ -39,12 +51,11 @@ const register = async (req, res) => {
             [user.id, notebookId, "Your first note!", '<p><span class="ql-font-monospace ql-size-huge">Your first message!</span></p>']
         );
 
-        const token = sign({ id: user.id }, SECRET);
+        const token = sign({ id: user.id }, SECRET, { expiresIn: LOGIN_TTL });
 
-        return res.status(201).cookie("token", token, { httpOnly: true, sameSite: "lax" }).json(user);
+        return res.status(201).cookie("token", token, cookieOptions()).json(user);
     } catch (error) {
-        console.error(error);
-        return res.status(500).json({ error: error.message });
+        return sendError(res, error);
     }
 };
 
@@ -53,7 +64,7 @@ const login = async (req, res) => {
     const payload = { id: user.id };
 
     try {
-        const token = sign(payload, SECRET);
+        const token = sign(payload, SECRET, { expiresIn: LOGIN_TTL });
 
         // Fetch full user data
         const { rows } = await db.query(
@@ -61,9 +72,9 @@ const login = async (req, res) => {
             [user.id]
         );
 
-        return res.status(200).cookie("token", token, { httpOnly: true, sameSite: "lax" }).json(rows[0]);
+        return res.status(200).cookie("token", token, cookieOptions()).json(rows[0]);
     } catch (error) {
-        return res.status(500).json({ error: error.message });
+        return sendError(res, error);
     }
 };
 
@@ -80,8 +91,7 @@ const session = async (req, res) => {
 
         return res.status(200).json(rows[0]);
     } catch (error) {
-        console.error(error);
-        return res.status(500).json({ error: error.message });
+        return sendError(res, error);
     }
 };
 
@@ -102,11 +112,9 @@ const guest = async (req, res) => {
         const user = await createGuest();
         const token = sign({ id: user.id }, SECRET, { expiresIn: `${GUEST_TTL_HOURS}h` });
 
-        return res.status(201).cookie("token", token, {
-            httpOnly: true,
-            sameSite: "lax",
+        return res.status(201).cookie("token", token, cookieOptions({
             maxAge: GUEST_TTL_HOURS * 60 * 60 * 1000,
-        }).json(user);
+        })).json(user);
     } catch (error) {
         console.error("Guest creation failed:", error.message);
         return res.status(500).json({ error: "Couldn't start the demo. Please try again." });
@@ -115,12 +123,12 @@ const guest = async (req, res) => {
 
 const logout = async (req, res) => {
     try {
-        return res.status(200).clearCookie("token", { httpOnly: true, sameSite: "lax" }).json({
+        return res.status(200).clearCookie("token", cookieOptions()).json({
             success: true,
             message: "Logged out successfully."
         });
     } catch (error) {
-        return res.status(500).json({ error: error.message });
+        return sendError(res, error);
     }
 };
 
