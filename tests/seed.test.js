@@ -42,6 +42,20 @@ test("running the seed again adds nothing", async () => {
     assert.deepEqual(await counts(), { users: 1, notebooks: 0, notes: 0, tags: 0 });
 });
 
+test("the seed widens an old 50-character username column to 255", async () => {
+    const width = async () => (await ctx.db.query(
+        "SELECT character_maximum_length AS n FROM information_schema.columns WHERE table_name = 'users' AND column_name = 'username'"
+    )).rows[0].n;
+    assert.equal(await width(), 255);
+
+    await ctx.db.query("ALTER TABLE users ALTER COLUMN username TYPE VARCHAR(50)");
+    const schema = fs.readFileSync(path.join(__dirname, "..", "server", "database.sql"), "utf8");
+    await ctx.db.exec(schema);
+
+    assert.equal(await width(), 255);
+    assert.deepEqual(await counts(), { users: 1, notebooks: 0, notes: 0, tags: 0 });
+});
+
 test("the demo template's names line up", () => {
     const notebooks = template.notebooks.map((n) => n.name);
     const titles = template.notes.map((n) => n.title);
