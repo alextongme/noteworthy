@@ -40,6 +40,16 @@ $font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans
     z-index: 1;
 }
 
+// A DEMO guest's photo (Mike Demo), over the greeting.
+.notesIntro__avatar {
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid $accent-primary-light;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
 .notesIntro__h1 {
     font-family: 'ShoppingScriptDemo';
     font-size: clamp(48px, 8vw, 100px);

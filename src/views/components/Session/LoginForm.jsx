@@ -1,6 +1,7 @@
 import React from 'react';
 import { NavLink } from 'react-router-dom';
 import DemoButton from './DemoButton';
+import FloatField from '../utils/FloatField';
 
 class LoginForm extends React.Component {
     constructor(props) {
@@ -57,21 +58,25 @@ class LoginForm extends React.Component {
 
                     <div className="sessionForm__formContainer">
                         <form onSubmit={this.handleSubmit} className="sessionForm__form">
-                            
-                            <input 
-                                type="email" 
+                            <FloatField
+                                id="login-email"
+                                name="email"
+                                type="email"
                                 autoComplete="email"
-                                className="universal__input sessionForm__input" 
-                                value={this.state.email} 
-                                onChange={this.handleChange('email')} placeholder="Email" 
+                                label="Email"
+                                className="sessionForm__input"
+                                value={this.state.email}
+                                onChange={this.handleChange('email')}
                             />
-
-                            <input 
+                            <FloatField
+                                id="login-password"
+                                name="password"
                                 type="password"
                                 autoComplete="current-password"
-                                className="universal__input sessionForm__input" 
-                                value={this.state.password} 
-                                onChange={this.handleChange('password')} placeholder="Password" 
+                                label="Password"
+                                className="sessionForm__input"
+                                value={this.state.password}
+                                onChange={this.handleChange('password')}
                             />
 
                             {this.renderErrors()}

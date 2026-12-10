@@ -27,6 +27,12 @@ export const snippet = (html, maxLength = 200) => {
     return text.length > maxLength ? `${text.slice(0, maxLength).trimEnd()}…` : text;
 };
 
+// A DEMO guest: server/demo/guest.js names each one guest_ plus 16 hex
+// digits. Signups through the app get their email as username, so never
+// match. Guests play Mike Demo (template.json) and get his photo.
+export const isGuest = (user) => !!user && /^guest_[0-9a-f]{16}$/.test(user.username || '');
+export const GUEST_PHOTO = '/images/mike-demo.jpg';
+
 // First and last name, or the username when neither was filled in.
 export const displayName = (user) => {
     const name = [user.first_name, user.last_name].filter(Boolean).join(' ');

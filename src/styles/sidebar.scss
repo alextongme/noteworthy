@@ -115,6 +115,14 @@ $radius-sm: 6px;
     transition: color 0.2s ease;
 }
 
+// A DEMO guest's photo in place of the person icon.
+.sidebar__avatar {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
 .sidebar__titles {
     grid-column: 2 / 3;
     font-size: 14px;

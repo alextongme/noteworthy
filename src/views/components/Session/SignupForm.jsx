@@ -1,6 +1,7 @@
 import React from 'react';
 import {NavLink} from 'react-router-dom';
 import DemoButton from './DemoButton';
+import FloatField from '../utils/FloatField';
 
 class SignupForm extends React.Component {
     constructor(props) {
@@ -55,19 +56,26 @@ class SignupForm extends React.Component {
 
                     <div className="sessionForm__formContainer">
                         <form onSubmit={this.handleSubmit} className="sessionForm__form">
-                            <input
-                                type="email" 
+                            <FloatField
+                                id="signup-email"
+                                name="email"
+                                type="email"
                                 autoComplete="email"
-                                className="universal__input sessionForm__input" 
-                                value={this.state.email} 
-                                onChange={this.handleChange('email')} placeholder="Email"
+                                label="Email"
+                                className="sessionForm__input"
+                                value={this.state.email}
+                                onChange={this.handleChange('email')}
                             />
-                            <input 
+                            <FloatField
+                                id="signup-password"
+                                name="password"
                                 type="password"
                                 autoComplete="new-password"
-                                className="universal__input sessionForm__input" 
-                                value={this.state.password} 
-                                onChange={this.handleChange('password')} placeholder="New password: 6 characters minimum" 
+                                label="New password"
+                                hint="At least 6 characters."
+                                className="sessionForm__input"
+                                value={this.state.password}
+                                onChange={this.handleChange('password')}
                             />
 
                             {this.renderErrors()}

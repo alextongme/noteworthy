@@ -15,6 +15,8 @@ $font-display: 'CaeciliaLTStd-Bold', Georgia, serif;
 $radius-md: 10px;
 $radius-lg: 16px;
 $radius-xl: 24px;
+$mane-red: #EC1C24;
+$mane-gold: #FBB03B;
 
 .home {
     background-color: $bg-dark;
@@ -110,8 +112,15 @@ $radius-xl: 24px;
     font-size: clamp(15px, 1.2vw, 18px);
 }
 
-.home__signupButton {
+.home__heroActions {
     margin-top: 36px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+}
+
+.home__signupButton {
     padding: 14px 40px;
     font-size: 15px;
     background: $accent-primary;
@@ -128,6 +137,38 @@ $radius-xl: 24px;
         background: lighten($accent-primary, 5%);
         transform: translateY(-2px);
         box-shadow: 0 8px 25px rgba(1, 168, 45, 0.35);
+    }
+}
+
+// TRY THE DEMO: the quieter of the two, so SIGN UP still leads. Less
+// padding than SIGN UP makes up for its border, so the two match in height.
+.home__demoButton {
+    padding: 12px 32px;
+    font-size: 15px;
+    letter-spacing: 0.04em;
+    color: $text-inverse;
+    background: transparent;
+    border: 1px solid rgba(253, 246, 228, 0.35);
+    border-radius: $radius-md;
+
+    &:hover {
+        background: rgba(253, 246, 228, 0.08);
+        border-color: $text-inverse;
+        box-shadow: none;
+        transform: translateY(-2px);
+    }
+
+    &:active {
+        background: rgba(253, 246, 228, 0.12);
+    }
+
+    &:disabled,
+    &:disabled:hover {
+        background: transparent;
+        border-color: rgba(253, 246, 228, 0.35);
+        opacity: 0.8;
+        cursor: progress;
+        transform: none;
     }
 }
 
@@ -208,25 +249,30 @@ $radius-xl: 24px;
 // ============================================
 .home__content--second {
     height: 100vh;
+    box-sizing: border-box;
     display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding-left: 8%;
-    padding-right: 8%;
-    gap: 60px;
+    align-items: center;
+    padding: 72px 8% 0;
+    gap: 56px;
     position: relative;
     background-color: #1a2a2e;
 }
 
-.home__secondDiv__img {
-    font-size: clamp(80px, 12vw, 160px);
-    color: $accent-danger;
-    cursor: default;
+// Words on the left, the real editor on the right.
+.home__secondDiv__copy {
+    flex: 0 1 42%;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+
+.home__secondDiv__preview {
+    flex: 1 1 58%;
 }
 
 .home__secondDiv__h1 {
     font-family: $font-display;
-    font-size: clamp(28px, 3vw, 48px);
+    font-size: clamp(28px, 2.8vw, 44px);
     line-height: 1.2;
     color: $accent-primary;
 }
@@ -234,8 +280,8 @@ $radius-xl: 24px;
 .home__secondDiv__section {
     width: 100%;
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 40px;
+    grid-template-columns: 1fr;
+    gap: 14px;
 }
 
 .home__secondDiv__h2 {
@@ -258,14 +304,14 @@ $radius-xl: 24px;
 }
 
 .home__secondDiv__feature {
-    padding: 28px;
+    padding: 18px 22px;
     border-radius: $radius-lg;
     background: rgba(255, 255, 255, 0.03);
     border: 1px solid rgba(255, 255, 255, 0.06);
     transition: all 0.3s ease;
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 6px;
 
     &:hover {
         background: rgba(255, 255, 255, 0.06);
@@ -292,9 +338,69 @@ $radius-xl: 24px;
 .home__secondDiv__featureText {
     font-family: $font-sans;
     font-weight: 400;
-    font-size: clamp(14px, 1.2vw, 17px);
-    line-height: 1.7;
+    font-size: clamp(14px, 1.1vw, 16px);
+    line-height: 1.6;
     color: $text-inverse;
+}
+
+// A browser window around a screenshot of the app. The dots are the mane
+// red, the sun gold and the app's green.
+.browserFrame {
+    margin: 0;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #11191c;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
+}
+
+.browserFrame__bar {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    height: 34px;
+    padding: 0 14px;
+    background: #2c3940;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+
+    // Same width as the three dots, so the address sits in the middle.
+    &::after {
+        content: "";
+        width: 47px;
+        flex-shrink: 0;
+    }
+}
+
+.browserFrame__dot {
+    width: 11px;
+    height: 11px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: $mane-red;
+
+    &:nth-child(2) { background: $mane-gold; }
+    &:nth-child(3) { background: $accent-primary; }
+}
+
+.browserFrame__address {
+    flex: 0 1 260px;
+    margin: 0 auto;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.06);
+    font-family: $font-sans;
+    font-size: 11px;
+    font-weight: 500;
+    color: $text-inverse-muted;
+}
+
+.browserFrame__image {
+    display: block;
+    width: 100%;
+    height: auto;
 }
 
 // ============================================
@@ -480,8 +586,20 @@ $radius-xl: 24px;
     padding-left: 8%;
     padding-right: 8%;
     position: relative;
+    isolation: isolate;
     background-image: url('/images/2sessionWallpaper.jpeg');
     background-size: cover;
+
+    // Shade behind the headline, so the gold words don't sit on the tiger's
+    // gold stripes. Under the panel's content, over its picture.
+    &::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        pointer-events: none;
+        background: linear-gradient(90deg, rgba(17, 22, 25, 0.88) 0%, rgba(17, 22, 25, 0.6) 38%, rgba(17, 22, 25, 0) 62%);
+    }
 }
 
 .home__fifthDiv__section--left {
@@ -627,9 +745,29 @@ $radius-xl: 24px;
 // MOBILE RESPONSIVE
 // ============================================
 @media (max-width: 768px) {
+    // Content scrolls under the navbar here (no snapping), so it gets a
+    // frosted backing.
     .home__navbar {
         height: 56px;
         padding: 0 16px;
+        background: rgba(30, 40, 45, 0.72);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    // Narrower, so the two sit side by side on a phone.
+    .home__heroActions {
+        justify-content: center;
+        gap: 12px;
+    }
+
+    .home__signupButton {
+        padding: 14px 26px;
+    }
+
+    .home__demoButton {
+        padding: 12px 22px;
     }
 
     .home__navbar--left {
@@ -716,11 +854,13 @@ $radius-xl: 24px;
         min-height: 100vh;
         padding: 60px 24px;
         gap: 32px;
+        flex-direction: column;
+        align-items: stretch;
     }
 
-    .home__secondDiv__section {
-        grid-template-columns: 1fr;
-        gap: 16px;
+    .home__secondDiv__copy,
+    .home__secondDiv__preview {
+        flex: none;
     }
 
     // Data section
@@ -759,6 +899,11 @@ $radius-xl: 24px;
         flex-direction: column;
         padding: 80px 24px 60px;
         gap: 32px;
+    }
+
+    // Text is stacked over the picture here, so the shade runs top to bottom.
+    .home__content--fifth::before {
+        background: linear-gradient(180deg, rgba(17, 22, 25, 0.85) 0%, rgba(17, 22, 25, 0.55) 55%, rgba(17, 22, 25, 0.35) 100%);
     }
 
     .home__fifthDiv__section--left {

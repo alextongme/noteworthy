@@ -1,7 +1,8 @@
 import React from 'react';
 import { PawTrail } from '../utils/Savanna';
 
-// The DEMO button on the login and signup pages. Render's free plan takes
+// The DEMO button on the login and signup pages, and beside SIGN UP on the
+// landing page (with its own label and look). Render's free plan takes
 // about 30 seconds to wake the server, so while the request runs the button
 // says so and can't be pressed again (each press would start another demo).
 class DemoButton extends React.Component {
@@ -30,14 +31,15 @@ class DemoButton extends React.Component {
 
     render() {
         const { waiting } = this.state;
+        const { label = 'DEMO', className = 'sessionForm__button sessionForm__button--demo' } = this.props;
         return (
             <button
                 type="button"
-                className="universal__button sessionForm__button sessionForm__button--demo"
+                className={`universal__button ${className}`}
                 onClick={this.start}
                 disabled={waiting}
                 aria-busy={waiting}>
-                {waiting ? <>Waking the server…<PawTrail walking count={4} /></> : 'DEMO'}
+                {waiting ? <>Waking the server…<PawTrail walking count={4} /></> : label}
             </button>
         );
     }

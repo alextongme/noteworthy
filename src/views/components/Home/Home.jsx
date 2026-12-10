@@ -5,8 +5,10 @@ import { NavLink } from 'react-router-dom';
 import Typist from "react-typist";
 
 import HeaderIntro from "./HeaderIntro/HeaderIntro";
+import DemoButton from "../Session/DemoButton";
+import FloatField from "../utils/FloatField";
 import { Savanna, ManeShards, PawTrail } from "../utils/Savanna";
-import { signup } from '../../../state/actions/session';
+import { signup, startDemo } from '../../../state/actions/session';
 
 // Keys typed into a field are text, not page navigation: W or S in the
 // signup form must not scroll the page.
@@ -46,6 +48,9 @@ export default function Home() {
     // State vars
     const [password, setPassword] = useState('');
     const [email, setEmail] = useState('');
+    // Errors show in the hero too, once DEMO has been pressed there; the
+    // signup form's own copy is four screens down.
+    const [demoTried, setDemoTried] = useState(false);
     let signupSheet;
     let errorOutputs;
 
@@ -67,6 +72,11 @@ export default function Home() {
             "password": password
         };
         dispatch(signup(user));
+    }
+
+    function tryDemo() {
+        setDemoTried(true);
+        return dispatch(startDemo());
     }
 
     errorOutputs = (
@@ -92,21 +102,26 @@ export default function Home() {
             <section className="home__fifthDiv__section--right">
                 <form onSubmit={handleSubmit} 
                 className="home__fifthDiv__signupForm">
-                    <input 
-                        type="email" 
+                    <FloatField
+                        id="home-signup-email"
+                        name="email"
+                        type="email"
                         autoComplete="email"
-                        className="universal__input home__signupForm__input" 
-                        value={email} 
-                        onChange={handleChange('email')} 
-                        placeholder="Email" 
+                        label="Email"
+                        className="home__signupForm__input"
+                        value={email}
+                        onChange={handleChange('email')}
                     />
-                    <input 
-                        type="password" 
+                    <FloatField
+                        id="home-signup-password"
+                        name="password"
+                        type="password"
                         autoComplete="new-password"
-                        className="universal__input home__signupForm__input" 
-                        value={password} 
-                        onChange={handleChange('password')} 
-                        placeholder="New password: 6 characters minimum" 
+                        label="New password"
+                        hint="At least 6 characters."
+                        className="home__signupForm__input"
+                        value={password}
+                        onChange={handleChange('password')}
                     />
 
                     {errorOutputs}
@@ -188,8 +203,13 @@ export default function Home() {
                                 A new editor, made for the Kings and Queens of all the jungles. Write, organize and tag your notes from any browser. With Noteworthy, you'll never need a pen.
                             </h2>
                             
-                            <NavLink to="/signup" className="home__signupButton universal__button">SIGN UP</NavLink>
-                        
+                            <div className="home__heroActions">
+                                <NavLink to="/signup" className="home__signupButton universal__button">SIGN UP</NavLink>
+                                {!currentUser && (
+                                    <DemoButton startDemo={tryDemo} label="TRY THE DEMO" className="home__demoButton" />
+                                )}
+                            </div>
+                            {demoTried && <div role="alert">{errorOutputs}</div>}
                         </section>
                         <section className="home__content--right">
                             <img src={window.lionHome} className="home__image--rick" />
@@ -212,41 +232,58 @@ export default function Home() {
 
                     <li className="home__content home__content--second">
                             <Savanna time="sunset" birds />
-                            <i className="fas fa-brain home__secondDiv__img"></i>
+                            <div className="home__secondDiv__copy">
+                                <h1 className="home__secondDiv__h1">
+                                    Focus on what matters most.
+                                </h1>
 
-                            <h1 className="home__secondDiv__h1">
-                                Focus on what matters most.
-                            </h1>
+                                <section className="home__secondDiv__section">
+                                    <div className="home__secondDiv__feature">
+                                        <h2 className="home__secondDiv__featureTitle">
+                                            <i className="fas fa-pen-fancy home__secondDiv__featureIcon" />
+                                            Rich text
+                                        </h2>
+                                        <p className="home__secondDiv__featureText">
+                                            Fonts, sizes, lists, code blocks, colors, links, pictures and YouTube videos.
+                                        </p>
+                                    </div>
+                                    <div className="home__secondDiv__feature">
+                                        <h2 className="home__secondDiv__featureTitle">
+                                            <i className="fas fa-save home__secondDiv__featureIcon" />
+                                            Saves as you type
+                                        </h2>
+                                        <p className="home__secondDiv__featureText">
+                                            Your note saves whenever you pause, and the editor tells you when it has.
+                                        </p>
+                                    </div>
+                                    <div className="home__secondDiv__feature">
+                                        <h2 className="home__secondDiv__featureTitle">
+                                            <i className="fas fa-folder home__secondDiv__featureIcon" />
+                                            Notebooks and tags
+                                        </h2>
+                                        <p className="home__secondDiv__featureText">
+                                            Keep notes in notebooks, move them between notebooks, and tag them to find related notes.
+                                        </p>
+                                    </div>
+                                </section>
+                            </div>
 
-                            <section className="home__secondDiv__section">
-                                <div className="home__secondDiv__feature">
-                                    <h2 className="home__secondDiv__featureTitle">
-                                        <i className="fas fa-pen-fancy home__secondDiv__featureIcon" />
-                                        Rich text
-                                    </h2>
-                                    <p className="home__secondDiv__featureText">
-                                        Fonts, sizes, lists, code blocks, colors, links, pictures and YouTube videos.
-                                    </p>
+                            <figure className="browserFrame home__secondDiv__preview">
+                                <div className="browserFrame__bar" aria-hidden="true">
+                                    <span className="browserFrame__dot" />
+                                    <span className="browserFrame__dot" />
+                                    <span className="browserFrame__dot" />
+                                    <span className="browserFrame__address">noteworthy</span>
                                 </div>
-                                <div className="home__secondDiv__feature">
-                                    <h2 className="home__secondDiv__featureTitle">
-                                        <i className="fas fa-save home__secondDiv__featureIcon" />
-                                        Saves as you type
-                                    </h2>
-                                    <p className="home__secondDiv__featureText">
-                                        Your note saves whenever you pause, and the editor tells you when it has.
-                                    </p>
-                                </div>
-                                <div className="home__secondDiv__feature">
-                                    <h2 className="home__secondDiv__featureTitle">
-                                        <i className="fas fa-folder home__secondDiv__featureIcon" />
-                                        Notebooks and tags
-                                    </h2>
-                                    <p className="home__secondDiv__featureText">
-                                        Keep notes in notebooks, move them between notebooks, and tag them to find related notes.
-                                    </p>
-                                </div>
-                            </section>
+                                <img
+                                    src="/images/editor-preview.jpg"
+                                    width="1280"
+                                    height="800"
+                                    loading="lazy"
+                                    className="browserFrame__image"
+                                    alt="The Noteworthy editor: the notes list beside an open note with bold, italic, underlined and struck-through text, a quote and a tag."
+                                />
+                            </figure>
                     </li>
 
                     <li className="home__content home__content--third">
