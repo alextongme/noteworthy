@@ -1,6 +1,5 @@
 import React, {useEffect} from "react";
 import {NavLink, useRouteMatch } from 'react-router-dom';
-import ReactQuill from 'react-quill';
 import * as ComUtil from '../../../utils/utils';
 
 import { fetchNotebooks } from '../../../../../state/actions/notebook';
@@ -71,12 +70,7 @@ const NotesNav = () => {
                                 <h2 className="noteNavItem__title">{note.title}</h2>
                                 
                                 <div className="noteNavItem__bodyContainer">
-                                <ReactQuill
-                                    className="noteNavItem__quill"
-                                    value={note.body}
-                                    readOnly={true}
-                                    theme={"bubble"} />
-
+                                    <p className="noteNavItem__snippet">{ComUtil.snippet(note.body)}</p>
                                 </div>
                                 
                                 <h3 className="noteNavItem__timestamp">Updated {ComUtil.time(note.updated_at)}</h3>

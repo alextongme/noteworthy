@@ -83,7 +83,7 @@ $drac-yellow: #f1fa8c;
 
     .noteNavItem__title { color: $drac-fg; }
     .noteNavItem__timestamp { color: $drac-comment; }
-    .ql-bubble .ql-editor { color: rgba($drac-fg, 0.7); }
+    .noteNavItem__snippet { color: rgba($drac-fg, 0.7); }
 
     // ── Note Editor (right panel) ──
     .noteEditor {
