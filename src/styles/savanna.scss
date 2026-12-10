@@ -258,7 +258,8 @@ $shards: (
 }
 
 // DEMO, while the server wakes.
-.sessionForm__button--demo .pawTrail {
+.sessionForm__button--demo .pawTrail,
+.home__demoButton .pawTrail {
     gap: 5px;
     margin-left: 4px;
 

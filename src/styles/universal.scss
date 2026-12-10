@@ -62,6 +62,20 @@ select,
     cursor: pointer;
 }
 
+// Keyboard focus. Buttons set outline: none for mouse clicks; :focus-visible
+// puts a ring back only for the keyboard. :is() lifts this above those
+// single-class rules. Green holds 3:1 on both the dark and light backgrounds.
+:is(a, button, [role="button"], input[type="submit"], input[type="button"]):focus-visible {
+    outline: 2px solid $accent-primary;
+    outline-offset: 3px;
+}
+
+// The landing, login and signup pages are dark and their main buttons are
+// green, so the ring there is cream.
+:is(.home, .sessionForm) :is(a, button, [role="button"], input[type="submit"], input[type="button"]):focus-visible {
+    outline-color: $text-inverse;
+}
+
 // ============================================
 // BUTTONS
 // ============================================
@@ -123,6 +137,72 @@ select,
 
 .universal__input::placeholder {
     color: $text-light;
+}
+
+// ============================================
+// FLOATING-LABEL FIELDS (utils/FloatField.jsx)
+// The label rests inside the empty field and moves up once it has focus or
+// a value. Used on the dark signup and login forms.
+// ============================================
+.floatField {
+    width: 100%;
+    margin-top: 14px;
+    text-align: left;
+}
+
+.floatField__box {
+    position: relative;
+}
+
+.floatField .floatField__input {
+    margin-top: 0;
+    padding: 21px 16px 7px;
+}
+
+.floatField__label {
+    position: absolute;
+    left: 17px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-family: $font-sans;
+    font-size: 14px;
+    color: $text-inverse-muted;
+    pointer-events: none;
+    transition: top $transition-fast, font-size $transition-fast, color $transition-fast;
+}
+
+.floatField__input:focus + .floatField__label,
+.floatField__input:not(:placeholder-shown) + .floatField__label {
+    top: 13px;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+}
+
+.floatField__input:focus + .floatField__label {
+    color: $text-inverse;
+}
+
+// A field the browser filled in has a value before :placeholder-shown
+// notices. A rule of its own, so a browser that doesn't know the selector
+// drops only this one.
+.floatField__input:-webkit-autofill + .floatField__label {
+    top: 13px;
+    font-size: 11px;
+}
+
+.floatField__hint {
+    margin-top: 6px;
+    padding-left: 2px;
+    font-family: $font-sans;
+    font-size: 12px;
+    color: $text-inverse-muted;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .floatField__label {
+        transition: none;
+    }
 }
 
 // ============================================

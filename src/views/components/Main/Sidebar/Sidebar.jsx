@@ -152,7 +152,9 @@ const Sidebar = ({ mobileOpen = false, onCloseMobile = () => {} }) => {
                 </NavLink>
 
                 <div className="sidebar__navlink sidebar__navlink--disable">
-                    <i className="fas fa-user-circle sidebar__icons" />
+                    {ComUtil.isGuest(currentUser)
+                        ? <img src={ComUtil.GUEST_PHOTO} alt="" className="sidebar__icons sidebar__avatar" />
+                        : <i className="fas fa-user-circle sidebar__icons" />}
                     <h3 
                         className="sidebar__titles">
                         {ComUtil.displayName(currentUser)}
