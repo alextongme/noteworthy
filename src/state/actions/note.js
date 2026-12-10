@@ -64,9 +64,10 @@ export const deleteNote = (noteId) => (dispatch) => {
     });
 };
 
-// export const moveNote = (notebookId) => (dispatch) => {
-//     return APIUtil.updateNote(notebookId).then((note) => {
-//         // debugger
-//         return dispatch(receiveNote(note));
-//     });
-// };
+// Sends only the new notebook, so a move never overwrites the title or body
+// with what the store had (the editor may hold newer, unsaved text).
+export const moveNote = (noteId, notebookId) => (dispatch) => {
+    return APIUtil.updateNote({ id: noteId, notebook: { id: notebookId } }).then((note) => {
+        return dispatch(receiveNote(note));
+    });
+};

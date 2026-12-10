@@ -12,14 +12,14 @@ class NoteEditorContainer extends React.Component {
     render() {
         const {notebooks, deleteNote, updateNote, moveNote, note, match, history, createTag, deleteNoteTag} = this.props;
         // debugger
-        if(note === undefined || Object.keys(notebooks).length === 0) {
+        // the note's notebook may not have loaded yet after a refresh
+        const notebook = note && notebooks[note.notebook_id];
+        if(!notebook) {
             return (
                 <NotesIntro />
             );
         }
         else {
-            // debugger
-            let notebook = notebooks[note.notebook.id];
             return (
                 <NoteEditor
                     key={match.params.noteId}
