@@ -34,12 +34,12 @@ $drac-yellow: #f1fa8c;
 
     .sidebar__logo { color: $drac-purple; }
     .sidebar__navlink { color: $drac-comment; }
-    .sidebar__navlink:hover { background: $drac-current; color: $drac-fg; }
+    .sidebar__navlink:hover { @media (hover: hover) { background: $drac-current; color: $drac-fg; } }
     .sidebar__navlink--active { background: rgba($drac-purple, 0.15); color: $drac-purple; border-right-color: $drac-purple; }
     .sidebar__navlink--disable:hover { color: $drac-comment; background-color: transparent; }
 
-    .custom__select:hover { background: $drac-current; color: $drac-fg; }
-    .custom__select:hover select { color: $drac-fg !important; }
+    .custom__select:hover { @media (hover: hover) { background: $drac-current; color: $drac-fg; } }
+    .custom__select:hover select { @media (hover: hover) { color: $drac-fg !important; } }
     .custom__select select { color: $drac-comment; }
 
     // Sidebar icons — each gets its own Dracula color
