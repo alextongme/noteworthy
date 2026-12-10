@@ -265,12 +265,10 @@ em {
 // ============================================
 // MOBILE RESPONSIVE
 // ============================================
-@media (max-width: 768px) {
+@media (max-width: 900px) {
     .noteEditor {
-        grid-column: 1 / -1;
-        grid-row: 1 / 2;
-        padding: 16px;
-        padding-top: 56px;
+        grid-template-rows: 48px 56px minmax(0, 1fr) 44px;
+        padding: 4px 16px 8px;
     }
 
     .noteEditor__input--title {
@@ -286,6 +284,11 @@ em {
     }
 
     .noteEditor__header--right {
-        gap: 12px;
+        gap: 4px;
+    }
+
+    .noteEditor__button--move,
+    .noteEditor__button--trash {
+        padding: 10px;
     }
 }

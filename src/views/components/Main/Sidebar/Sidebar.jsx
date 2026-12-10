@@ -8,7 +8,7 @@ import { openModal } from '../../../../state/actions/modal';
 import {createNote} from '../../../../state/actions/note';
 import {updateDefaultNotebook} from '../../../../state/actions/notebook';
 
-const Sidebar = () => {
+const Sidebar = ({ mobileOpen = false, onCloseMobile = () => {} }) => {
     const notebooks = useSelector(state => Object.values(state.entities.notebooks));
     const users = useSelector(state => state.entities.users);
     const session = useSelector(state => state.session.id);
@@ -24,23 +24,15 @@ const Sidebar = () => {
         body: ""
     }
 
-    const [mobileOpen, setMobileOpen] = useState(false);
-
+    // A class, like the dark mode toggle, so the column widths stay in the
+    // stylesheet, where they can change with the screen size.
     function toggleSidebar() {
         const main = document.getElementsByClassName("main")[0];
-        if (window.innerWidth <= 768) {
-            setMobileOpen(prev => !prev);
-        } else if(main.style.gridTemplateColumns === "56px 380px 1fr") {
-            main.style.gridTemplateColumns = "260px 380px 1fr";
-        } else {
-            main.style.gridTemplateColumns = "56px 380px 1fr";
-        }
+        if (main) main.classList.toggle("main--sidebar-collapsed");
     }
 
     function closeMobileSidebar() {
-        if (window.innerWidth <= 768) {
-            setMobileOpen(false);
-        }
+        onCloseMobile();
     }
 
     const [isDarkMode, setIsDarkMode] = useState(() => localStorage.getItem('tongula-mode') === 'true');

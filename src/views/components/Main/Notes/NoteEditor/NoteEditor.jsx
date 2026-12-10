@@ -15,6 +15,11 @@ class NoteEditor extends React.Component {
             }
         }
         this.length = "Loading...";
+        // The full toolbar wraps onto three rows on a phone, and its font,
+        // size and color pickers open menus that do not fit. A phone gets one
+        // row of the everyday buttons. Read once: Quill builds its toolbar
+        // when it mounts.
+        this.compactToolbar = window.matchMedia('(max-width: 900px)').matches;
         this.handleQuillChange = this.handleQuillChange.bind(this);
         this.hideToolbarAndSave = this.hideToolbarAndSave.bind(this);
         this.trash = this.trash.bind(this);
@@ -91,7 +96,12 @@ class NoteEditor extends React.Component {
 
     render() {
         const modules = {
-            toolbar: [
+            toolbar: this.compactToolbar ? [
+                ['bold', 'italic', 'underline'],
+                [{'list': 'ordered'}, {'list': 'bullet'}],
+                ['blockquote', 'link'],
+                ['clean']
+            ] : [
                 [{ 'font': [] }],
                 [{ 'size': ['small', false, 'large', 'huge'] }],
                 ['bold', 'italic', 'underline','strike', 'blockquote', 'code-block'],

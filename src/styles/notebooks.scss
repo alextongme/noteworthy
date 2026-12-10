@@ -163,16 +163,11 @@ $radius-md: 10px;
 // ============================================
 // MOBILE RESPONSIVE
 // ============================================
-@media (max-width: 768px) {
-    .notebooks {
-        grid-column: 1 / -1;
-    }
-
+@media (max-width: 900px) {
     .notebooks__header {
         padding: 0 16px;
-        padding-top: 48px;
-        height: auto;
-        min-height: 96px;
+        height: 64px;
+        min-height: 64px;
     }
 
     .notebooks__section--bottom {
@@ -181,5 +176,50 @@ $radius-md: 10px;
 
     .notebooks__table {
         font-size: 13px;
+    }
+
+    // Keep the arrow and the notebook name on one line.
+    .notebooks__table .notebooks__tableCol:first-child {
+        white-space: nowrap;
+    }
+
+    // Finger-sized targets for the expand arrow and the actions menu.
+    .notebooks__table .chevron-right--notebooks,
+    .notebooks__table .chevron-down--notebooks {
+        padding: 10px 4px 10px 0;
+    }
+
+    .notebooks__table .fa-running {
+        padding: 12px;
+        margin-right: -12px;
+    }
+}
+
+// "Created by" and "Shared with" always read the signed-in user and "Only you",
+// so a phone drops those two columns to give the name room.
+@media (max-width: 600px) {
+    .notebooks__table th:nth-child(2),
+    .notebooks__table td:nth-child(2),
+    .notebooks__table th:nth-child(4),
+    .notebooks__table td:nth-child(4) {
+        display: none;
+    }
+
+    // Dates and headers stay on one line; the name column takes what is left
+    // and cuts a long name short with an ellipsis.
+    .notebooks__table th,
+    .notebooks__table td {
+        white-space: nowrap;
+    }
+
+    .notebooks__table td:first-child:not([colspan]) {
+        max-width: 0;
+        width: 100%;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .notebooks__table td:nth-child(3) {
+        padding-left: 12px;
     }
 }
