@@ -1,6 +1,7 @@
 import React, { useState} from 'react';
 import { useSelector, useDispatch } from 'react-redux';
 import { NavLink } from 'react-router-dom';
+import DemoButton from './DemoButton';
 
 // export function LoginForm({lookForUser, login}) {
 //     const [emailFound, setEmailFound] = useState(false);
@@ -49,7 +50,6 @@ class LoginForm extends React.Component {
         };
         this.handleSubmit = this.handleSubmit.bind(this);
         this.handleChange = this.handleChange.bind(this);
-        this.loginAsDemo = this.loginAsDemo.bind(this);
         this.showPasswordField = this.showPasswordField.bind(this)
     }
 
@@ -109,10 +109,6 @@ class LoginForm extends React.Component {
             )}
     }
 
-    loginAsDemo() {
-        this.props.startDemo();
-    }
-
     render() {
         return (
             <div className="sessionForm">
@@ -145,11 +141,7 @@ class LoginForm extends React.Component {
 
                         </form>
 
-                        <button 
-                            className="universal__button sessionForm__button sessionForm__button--demo" 
-                            onClick={this.loginAsDemo}>
-                            DEMO
-                        </button>
+                        <DemoButton startDemo={this.props.startDemo} />
                     </div>
 
                     <h2 className="universal__h3 sessionForm__h3--create">

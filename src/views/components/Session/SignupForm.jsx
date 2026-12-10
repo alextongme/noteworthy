@@ -1,5 +1,6 @@
 import React from 'react';
 import {NavLink} from 'react-router-dom';
+import DemoButton from './DemoButton';
 
 class SignupForm extends React.Component {
     constructor(props) {
@@ -10,7 +11,6 @@ class SignupForm extends React.Component {
         };
         this.handleSubmit = this.handleSubmit.bind(this);
         this.handleChange = this.handleChange.bind(this);
-        this.loginAsDemo = this.loginAsDemo.bind(this);
     }
 
     componentWillUnmount() {
@@ -29,10 +29,6 @@ class SignupForm extends React.Component {
         event.preventDefault();
         const user = Object.assign({}, this.state);
         this.props.signup(user);
-    }
-
-    loginAsDemo() {
-        this.props.startDemo();
     }
 
     renderErrors() {
@@ -83,11 +79,7 @@ class SignupForm extends React.Component {
 
                         </form>
 
-                        <button 
-                            className="universal__button sessionForm__button sessionForm__button--demo"  
-                            onClick={this.loginAsDemo}>
-                            DEMO
-                        </button>
+                        <DemoButton startDemo={this.props.startDemo} />
                     </div>
 
                     <h2 className="universal__h3 sessionForm__h3--create">

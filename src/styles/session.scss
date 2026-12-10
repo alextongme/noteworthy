@@ -185,6 +185,15 @@ $radius-lg: 16px;
         box-shadow: 0 4px 15px rgba(0, 120, 218, 0.3);
         transform: translateY(-1px);
     }
+
+    &:disabled,
+    &:disabled:hover {
+        background: rgb(0, 120, 218);
+        opacity: 0.75;
+        cursor: progress;
+        box-shadow: none;
+        transform: none;
+    }
 }
 
 // Links
