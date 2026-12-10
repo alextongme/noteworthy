@@ -62,6 +62,11 @@ app.use("/api/notebooks", notebooksRoute);
 app.use("/api/tags", tagsRoute);
 app.use("/api/user", usersRoute);
 
+// An API path that doesn't exist gets a JSON 404, not the app's HTML page.
+app.use("/api", (req, res) => {
+    res.status(404).json({ error: "Not found" });
+});
+
 // SPA CATCH-ALL: serve index.html for all non-API routes
 app.get("*", (req, res) => {
     res.sendFile(path.join(distPath, "index.html"));

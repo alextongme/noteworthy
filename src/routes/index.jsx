@@ -1,5 +1,5 @@
 import React from "react";
-import { Switch, useLocation } from 'react-router-dom';
+import { Redirect, Switch, useLocation } from 'react-router-dom';
 
 import Home from "../views/components/Home/Home";
 import SignupContainer from '../views/components/Session/SignupContainer';
@@ -19,6 +19,8 @@ const App = () => {
                 <GuestRoute exact path="/signup" component={SignupContainer} />
                 <PrivateRoute exact path="/home" component={Home} />
                 <PrivateRoute path="/main" component={MainContainer} />
+                {/* Any other address: the landing page, which sends a logged-in user on to their notes. */}
+                <Redirect to="/" />
             </Switch>
         </ErrorBoundary>
     );
