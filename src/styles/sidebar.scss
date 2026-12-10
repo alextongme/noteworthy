@@ -26,14 +26,8 @@ $radius-sm: 6px;
     display: flex;
     flex-direction: column;
     overflow: hidden;
-    animation: fadeIn 0.5s ease-out;
     min-width: 0;
     padding-top: 16px;
-}
-
-@keyframes fadeIn {
-    from { opacity: 0; }
-    to { opacity: 1; }
 }
 
 // Logo
@@ -42,7 +36,6 @@ $radius-sm: 6px;
     margin: 12px;
     width: 24px;
     place-self: center;
-    filter: drop-shadow(5px 5px 5px #222);
 }
 
 .sidebar__logo {
@@ -57,8 +50,10 @@ $radius-sm: 6px;
     overflow: hidden;
 }
 
-// Nav links
+// Nav links. Some are buttons (New note, Tongula Mode, Logout, the collapse
+// arrow); they look the same as the links.
 .sidebar__navlink {
+    @include bare-button;
     white-space: nowrap;
     height: 48px;
     width: 100%;
@@ -73,10 +68,14 @@ $radius-sm: 6px;
     border-radius: 0;
     margin: 0;
     overflow: hidden;
-}
+    transition: background-color 0.15s ease, color 0.15s ease;
 
-.sidebar__navlink:hover {
-    @media (hover: hover) {
+    // The sidebar cuts off anything outside it, so the ring sits inside.
+    &:focus-visible {
+        outline-offset: -2px;
+    }
+
+    @include hover {
         background: rgba(255, 255, 255, 0.06);
         color: $text-inverse;
     }
@@ -88,20 +87,24 @@ $radius-sm: 6px;
     border-right: 3px solid $accent-primary;
 }
 
-.sidebar__navlink--disable:hover {
-    color: $text-inverse-muted;
-    background-color: transparent;
-    cursor: default !important;
+// The signed-in user's name: not a link, so no hover.
+.sidebar__navlink--disable {
+    cursor: default;
+
+    @media (hover: hover) and (pointer: fine) {
+        &:hover {
+            color: $text-inverse-muted;
+            background-color: transparent;
+        }
+    }
 }
 
 .sidebar__navlink--expand {
     margin-top: auto;
-    justify-content: center;
-    opacity: 0.4;
-    transition: opacity 0.2s ease;
+    opacity: 0.5;
 
-    &:hover {
-        opacity: 0.8;
+    @include hover {
+        opacity: 1;
     }
 }
 
@@ -112,7 +115,6 @@ $radius-sm: 6px;
     font-size: 18px !important;
     cursor: inherit;
     place-self: center;
-    transition: color 0.2s ease;
 }
 
 // A DEMO guest's photo in place of the person icon.
@@ -145,19 +147,27 @@ $radius-sm: 6px;
     width: 100%;
     align-items: center;
     cursor: pointer;
-    transition: all 0.2s ease;
-}
+    transition: background-color 0.15s ease, color 0.15s ease;
 
-.custom__select:hover {
-    @media (hover: hover) {
+    @media (hover: hover) and (pointer: fine) {
+        &:hover {
+            background: rgba(255, 255, 255, 0.06);
+            color: $text-inverse;
+        }
+
+        &:hover select {
+            color: $text-inverse;
+        }
+    }
+
+    // The select fills the row, so the row shows its keyboard focus.
+    &:focus-within {
         background: rgba(255, 255, 255, 0.06);
         color: $text-inverse;
     }
-}
 
-.custom__select:hover select {
-    @media (hover: hover) {
-        color: $text-inverse !important;
+    &:focus-within select {
+        color: $text-inverse;
     }
 }
 
@@ -177,62 +187,18 @@ $radius-sm: 6px;
     background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2 4l4 4 4-4' fill='none' stroke='%23FDF6E4' stroke-opacity='0.6' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 20px center;
     border: none;
     border-radius: 0;
-    outline: none;
     color: $text-inverse-muted;
     cursor: pointer;
     overflow: hidden;
     text-overflow: ellipsis;
-}
 
-// Icon-specific colors
-.fa-user-circle {
-    color: $text-inverse-muted;
-}
-
-.fa-chalkboard-teacher {
-    color: $accent-success;
-}
-
-.fa-edit {
-    color: $accent-danger;
-}
-
-.fa-book {
-    color: $accent-primary-light;
-}
-
-.fa-sticky-note {
-    color: $accent-warning;
-}
-
-.fa-tags {
-    color: #fd79a8;
-}
-
-.fa-moon {
-    color: $accent-warning;
-}
-
-.fa-sign-out-alt {
-    color: rgba(240, 113, 120, 0.7);
-}
-
-.fa-arrows-alt-h {
-    color: $text-inverse-muted;
-}
-
-.fas:hover {
-    cursor: pointer;
-}
-
-.chevron-down--sidebar {
-    color: $text-inverse-muted;
-    padding-left: 8px;
-
-    &:hover {
-        color: $accent-primary-light;
+    &:focus-visible {
+        outline-offset: -2px;
     }
 }
+
+// Icons take the colour of their row: muted, then cream on hover or when
+// the row is active. The lion keeps its own colours.
 
 // ============================================
 // MOBILE RESPONSIVE
@@ -260,7 +226,7 @@ $radius-sm: 6px;
         transform: translateX(0);
         visibility: visible;
         transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-        box-shadow: 4px 0 20px rgba(0, 0, 0, 0.3);
+        box-shadow: $shadow-float;
     }
 
     .sidebar__navlink--expand {

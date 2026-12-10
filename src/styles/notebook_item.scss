@@ -16,8 +16,10 @@ $font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans
     transition: background-color 0.15s ease;
 }
 
-.notebooks__tableRow:hover {
-    background-color: rgba(1, 168, 45, 0.04);
+@media (hover: hover) and (pointer: fine) {
+    .notebooks__tableRow:hover {
+        background-color: rgba(0, 0, 0, 0.03);
+    }
 }
 
 .notebooks__tableRow--even {
@@ -40,10 +42,10 @@ $font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans
     color: $text-dark;
     font-weight: 600;
     margin-left: 12px;
-    transition: color 0.15s ease;
 
-    &:hover {
-        color: $accent-primary;
+    @include hover {
+        text-decoration: underline;
+        text-underline-offset: 3px;
     }
 }
 
@@ -57,27 +59,30 @@ $font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans
     text-align: right;
 }
 
-// Action icons
-.fa-running {
+// The expand arrow and the actions menu: icon buttons.
+.notebooks__actions,
+.notebooks__expand {
+    @include bare-button;
     color: $text-medium;
     cursor: pointer;
-    transition: color 0.2s ease;
-    font-size: 14px;
-    padding: 4px;
+    line-height: 1;
+    border-radius: 6px;
+    transition: color 0.15s ease, background-color 0.15s ease;
 
-    &:hover {
-        color: $accent-primary;
+    @include hover {
+        color: $text-dark;
+        background: rgba(0, 0, 0, 0.05);
     }
 }
 
-.chevron-right--notebooks,
-.chevron-down--notebooks {
-    font-size: 13px;
-    color: $text-medium;
-    transition: all 0.2s ease;
-    cursor: pointer;
+.notebooks__actions {
+    font-size: 14px;
+    padding: 6px 8px;
+}
 
-    &:hover {
-        color: $accent-primary;
-    }
+.notebooks__expand {
+    font-size: 13px;
+    padding: 4px;
+    margin-left: -4px;
+    vertical-align: middle;
 }

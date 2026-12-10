@@ -197,8 +197,12 @@ class NoteEditor extends React.Component {
                             role="status">
                             {SAVE_STATUS_TEXT[this.state.saveStatus] || ''}
                         </span>
-                        <i className="far fa-folder-open noteEditor__button--move" onClick={() => this.props.moveNote()} />
-                        <i className="fas fa-trash-alt noteEditor__button--trash" onClick={this.trash} />
+                        <button type="button" className="noteEditor__button--move" aria-label="Move note" title="Move note" onClick={() => this.props.moveNote()}>
+                            <i className="far fa-folder-open" aria-hidden="true" />
+                        </button>
+                        <button type="button" className="noteEditor__button--trash" aria-label="Delete note" title="Delete note" onClick={this.trash}>
+                            <i className="fas fa-trash-alt" aria-hidden="true" />
+                        </button>
                     </div>
                 </header>
                 <input

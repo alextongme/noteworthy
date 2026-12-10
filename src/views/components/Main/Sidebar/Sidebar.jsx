@@ -52,10 +52,10 @@ const Sidebar = ({ mobileOpen = false, onCloseMobile = () => {} }) => {
     }
 
     function darkModeLink() {
-        return (<li className="sidebar__navlink" onClick={darkMode}>
-            <i className={`fas fa-${isDarkMode ? 'sun' : 'moon'} sidebar__icons`} />
-            <h3 className="sidebar__titles">{isDarkMode ? 'Light Mode' : 'Tongula Mode'}</h3>
-        </li>);
+        return (<button type="button" className="sidebar__navlink" onClick={darkMode}>
+            <i className={`fas fa-${isDarkMode ? 'sun' : 'moon'} sidebar__icons`} aria-hidden="true" />
+            <span className="sidebar__titles">{isDarkMode ? 'Light Mode' : 'Tongula Mode'}</span>
+        </button>);
     }
     
     function createNoteAndRedirect() {
@@ -79,13 +79,13 @@ const Sidebar = ({ mobileOpen = false, onCloseMobile = () => {} }) => {
             // history.push(`/main/notes`);
             
             return (
-                <div className="custom__select sidebar__navlink"
+                <button type="button" className="sidebar__navlink"
                     onClick={() => dispatch(openModal("Create notebook"))}>
-                    <i className="fas fa-chalkboard-teacher sidebar__icons" />
-                    <h3 className="sidebar__titles">
+                    <i className="fas fa-chalkboard-teacher sidebar__icons" aria-hidden="true" />
+                    <span className="sidebar__titles">
                         Make a new notebook!
-                    </h3>
-                </div>);
+                    </span>
+                </button>);
         } else {
             
              return (
@@ -105,12 +105,13 @@ const Sidebar = ({ mobileOpen = false, onCloseMobile = () => {} }) => {
                             })}
                         </select>
                     </div>
-                    <div 
+                    <button
+                            type="button"
                             className="sidebar__navlink"
                             onClick={createNoteAndRedirect}>
-                            <i className="far fa-edit sidebar__icons"></i>
-                            <h3 className="sidebar__titles">New note</h3>
-                    </div>
+                            <i className="far fa-edit sidebar__icons" aria-hidden="true"></i>
+                            <span className="sidebar__titles">New note</span>
+                    </button>
                     <NavLink 
                         to="/main/notebooks" 
                         className="sidebar__navlink"
@@ -177,14 +178,14 @@ const Sidebar = ({ mobileOpen = false, onCloseMobile = () => {} }) => {
 
                 {darkModeLink()}
 
-            <li className="sidebar__navlink" onClick={ () => dispatch(logout()) }>
-                <i className="fas fa-sign-out-alt sidebar__icons" />
-                <h3 className="sidebar__titles">Logout</h3>
-            </li>
+            <button type="button" className="sidebar__navlink" onClick={ () => dispatch(logout()) }>
+                <i className="fas fa-sign-out-alt sidebar__icons" aria-hidden="true" />
+                <span className="sidebar__titles">Logout</span>
+            </button>
 
-            <li className="sidebar__navlink sidebar__navlink--expand" onClick={toggleSidebar} >
-                <i className="fas fa-arrows-alt-h sidebar__icons" ></i>
-            </li>
+            <button type="button" className="sidebar__navlink sidebar__navlink--expand" onClick={toggleSidebar} aria-label="Collapse or expand the sidebar">
+                <i className="fas fa-arrows-alt-h sidebar__icons" aria-hidden="true"></i>
+            </button>
         </div>
     );
 }

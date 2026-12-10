@@ -45,7 +45,9 @@ class NotebookForm extends React.Component {
                     <h2 className="universal__h2 notebookForm__h2--header">
                         {this.props.formType}
                     </h2>
-                    <i className="fas fa-times-circle" onClick={this.props.closeModal} />
+                    <button type="button" className="notebookForm__close" aria-label="Close" onClick={this.props.closeModal}>
+                        <i className="fas fa-times-circle" aria-hidden="true" />
+                    </button>
                 </div>
                 
                 <h3 className="universal__h3">

@@ -19,15 +19,6 @@ $font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans
     justify-content: center;
     position: relative;
     overflow: hidden;
-
-    &::before {
-        content: '';
-        position: absolute;
-        width: 400px;
-        height: 400px;
-        background: radial-gradient(circle, rgba(1, 168, 45, 0.08) 0%, transparent 70%);
-        border-radius: 50%;
-    }
 }
 
 .notesIntro__welcome {
@@ -46,8 +37,7 @@ $font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans
     height: 96px;
     border-radius: 50%;
     object-fit: cover;
-    border: 3px solid $accent-primary-light;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    border: 3px solid $text-inverse;
 }
 
 .notesIntro__h1 {
@@ -55,22 +45,7 @@ $font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans
     font-size: clamp(48px, 8vw, 100px);
     text-align: center;
     transform: rotate(-5deg);
-    animation: introFadeIn 1s ease-out;
-    background: linear-gradient(135deg, $accent-primary-light, $accent-secondary);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-}
-
-@keyframes introFadeIn {
-    from {
-        opacity: 0;
-        transform: rotate(-5deg) translateY(16px);
-    }
-    to {
-        opacity: 1;
-        transform: rotate(-5deg) translateY(0);
-    }
+    color: $text-inverse;
 }
 
 .notesIntro__h2 {
@@ -79,7 +54,6 @@ $font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans
     font-weight: 500;
     text-align: center;
     color: $text-inverse-muted;
-    animation: introFadeIn 1.2s ease-out;
     letter-spacing: 0.02em;
 }
 
