@@ -17,3 +17,6 @@ dist/
 # IDE
 .vscode/
 *.code-workspace
+
+# Browser-check screenshots and scripts (Playwright MCP)
+.playwright-mcp/
