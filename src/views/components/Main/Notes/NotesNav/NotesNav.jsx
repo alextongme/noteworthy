@@ -1,6 +1,7 @@
 import React, {useEffect} from "react";
 import {NavLink, useRouteMatch } from 'react-router-dom';
 import * as ComUtil from '../../../utils/utils';
+import { Paw } from '../../../utils/Savanna';
 
 import { fetchNotebooks } from '../../../../../state/actions/notebook';
 import { fetchNotes } from '../../../../../state/actions/note';
@@ -20,7 +21,7 @@ const NotesNav = () => {
 
     /// pick which notes you want, all notes or notes from a specific notebook
     if(Object.keys(notebooks).length === 0) {
-        sortedNotes = <h2 className="universal__h2 notesNav__h2--noNotes">There are no notes to display. <br></br> Start by making a notebook!</h2>;
+        sortedNotes = <h2 className="universal__h2 notesNav__h2--noNotes"><Paw className="notesNav__paw" />There are no notes to display. <br></br> Start by making a notebook!</h2>;
     } else {
         // Notes, notebooks and tags load separately, so after a refresh a
         // notebook or tag can list note ids whose notes have not arrived, and

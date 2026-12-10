@@ -5,6 +5,7 @@ import { NavLink } from 'react-router-dom';
 import Typist from "react-typist";
 
 import HeaderIntro from "./HeaderIntro/HeaderIntro";
+import { Savanna, ManeShards, PawTrail } from "../utils/Savanna";
 import { signup } from '../../../state/actions/session';
 
 // Keys typed into a field are text, not page navigation: W or S in the
@@ -173,6 +174,7 @@ export default function Home() {
 
                 <ul className="home__snapContainer" ref={snapRef}>
                     <li className="home__content home__content--first">
+                        <Savanna time="day" />
                         <section className="home__content--left">
                             <Typist className="home__h1--left">
                                 Notes<Typist.Delay ms={300} />
@@ -191,6 +193,7 @@ export default function Home() {
                         </section>
                         <section className="home__content--right">
                             <img src={window.lionHome} className="home__image--rick" />
+                            <ManeShards />
 
                         </section>
 
@@ -208,6 +211,7 @@ export default function Home() {
                     </li>
 
                     <li className="home__content home__content--second">
+                            <Savanna time="sunset" birds />
                             <i className="fas fa-brain home__secondDiv__img"></i>
 
                             <h1 className="home__secondDiv__h1">
@@ -246,6 +250,7 @@ export default function Home() {
                     </li>
 
                     <li className="home__content home__content--third">
+                        <Savanna time="dusk" />
                         <section className="home__thirdDiv__top">
                             <i className="fas fa-globe-americas home__thirdDiv__img" />
                             <h1 className="home__thirdDiv__h1">
@@ -273,6 +278,7 @@ export default function Home() {
                     </li>
 
                     <li className="home__content home__content--fourth">
+                        <Savanna time="night" />
                         <h1 className="home__fourthDiv__h1">
                             How It Works
                         </h1>
@@ -320,6 +326,8 @@ export default function Home() {
                                 </h3>
                             </div>
                         </section>
+
+                        <PawTrail whenSeen count={14} className="home__fourthDiv__trail" />
                     </li>
 
                     {signupSheet}

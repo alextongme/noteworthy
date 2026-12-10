@@ -1,5 +1,5 @@
 import React from "react";
-import * as ComUtil from '../../../utils/utils';
+import { Savanna } from '../../../utils/Savanna';
 
 import { useSelector } from "react-redux";
 
@@ -11,6 +11,8 @@ const NotesIntro = () => {
     // debugger
     return (
         <div className="notesIntro">
+            <Savanna time="day" birds narrow className="savanna--daylight" />
+            <Savanna time="night" narrow className="savanna--tongula" />
             <section className="notesIntro__welcome">
                 <h1 className="notesIntro__h1">Hello{firstName ? ` ${firstName}` : ""}! 
                 </h1>
