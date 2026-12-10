@@ -186,8 +186,8 @@ class NoteEditor extends React.Component {
                     <h3 className="universal__h3 footer__characterLength">
                     {this.state.length} / ∞</h3>
                     <div>
-                        <a href='https://alextong.me/'>
-                            <img src="/images/count_circle.png" alt='website' className="noteEditor__button" style={{borderRadius: '50%', width: '20px', height: '20px', objectFit: 'cover', filter: 'none'}} />
+                        <a href='https://alextong.me/?utm_source=github&utm_medium=bio&utm_campaign=evergreen&utm_content=footer' aria-label='Alex Tong'>
+                            <svg className="noteEditor__button" style={{width: '20px', height: '20px', filter: 'none'}} viewBox="-20 -117 450 450" aria-hidden="true" focusable="false"><path fill="#EF5B2A" fillRule="evenodd" d="M156 4C97 13 35 60 9 115Q1 131 20 127C16 153 20 185 26 202Q29 212 35 212H96Q103 212 103 205C103 178 123 156 149 156C175 156 195 178 195 205Q195 212 202 212H264Q270 212 270 206V168C296 179 334 193 352 191Q356 191 360 186C396 146 413 117 397 84Q388 71 386 82C385 97 375 112 360 116L350 119L335 105V99C335 88 329 80 317 82L311 83L298 71C298 56 301 38 301 33Q301 25 294 29L269 45C229 16 190-1 156 4ZM314 112.5A9.5 9.5 0 1 0 295 112.5A9.5 9.5 0 1 0 314 112.5Z"/></svg>
                         </a>
                         <a href='https://github.com/alextongme/'>
                             <img src={window.github} alt='github' className="noteEditor__button" />
