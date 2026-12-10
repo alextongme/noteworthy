@@ -109,6 +109,15 @@ test("signing up checks the email and the password", async () => {
     assert.equal(tooLong.status, 400);
 });
 
+test("a 60-character email can sign up, sent as the username too like the form does", async () => {
+    const email = `${"a".repeat(48)}@example.com`;
+    assert.equal(email.length, 60);
+
+    const res = await client(ctx.baseUrl).post("/api/auth/register", { email, username: email, password: "secret123" });
+    assert.equal(res.status, 201);
+    assert.equal(res.body.username, email);
+});
+
 test("logging out ends the session", async () => {
     const api = client(ctx.baseUrl);
     await api.post("/api/auth/login", { email: "ada@example.com", password: "secret123" });

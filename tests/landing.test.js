@@ -17,7 +17,7 @@ const rootReducer = require("../src/state/reducers/root").default;
 const Home = require("../src/views/components/Home/Home").default;
 const { isTypingTarget } = require("../src/views/components/Home/Home");
 
-// index.html sets the image paths on window before the bundle runs.
+// index.jsx sets the image paths on window before anything renders.
 global.window = { nLogo: "/images/logo.png", lionHome: "/images/lionHome.png", github: "/images/github.png" };
 
 function landingText() {
@@ -76,11 +76,12 @@ test("index.html points shares at the live site with a correct image", () => {
     assert.ok(!/Raleway/.test(html), "Raleway is not used anywhere");
 });
 
-test("the Quill stylesheet matches the bundled Quill version", () => {
+test("index.html has no inline script or event handler, which script-src would block", () => {
     const html = fs.readFileSync(path.join(__dirname, "..", "src", "index.html"), "utf8");
-    const { version } = require("quill/package.json");
-    const versions = [...html.matchAll(/cdn\.quilljs\.com\/([\d.]+)\//g)].map((m) => m[1]);
 
-    assert.ok(versions.length > 0);
-    assert.deepEqual([...new Set(versions)], [version]);
+    const scripts = [...html.matchAll(/<script\b[^>]*>/g)].map((m) => m[0]);
+    scripts.forEach((tag) => assert.match(tag, /\ssrc="https:\/\/kit\.fontawesome\.com\//, tag));
+    assert.ok(!/<script\b[^>]*>[^<\s]/.test(html), "no inline script body");
+    assert.ok(!/\son[a-z]+\s*=/i.test(html), "no onload= or other handler");
+    assert.ok(!/cdn\.quilljs\.com/.test(html), "Quill's stylesheet comes from the bundle");
 });

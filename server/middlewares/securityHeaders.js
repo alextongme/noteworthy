@@ -1,12 +1,14 @@
-// Security headers, set by hand. The CSP holds only rules that can't break
-// the page: a script-src rule would first need the inline onload handlers
-// in index.html replaced, and can only be checked on the live site.
+// Security headers, set by hand. script-src allows only the bundle and the
+// Font Awesome kit (which loads more from ka-f), so index.html has no inline
+// script or onload handler. There is no default-src: demo notes embed YouTube,
+// and fonts and styles come from Google and Font Awesome.
 function securityHeaders(req, res, next) {
     res.setHeader("X-Content-Type-Options", "nosniff");
     res.setHeader("X-Frame-Options", "DENY");
     res.setHeader("Referrer-Policy", "strict-origin-when-cross-origin");
     res.setHeader(
         "Content-Security-Policy",
+        "script-src 'self' https://kit.fontawesome.com https://ka-f.fontawesome.com; " +
         "frame-ancestors 'none'; base-uri 'self'; object-src 'none'; form-action 'self'"
     );
     if (process.env.NODE_ENV === "production") {

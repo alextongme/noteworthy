@@ -2,7 +2,7 @@
 
 CREATE TABLE IF NOT EXISTS users (
     id SERIAL PRIMARY KEY,
-    username VARCHAR(50) UNIQUE NOT NULL,
+    username VARCHAR(255) UNIQUE NOT NULL,
     email VARCHAR(255) UNIQUE NOT NULL,
     password VARCHAR(255) NOT NULL,
     first_name VARCHAR(100),
@@ -11,6 +11,12 @@ CREATE TABLE IF NOT EXISTS users (
     created_at TIMESTAMPTZ DEFAULT now(),
     updated_at TIMESTAMPTZ DEFAULT now()
 );
+
+-- The signup form sends the whole email as the username, so username was
+-- VARCHAR(50) on databases made before 2026-12-10 and an email over 50
+-- characters couldn't sign up. Widening a varchar changes only the table's
+-- definition, not its rows, and does nothing once it is 255.
+ALTER TABLE users ALTER COLUMN username TYPE VARCHAR(255);
 
 CREATE TABLE IF NOT EXISTS notebooks (
     id SERIAL PRIMARY KEY,

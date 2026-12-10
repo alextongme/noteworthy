@@ -22,6 +22,8 @@ test("every response carries the security headers, and no X-Powered-By", async (
     assert.equal(res.headers.get("x-frame-options"), "DENY");
     assert.equal(res.headers.get("referrer-policy"), "strict-origin-when-cross-origin");
     assert.match(res.headers.get("content-security-policy"), /frame-ancestors 'none'/);
+    assert.match(res.headers.get("content-security-policy"),
+        /(^|; )script-src 'self' https:\/\/kit\.fontawesome\.com https:\/\/ka-f\.fontawesome\.com(;|$)/);
     assert.equal(res.headers.get("x-powered-by"), null);
     assert.equal(res.headers.get("strict-transport-security"), null, "no HSTS outside production");
 });

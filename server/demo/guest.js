@@ -91,27 +91,36 @@ const WINDOW_MS = 60 * 60 * 1000;
 const PER_IP_LIMIT = 10;
 const TOTAL_LIMIT = 60;
 
+// The login limit passes total: Infinity, and so may be fed many IPs at
+// once: the total isn't tracked then, quiet IPs are forgotten once per
+// window rather than on every call, and the oldest IP is dropped past MAX_IPS.
+const MAX_IPS = 50000;
+
 function createThrottle({ perIp = PER_IP_LIMIT, total = TOTAL_LIMIT, windowMs = WINDOW_MS, now = Date.now } = {}) {
     const byIp = new Map();
     let all = [];
+    let lastSweep = -Infinity;
 
     // Returns true and counts the attempt when it is allowed.
     return function allow(ip) {
-        const cutoff = now() - windowMs;
-        all = all.filter((t) => t > cutoff);
-        for (const [key, times] of byIp) {
-            const recent = times.filter((t) => t > cutoff);
-            if (recent.length) byIp.set(key, recent);
-            else byIp.delete(key);
-        }
+        const t = now();
+        const recent = (times) => times.filter((time) => time > t - windowMs);
 
-        const mine = byIp.get(ip) || [];
+        if (t - lastSweep >= windowMs) {
+            for (const [key, times] of byIp) {
+                if (!recent(times).length) byIp.delete(key);
+            }
+            lastSweep = t;
+        }
+        if (Number.isFinite(total)) all = recent(all);
+
+        const mine = recent(byIp.get(ip) || []);
         if (mine.length >= perIp || all.length >= total) return false;
 
-        const t = now();
         mine.push(t);
+        if (!byIp.has(ip) && byIp.size >= MAX_IPS) byIp.delete(byIp.keys().next().value);
         byIp.set(ip, mine);
-        all.push(t);
+        if (Number.isFinite(total)) all.push(t);
         return true;
     };
 }
