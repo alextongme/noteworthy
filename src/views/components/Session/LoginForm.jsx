@@ -59,7 +59,8 @@ class LoginForm extends React.Component {
                         <form onSubmit={this.handleSubmit} className="sessionForm__form">
                             
                             <input 
-                                type="text" 
+                                type="email" 
+                                autoComplete="email"
                                 className="universal__input sessionForm__input" 
                                 value={this.state.email} 
                                 onChange={this.handleChange('email')} placeholder="Email" 

@@ -92,7 +92,8 @@ export default function Home() {
                 <form onSubmit={handleSubmit} 
                 className="home__fifthDiv__signupForm">
                     <input 
-                        type="text" 
+                        type="email" 
+                        autoComplete="email"
                         className="universal__input home__signupForm__input" 
                         value={email} 
                         onChange={handleChange('email')} 
@@ -100,6 +101,7 @@ export default function Home() {
                     />
                     <input 
                         type="password" 
+                        autoComplete="new-password"
                         className="universal__input home__signupForm__input" 
                         value={password} 
                         onChange={handleChange('password')} 

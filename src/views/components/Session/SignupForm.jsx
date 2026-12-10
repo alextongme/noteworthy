@@ -56,14 +56,15 @@ class SignupForm extends React.Component {
                     <div className="sessionForm__formContainer">
                         <form onSubmit={this.handleSubmit} className="sessionForm__form">
                             <input
-                                type="text" 
+                                type="email" 
+                                autoComplete="email"
                                 className="universal__input sessionForm__input" 
                                 value={this.state.email} 
                                 onChange={this.handleChange('email')} placeholder="Email"
                             />
                             <input 
                                 type="password"
-                                autoComplete="current-password"
+                                autoComplete="new-password"
                                 className="universal__input sessionForm__input" 
                                 value={this.state.password} 
                                 onChange={this.handleChange('password')} placeholder="New password: 6 characters minimum" 

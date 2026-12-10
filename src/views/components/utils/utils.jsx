@@ -26,3 +26,9 @@ export const snippet = (html, maxLength = 200) => {
         .trim();
     return text.length > maxLength ? `${text.slice(0, maxLength).trimEnd()}…` : text;
 };
+
+// First and last name, or the username when neither was filled in.
+export const displayName = (user) => {
+    const name = [user.first_name, user.last_name].filter(Boolean).join(' ');
+    return name || user.username;
+};

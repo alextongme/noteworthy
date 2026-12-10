@@ -100,7 +100,13 @@ test("signing up checks the email and the password", async () => {
 
     const short = await api.post("/api/auth/register", { email: "short@example.com", password: "123" });
     assert.equal(short.status, 400);
-    assert.deepEqual(short.body, ["Password must be between 6 and 15 characters"]);
+    assert.deepEqual(short.body, ["Password must be between 6 and 72 characters"]);
+
+    const long = await api.post("/api/auth/register", { email: "long-pw@example.com", password: "p".repeat(40) });
+    assert.equal(long.status, 201, "a 40-character password is fine");
+
+    const tooLong = await api.post("/api/auth/register", { email: "too-long@example.com", password: "p".repeat(73) });
+    assert.equal(tooLong.status, 400);
 });
 
 test("logging out ends the session", async () => {

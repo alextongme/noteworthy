@@ -51,7 +51,7 @@ const NoteItems = ({notebook, notes, users}) => {
 
                 <td
                     className="notebooks__tableCol notebookNoteItems__tableCol">
-                    {currUser.first_name} {currUser.last_name}
+                    {ComUtil.displayName(currUser)}
                 </td>
 
                 <td
