@@ -18,7 +18,7 @@ const usersRoute = require("./routes/users");
 const port = PORT || 3001;
 
 // MIDDLEWARE
-app.use(morgan("dev"));
+if (process.env.NODE_ENV !== "test") app.use(morgan("dev"));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());
@@ -51,7 +51,11 @@ app.get("*", (req, res) => {
     res.sendFile(path.join(distPath, "index.html"));
 });
 
-// SERVER
-app.listen(port, () => {
-    console.log(`Server running on port ${port}`);
-});
+// SERVER: listen only when run directly (`npm start`), so tests can import the app.
+if (require.main === module) {
+    app.listen(port, () => {
+        console.log(`Server running on port ${port}`);
+    });
+}
+
+module.exports = app;

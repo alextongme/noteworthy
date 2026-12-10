@@ -2,20 +2,25 @@ const express = require("express");
 const router = express.Router();
 const pool = require("../db");
 const { userAuth } = require("../middlewares/auth");
+const { ownsNote } = require("../ownership");
 
 router.use(userAuth);
 
-// Helper: format tag with note_ids for frontend
-async function formatTag(tagId) {
+// Helper: format one of the user's tags with note_ids for the frontend.
+// Returns null when the tag is missing or someone else's.
+async function formatTag(tagId, userId) {
     const tagRes = await pool.query(
-        "SELECT id, name, author_id, created_at, updated_at FROM tags WHERE id = $1",
-        [tagId]
+        "SELECT id, name, author_id, created_at, updated_at FROM tags WHERE id = $1 AND author_id = $2",
+        [tagId, userId]
     );
     const tag = tagRes.rows[0];
+    if (!tag) return null;
 
     const notesRes = await pool.query(
-        "SELECT note_id FROM note_tags WHERE tag_id = $1",
-        [tagId]
+        `SELECT nt.note_id FROM note_tags nt
+         JOIN notes n ON n.id = nt.note_id
+         WHERE nt.tag_id = $1 AND n.user_id = $2`,
+        [tagId, userId]
     );
     tag.note_ids = notesRes.rows.map(r => r.note_id);
 
@@ -32,7 +37,7 @@ router.get("/", async (req, res) => {
 
         const result = {};
         for (const row of rows) {
-            const tag = await formatTag(row.id);
+            const tag = await formatTag(row.id, req.user.id);
             result[tag.id] = tag;
         }
 
@@ -47,6 +52,10 @@ router.get("/", async (req, res) => {
 router.post("/", async (req, res) => {
     try {
         const { name, note_id } = req.body.tag || req.body;
+
+        if (note_id && !(await ownsNote(note_id, req.user.id))) {
+            return res.status(404).json({ error: "Note not found" });
+        }
 
         // Check if tag already exists for this user
         let tagRes = await pool.query(
@@ -73,7 +82,7 @@ router.post("/", async (req, res) => {
             );
         }
 
-        const tag = await formatTag(tagId);
+        const tag = await formatTag(tagId, req.user.id);
         res.status(201).json(tag);
     } catch (error) {
         console.error(error.message);
@@ -88,20 +97,25 @@ router.delete("/:id", async (req, res) => {
 
         // If note_id is provided, just remove the note-tag association
         if (tagData && tagData.note_id) {
+            if (!(await formatTag(req.params.id, req.user.id))) {
+                return res.status(404).json({ error: "Tag not found" });
+            }
+
             await pool.query(
                 "DELETE FROM note_tags WHERE tag_id = $1 AND note_id = $2",
                 [req.params.id, tagData.note_id]
             );
 
-            const tag = await formatTag(req.params.id);
+            const tag = await formatTag(req.params.id, req.user.id);
             return res.json(tag);
         }
 
         // Otherwise delete the tag entirely
-        await pool.query(
-            "DELETE FROM tags WHERE id = $1 AND author_id = $2",
+        const deleted = await pool.query(
+            "DELETE FROM tags WHERE id = $1 AND author_id = $2 RETURNING id",
             [req.params.id, req.user.id]
         );
+        if (!deleted.rows.length) return res.status(404).json({ error: "Tag not found" });
 
         res.json({ id: parseInt(req.params.id) });
     } catch (error) {
