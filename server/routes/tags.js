@@ -3,8 +3,10 @@ const router = express.Router();
 const pool = require("../db");
 const { userAuth } = require("../middlewares/auth");
 const { ownsNote } = require("../ownership");
+const { numericId } = require("../middlewares/numericId");
 
 router.use(userAuth);
+router.param("id", numericId("Tag"));
 
 // Helper: format one of the user's tags with note_ids for the frontend.
 // Returns null when the tag is missing or someone else's.
@@ -51,7 +53,9 @@ router.get("/", async (req, res) => {
 // CREATE tag (or add existing tag to note)
 router.post("/", async (req, res) => {
     try {
-        const { name, note_id } = req.body.tag || req.body;
+        const { note_id } = req.body.tag || req.body;
+        const name = String((req.body.tag || req.body).name || "").trim();
+        if (!name) return res.status(422).json({ error: "Tag name is required" });
 
         if (note_id && !(await ownsNote(note_id, req.user.id))) {
             return res.status(404).json({ error: "Note not found" });

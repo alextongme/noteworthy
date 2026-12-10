@@ -22,22 +22,20 @@ export default (prevState = {}, action) => {
             const newTag = { [action.tag.id]: action.tag };
             return Object.assign({}, prevState, newTag);
         case REMOVE_TAG:
-            delete nextState[action.tagId]
+            delete nextState[action.tag.id]
             return nextState;
-            
-        // // when a note is removed, delete the note-id association in the tag
+
+        // when a note is removed, take its id off each of its tags
         case REMOVE_NOTE:
             action.note.tag_ids.forEach((tag_id) => {
-                let index = nextState[tag_id].note_ids.indexOf(action.note.id)
-                nextState[tag_id].note_ids.splice(index, 1)
+                const tag = nextState[tag_id];
+                if (!tag) return;
+                nextState[tag_id] = Object.assign({}, tag, {
+                    note_ids: tag.note_ids.filter((id) => id !== action.note.id)
+                });
             })
             return nextState;
 
-            // let index = nextState[action.note.tag_ids].note_ids.indexOf(action.note.id)
-            // nextState[action.note.tag_id].note_ids.splice(index, 1)
-            // debugger
-            // return nextState;
-    
         default:
             return prevState;
     }

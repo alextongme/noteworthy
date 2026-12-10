@@ -27,7 +27,6 @@ class NoteEditorContainer extends React.Component {
                     moveNote={moveNote}
                     deleteNote={deleteNote}
                     updateNote={updateNote}
-                    fetchNotes={fetchNotes}
                     note={note}
                     notebook={notebook}
                     history = {history}

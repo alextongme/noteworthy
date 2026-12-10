@@ -44,6 +44,12 @@ Click **DEMO** on the login form to sign in as the demo user, with sample notes,
 - Delete and rename notebooks with ease, using the dropdown menu button on the notebooks index page, located on each notebook row.
 - Navigation changes if user has 0 notebooks.
 
+### Organize by Tags
+- Add tags to a note from the row under the editor: type a name and press Enter, or click the × on a tag to take it off. The Tags page in the sidebar lists your tags and the notes under each. <br></br>
+<p align="center">
+	<img width="800" src="https://github.com/alextongme/noteworthy/blob/f65d07b408232076691fc7e4df7a5a630a4377b0/app/assets/images/readme_images/tags.gif?raw=true" />
+</p>
+
 ## Featured Technologies Used
 - React Quill
   - noteworthy uses the beautiful rich text editor, React Quill to markdown notes, which alllows users to save their notes with specific formatting rules so that their notes look exactly the way they want them to when they come back. React Quill and noteworthy allow users to save more than just text; videos, pictures & links are all savable filetypes.
@@ -110,21 +116,14 @@ npm test
 
 The tests start the real Express app against an in-memory PostgreSQL database built from `server/database.sql`, so they need no `DATABASE_URL` and never touch a real database. They cover sign-up and login (the demo login included), creating, saving, moving and deleting notes, notebooks and tags, and that one user can never read or change another user's notes, notebooks or tags.
 
-## Future Improvements
-### Front-end Tests
-- The tests cover the API. Add tests for the React components and Redux reducers.
+Front-end tests run in the same command: the Redux reducers that keep notes and tags in step, and the editor's tag row, rendered with `react-dom/server`. `tests/babel-register.js` compiles the `src/` files with the Babel presets webpack uses, so no browser or extra test framework is needed.
 
+## Future Improvements
 ### Migrate to TypeScript
 - Move codebase to TypeScript.
 
 ### Migrate to Modern React
 - Use React hooks and ensure entire project is utilizing modern React principles.
-
-### Organize by Tags
-- The Tags page in the sidebar lists your tags and the notes under each. Adding a tag to a note from the editor is not built yet, so only the demo account has tags. <br></br>
-<p align="center">
-	<img width="800" src="https://github.com/alextongme/noteworthy/blob/f65d07b408232076691fc7e4df7a5a630a4377b0/app/assets/images/readme_images/tags.gif?raw=true" />
-</p>
 
 ### Convert Notebook Menu to Match Tag Menu Styling
 - Use React hooks and ensure entire project is utilizing modern React principles.
