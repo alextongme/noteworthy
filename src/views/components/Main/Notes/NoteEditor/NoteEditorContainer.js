@@ -49,7 +49,7 @@ const mapDispatchToProps = (dispatch) => {
     return {
         // fetchNote: (note) => dispatch(fetchNote(note)),
         moveNote: () => dispatch(openModal("Move note")),
-        updateNote: (note) => dispatch(updateNote(note)),
+        updateNote: (note, options) => dispatch(updateNote(note, options)),
         deleteNote: (noteId) => dispatch(deleteNote(noteId)),
         fetchNotes: () => dispatch(fetchNotes()),
         createTag: (tag) => dispatch(createTag(tag)),

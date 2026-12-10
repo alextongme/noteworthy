@@ -12,10 +12,12 @@ export const createNote = (note) =>
         body: JSON.stringify({ note }),
     });
 
-export const updateNote = (note) =>
+// keepalive lets the save finish after the tab closes (small bodies only).
+export const updateNote = (note, { keepalive = false } = {}) =>
     apiFetch(`/api/notes/${note.id}`, {
         method: 'PATCH',
         body: JSON.stringify({ note }),
+        keepalive,
     });
 
 export const deleteNote = (noteId) =>

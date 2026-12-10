@@ -29,7 +29,10 @@ process.on("unhandledRejection", (reason) => {
 
 // MIDDLEWARE
 if (process.env.NODE_ENV !== "test") app.use(morgan("dev"));
-app.use(express.json());
+// Quill stores a pasted image inside the note as base64, so one photo passes
+// express's 100 KB default. Kept at 2 MB because GET /api/notes sends every
+// full body.
+app.use(express.json({ limit: "2mb" }));
 app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());
 app.use(passport.initialize());

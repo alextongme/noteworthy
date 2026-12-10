@@ -49,9 +49,8 @@ export const createNote = (note) => (dispatch) => {
     });
 };
 
-export const updateNote = (note) => (dispatch) => {
-    // debugger
-    return APIUtil.updateNote(note).then((note) => {
+export const updateNote = (note, options) => (dispatch) => {
+    return APIUtil.updateNote(note, options).then((note) => {
         // debugger
         return dispatch(receiveNote(note));
     });

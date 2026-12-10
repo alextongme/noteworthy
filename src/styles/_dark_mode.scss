@@ -91,6 +91,8 @@ $drac-yellow: #f1fa8c;
     }
 
     .noteEditor__icons { color: $drac-purple; }
+    .noteEditor__saveStatus { color: $drac-comment; }
+    .noteEditor__saveStatus--error { color: $drac-red; }
     .noteEditor__h2--header {
         color: $drac-purple;
         &:hover { color: $drac-cyan; }

@@ -48,6 +48,16 @@ $radius-sm: 6px;
     align-items: center;
 }
 
+.noteEditor__saveStatus {
+    font-family: $font-sans;
+    font-size: 12px;
+    color: $text-light;
+}
+
+.noteEditor__saveStatus--error {
+    color: $accent-danger;
+}
+
 .noteEditor__icons {
     font-size: 16px;
     color: $accent-primary;
