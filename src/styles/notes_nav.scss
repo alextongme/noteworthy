@@ -17,7 +17,7 @@ $radius-sm: 6px;
     grid-row: 1 / 2;
     background-color: $bg-light;
     display: grid;
-    grid-template-rows: 120px 1fr;
+    grid-template-rows: auto minmax(0, 1fr);
     border-right: 1px solid rgba(0, 0, 0, 0.06);
 }
 
@@ -36,7 +36,9 @@ $radius-sm: 6px;
     flex-direction: column;
     justify-content: center;
     gap: 12px;
-    padding: 0 28px;
+    min-height: 120px;
+    box-sizing: border-box;
+    padding: 24px 28px;
     color: $text-dark;
     font-family: $font-sans;
     font-weight: 700;
@@ -53,6 +55,51 @@ $radius-sm: 6px;
 .notesNav__navbar--left {
     font-size: 13px;
     font-weight: 500;
+    color: $text-medium;
+}
+
+// Search: filters the list below by title and text as you type.
+.notesNav__search {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.notesNav__search--icon {
+    position: absolute;
+    left: 12px;
+    font-size: 12px;
+    color: $text-light;
+    pointer-events: none;
+}
+
+.notesNav__search--input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 8px 12px 8px 32px;
+    border: 1.5px solid $bg-light-secondary;
+    border-radius: $radius-sm;
+    background: #ffffff;
+    font-family: $font-sans;
+    font-size: 13px;
+    font-weight: 400;
+    color: $text-dark;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+
+    &::placeholder {
+        color: $text-light;
+    }
+
+    &:focus {
+        @include field-focus;
+    }
+}
+
+.notesNav__noMatches {
+    padding: 40px 24px;
+    text-align: center;
+    font-family: $font-sans;
+    font-size: 14px;
     color: $text-medium;
 }
 
@@ -119,6 +166,11 @@ $radius-sm: 6px;
     overflow: hidden;
     text-overflow: ellipsis;
     color: $text-dark;
+}
+
+.noteNavItem__title--untitled {
+    color: $text-medium;
+    font-style: italic;
 }
 
 .noteNavItem__bodyContainer {

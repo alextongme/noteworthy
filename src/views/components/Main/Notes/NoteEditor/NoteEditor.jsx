@@ -2,6 +2,7 @@ import React from "react";
 import ReactQuill from 'react-quill';
 import {NavLink} from 'react-router-dom';
 import NoteTags from './NoteTags';
+import { FORMATS, countWords } from './editorConfig';
 import PortfolioLinks from '../../../utils/PortfolioLinks';
 import NoteSaver from '../../../../../state/util/noteSaver';
 
@@ -26,8 +27,10 @@ class NoteEditor extends React.Component {
             id,
             title,
             body,
-            length: 0,
-            saveStatus: null
+            words: 0,
+            saveStatus: null,
+            confirmingDelete: false,
+            deleteError: false
         };
         this.saver = new NoteSaver({
             id,
@@ -49,7 +52,8 @@ class NoteEditor extends React.Component {
         this.flush = this.flush.bind(this);
         this.flushOnHide = this.flushOnHide.bind(this);
         this.confirmLeave = this.confirmLeave.bind(this);
-        this.hideToolbarAndSave = this.hideToolbarAndSave.bind(this);
+        this.askToDelete = this.askToDelete.bind(this);
+        this.cancelDelete = this.cancelDelete.bind(this);
         this.trash = this.trash.bind(this);
         this.addTag = this.addTag.bind(this);
         this.removeTag = this.removeTag.bind(this);
@@ -64,14 +68,13 @@ class NoteEditor extends React.Component {
     }
 
     handleQuillChange(content, delta, source, editor) {
-        // Quill counts the newline it always keeps at the end.
-        const length = editor.getLength() - 1;
+        const words = countWords(editor.getText());
         if (source === 'user') {
-            this.setState({ body: content, length }, () => this.scheduleSave());
+            this.setState({ body: content, words }, () => this.scheduleSave());
         } else {
             // Quill rewrote the loaded note into its own HTML: not an edit.
             this.saver.assumeSaved({ body: content });
-            this.setState({ body: content, length });
+            this.setState({ body: content, words });
         }
     }
 
@@ -107,23 +110,9 @@ class NoteEditor extends React.Component {
         event.returnValue = '';
     }
 
-    showToolbar() {
-        document.getElementsByClassName('ql-snow')[0].classList.add('ql-toolbar--show');
-        document.getElementsByClassName('footer__characterLength')[0].classList.add('footer__characterLength--show');
-        document.getElementsByClassName('noteEditor__button--trash')[0].classList.add('noteEditor__button--trash--show');
-    }
-
-    // Autosaving feature on clicking out of editor
-    hideToolbarAndSave() {
-        this.save();
-        document.getElementsByClassName('ql-snow')[0].classList.remove('ql-toolbar--show');
-        document.getElementsByClassName('footer__characterLength')[0].classList.remove('footer__characterLength--show');
-        document.getElementsByClassName('noteEditor__button--trash')[0].classList.remove('noteEditor__button--trash--show');
-    }
-
     componentDidMount() {
         this.mounted = true;
-        this.setState({ length: this.quill.current.getEditor().getLength() - 1 });
+        this.setState({ words: countWords(this.quill.current.getEditor().getText()) });
         window.addEventListener('beforeunload', this.confirmLeave);
         window.addEventListener('pagehide', this.flush);
         document.addEventListener('visibilitychange', this.flushOnHide);
@@ -138,10 +127,27 @@ class NoteEditor extends React.Component {
         this.save();
     }
 
+    // Deleting can't be undone, so the trash button asks first.
+    askToDelete() {
+        this.setState({ confirmingDelete: true, deleteError: false });
+    }
+
+    cancelDelete() {
+        this.setState({ confirmingDelete: false });
+    }
+
     trash() {
         this.saver.stop();
         clearTimeout(this.saveTimer);
-        this.props.deleteNote(this.props.note.id).then(() => (this.props.history.push('/main/notes') ) );
+        this.props.deleteNote(this.props.note.id).then(
+            () => this.props.history.push('/main/notes'),
+            () => {
+                // The note is still there: keep saving it.
+                this.saver.resume();
+                this.save();
+                if (this.mounted) this.setState({ confirmingDelete: false, deleteError: true });
+            }
+        );
     }
 
     addTag(name) {
@@ -158,29 +164,25 @@ class NoteEditor extends React.Component {
         const modules = {
             toolbar: this.compactToolbar ? [
                 ['bold', 'italic', 'underline'],
-                [{'list': 'ordered'}, {'list': 'bullet'}],
+                [{'list': 'ordered'}, {'list': 'bullet'}, {'list': 'check'}],
                 ['blockquote', 'link'],
                 ['clean']
             ] : [
+                [{ 'header': [1, 2, 3, false] }],
                 [{ 'font': [] }],
                 [{ 'size': ['small', false, 'large', 'huge'] }],
                 ['bold', 'italic', 'underline','strike', 'blockquote', 'code-block'],
-                [{'list': 'ordered'}, {'list': 'bullet'}, {'indent': '-1'}, {'indent': '+1'}],
+                [{'list': 'ordered'}, {'list': 'bullet'}, {'list': 'check'}, {'indent': '-1'}, {'indent': '+1'}],
                 [{ 'color': [] }, { 'background': [] }],
                 ['link', 'image', 'video'],
                 ['clean']
             ],
             };
-        
-        const formats = [
-            'font',
-            'size',
-            'bold', 'italic', 'underline', 'strike', 'blockquote', 'code-block',
-            'list', 'bullet', 'indent',
-            'color', 'background',
-            'link', 'image', 'video'
-        ];
-    
+
+        const { saveStatus, confirmingDelete, deleteError } = this.state;
+        const statusText = deleteError ? "Couldn't delete. Try again." : (SAVE_STATUS_TEXT[saveStatus] || '');
+        const statusFailed = deleteError || SAVE_FAILED.includes(saveStatus);
+
         return (
             <div className="noteEditor">
                 <header className="noteEditor__header">
@@ -194,40 +196,58 @@ class NoteEditor extends React.Component {
                     </div>
                     <div className="noteEditor__header--right">
                         <span
-                            className={`noteEditor__saveStatus${SAVE_FAILED.includes(this.state.saveStatus) ? ' noteEditor__saveStatus--error' : ''}${this.state.saveStatus === 'saved' ? ' noteEditor__saveStatus--saved' : ''}`}
+                            className={`noteEditor__saveStatus${statusFailed ? ' noteEditor__saveStatus--error' : ''}`}
                             role="status">
-                            {SAVE_STATUS_TEXT[this.state.saveStatus] || ''}
+                            {statusText}
                         </span>
-                        <button type="button" className="noteEditor__button--move" aria-label="Move note" title="Move note" onClick={() => this.props.moveNote()}>
-                            <i className="far fa-folder-open" aria-hidden="true" />
-                        </button>
-                        <button type="button" className="noteEditor__button--trash" aria-label="Delete note" title="Delete note" onClick={this.trash}>
-                            <i className="fas fa-trash-alt" aria-hidden="true" />
-                        </button>
+                        {confirmingDelete ? (
+                            <div
+                                className="noteEditor__confirmDelete"
+                                role="group"
+                                aria-label="Delete this note?"
+                                onKeyDown={(event) => { if (event.key === 'Escape') this.cancelDelete(); }}>
+                                <span className="noteEditor__confirmDelete--text">Delete this note?</span>
+                                <button type="button" className="noteEditor__confirmDelete--cancel" onClick={this.cancelDelete} autoFocus>
+                                    Cancel
+                                </button>
+                                <button type="button" className="noteEditor__confirmDelete--delete" onClick={this.trash}>
+                                    Delete
+                                </button>
+                            </div>
+                        ) : (
+                            <>
+                                <button type="button" className="noteEditor__button--move" aria-label="Move note" title="Move note" onClick={() => this.props.moveNote()}>
+                                    <i className="far fa-folder-open" aria-hidden="true" />
+                                </button>
+                                <button type="button" className="noteEditor__button--trash" aria-label="Delete note" title="Delete note" onClick={this.askToDelete}>
+                                    <i className="fas fa-trash-alt" aria-hidden="true" />
+                                </button>
+                            </>
+                        )}
                     </div>
                 </header>
                 <input
                     type='text'
-                    className="universal__h2 noteEditor__input--title" 
-                    value={this.state.title} 
+                    className="universal__h2 noteEditor__input--title"
+                    value={this.state.title}
                     onChange={this.handleChange('title')}
                     placeholder="Title your note"
-                    onBlur={() => this.hideToolbarAndSave() }
-                    onFocus={() => this.showToolbar()}
-                    maxLength="30"
+                    aria-label="Note title"
+                    onBlur={this.save}
+                    maxLength="100"
                 />
-                <div 
-                    className="noteEditor__quillContainer" 
-                    onBlur={() => this.hideToolbarAndSave() } 
-                    onFocus={() => this.showToolbar()}>
-                    <ReactQuill 
+                {/* The toolbar and word count show while the note has focus (CSS :focus-within). */}
+                <div
+                    className="noteEditor__quillContainer"
+                    onBlur={this.save}>
+                    <ReactQuill
                         ref={this.quill}
                         theme="snow"
-                        value={this.state.body} 
+                        value={this.state.body}
                         onChange={this.handleQuillChange}
                         placeholder={"Start your note..."}
                         modules={modules}
-                        formats={formats} />
+                        formats={FORMATS} />
                 </div>
                 <NoteTags
                     tags={this.props.note.tags}
@@ -235,7 +255,8 @@ class NoteEditor extends React.Component {
                     onRemove={this.removeTag} />
                 <section className="noteEditor__footer">
                     <h3 className="universal__h3 footer__characterLength">
-                    {this.state.length} / ∞</h3>
+                        {this.state.words} {this.state.words === 1 ? 'word' : 'words'}
+                    </h3>
                     <div className='noteEditor__links'>
                         <PortfolioLinks />
                     </div>

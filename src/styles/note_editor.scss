@@ -102,6 +102,48 @@ $radius-sm: 6px;
     }
 }
 
+// Asked in place of the trash button: deleting can't be undone.
+.noteEditor__confirmDelete {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: $font-sans;
+    font-size: 13px;
+}
+
+.noteEditor__confirmDelete--text {
+    font-weight: 600;
+    color: $text-dark;
+}
+
+.noteEditor__confirmDelete--cancel,
+.noteEditor__confirmDelete--delete {
+    @include bare-button;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: $radius-sm;
+    cursor: pointer;
+    transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.noteEditor__confirmDelete--cancel {
+    color: $text-medium;
+
+    @include hover {
+        color: $text-dark;
+        background: rgba(0, 0, 0, 0.05);
+    }
+}
+
+.noteEditor__confirmDelete--delete {
+    color: $bg-white;
+    background: $accent-danger;
+
+    @include hover {
+        background: darken($accent-danger, 8%);
+    }
+}
+
 // Title input. Like the note body and the tag field, it has no box: it is
 // part of the page, and the caret shows where you are typing.
 .noteEditor__input--title {
@@ -129,34 +171,60 @@ $radius-sm: 6px;
     display: flex;
 }
 
+// The toolbar on top, the text filling the rest and scrolling inside it.
+// Quill's theme sizes the text box to 100% of the editor, toolbar not
+// counted, which overflowed by the toolbar's height: clicking into a note
+// scrolled the toolbar out of sight.
 .noteEditor__quillContainer > .quill {
     width: 100%;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
 }
 
 .ql-container {
     border: none !important;
     font-family: $font-sans;
     font-size: 15px;
+    flex: 1 1 auto;
+    min-height: 0;
+    height: auto !important;
 }
 
+// Like the title, the text has no focus ring: the caret and the toolbar
+// show where you are typing.
 .ql-snow .ql-editor {
+    outline: none;
     overflow-y: auto;
     padding: 12px 4px;
     line-height: 1.7;
     color: $text-dark;
 }
 
+// The toolbar shows while the note has focus. Hidden, it keeps its space so
+// the text doesn't jump, but takes no clicks or Tab stops (visibility, not
+// just opacity). Visibility waits out the fade, so moving focus from the text
+// to a toolbar button never hides the button mid-click.
 .ql-toolbar {
     border: none !important;
     border-bottom: 1px solid rgba(0, 0, 0, 0.06) !important;
     opacity: 0;
-    transition: opacity 0.3s ease;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0s linear 0.3s;
     width: 100%;
     padding: 8px 0 !important;
 }
 
-.ql-toolbar--show {
+// Tighter than Quill's 15px between button groups, so the toolbar keeps to
+// one row on a laptop with the heading picker added.
+.noteEditor .ql-snow.ql-toolbar .ql-formats {
+    margin-right: 8px;
+}
+
+.noteEditor:focus-within .ql-toolbar {
     opacity: 1;
+    visibility: visible;
+    transition: opacity 0.3s ease, visibility 0s;
 }
 
 .ql-list {
@@ -262,7 +330,7 @@ $radius-sm: 6px;
     font-weight: 500;
 }
 
-.footer__characterLength--show {
+.noteEditor:focus-within .footer__characterLength {
     opacity: 1;
 }
 
@@ -305,7 +373,27 @@ $radius-sm: 6px;
     }
 }
 
-// Quill content styles
+// Quill content styles. The reset gives headings the body font; Quill's
+// theme sets their sizes, this puts the weight back.
+.ql-editor h1,
+.ql-editor h2,
+.ql-editor h3 {
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    margin: 0.4em 0 0.2em;
+
+    &:first-child {
+        margin-top: 0;
+    }
+}
+
+// A ticked checklist item reads as done.
+.ql-editor ul[data-checked=true] > li {
+    color: $text-medium;
+    text-decoration: line-through;
+}
+
 strong {
     font-weight: bold;
 }
