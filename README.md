@@ -1,172 +1,101 @@
 # noteworthy
+
 [![CI](https://github.com/alextongme/noteworthy/actions/workflows/ci.yml/badge.svg)](https://github.com/alextongme/noteworthy/actions/workflows/ci.yml)
 
-## Live Demo
-**https://noteworthy-zmkd.onrender.com**
+*Notes worthy for any moment.* A rich text note editor with notebooks, tags, a dark mode and autosave, built with React, Redux, Express and PostgreSQL.
+
+**Live demo: https://noteworthy-zmkd.onrender.com**
+
+![noteworthy's editor: the sidebar with colored icons, the list of notes, and the Welcome note open with its formatting and a tutorial tag](./docs/app.jpg)
 
 Click **DEMO** on the login form to sign in as the demo user, with sample notes, notebooks and tags. It runs on Render's free plan, so the first load after a quiet spell takes about half a minute while the server wakes up. Works on a phone, a tablet or a desktop browser.
 
-## Introduction
-### Notes worthy for any moment.
-- noteworthy originally started as a clone of the popular note taking app, [Evernote](https://www.evernote.com), but quickly became its own unique app. Influenced by design aspects from Mattia Astorino's Material theme and functional aspects from Evernote's note taking editor, noteworthy is a new note editor designed to make your daily note taking activities a simple and visually pleasant experience. Document your thoughts and your life, with noteworthy.
-
-<p align="center">
-	<img width="800" src="https://github.com/alextongme/noteworthy/blob/f65d07b408232076691fc7e4df7a5a630a4377b0/app/assets/images/readme_images/home.png?raw=true"/>
-</p>
-
-## Initial Implementation Timeline
-- 10 Days
+noteworthy started as a clone of [Evernote](https://www.evernote.com) and became its own app. It takes design cues from Mattia Astorino's Material theme and editing cues from Evernote's note editor, to make daily note taking simple and pleasant.
 
 ## Features
-### User Account Signup/Login
-- Users can create accounts to save their notes, notebooks & tags.
-- Users can login (if they have an account) and retrieve their saved data.
-- Log out with ease.
-- Visitors can also browse and see how the app works on a real account through the demo login button.
 
-### Document with Notes
-- Personalized welcome screen.
-- Users can save notes and mark them down with specific formatting rules like indentation, fonts, sizes, colors, background colors, all with the click of one button.
-- Users can also save photos, videos & links within each note.
+### Accounts
+- Sign up to save your notes, notebooks and tags, log in to get them back, and log out.
+- Visitors can try the app on a real account with the demo login button.
+
+### Notes
+- A personalized welcome screen.
+- Format notes with one click: indentation, fonts, sizes, colors and background colors.
+- Add photos, videos and links inside a note.
 - Notes save on their own a second after you stop typing, and when you click away or close the tab.
 
 ### Dark mode
-- Switch between light and dark modes through the sidebar's Tongula Mode button, if your eyes need a rest or your writing creativity needs a bright boost. <br></br>
-<p align="center">
-	<img width="800" src="https://github.com/alextongme/noteworthy/blob/f65d07b408232076691fc7e4df7a5a630a4377b0/app/assets/images/readme_images/darkMode.gif?raw=true" />
-</p>
+- Switch between light and dark through the sidebar's **Tongula Mode** button.
 
-### Organize by Notebooks
-- Choose which notebook you would like to store your note in, each note needs to be in a notebook.
-- Users can easily change which notebook they are creating a new note on using the dropdown menu in the sidebar.
-- Easily view all of your notes in a specific notebook by visiting the notebook index page through the sidebar and selecting the arrow next to your desired notebook.
-- View notes' content in depth by clicking on the notebook title in the notebooks index page.
-- Delete and rename notebooks with ease, using the dropdown menu button on the notebooks index page, located on each notebook row.
-- Navigation changes if user has 0 notebooks.
+![noteworthy in dark mode, with the Keyboard Shortcuts note open](./docs/dark.jpg)
 
-### Organize by Tags
-- Add tags to a note from the row under the editor: type a name and press Enter, or click the × on a tag to take it off. The Tags page in the sidebar lists your tags and the notes under each. <br></br>
-<p align="center">
-	<img width="800" src="https://github.com/alextongme/noteworthy/blob/f65d07b408232076691fc7e4df7a5a630a4377b0/app/assets/images/readme_images/tags.gif?raw=true" />
-</p>
+### Notebooks
+- Every note lives in a notebook. Pick the notebook for a new note from the dropdown in the sidebar.
+- The notebooks page lists every notebook. Select the arrow next to one to see its notes, or its title to read them in full.
+- Rename or delete a notebook from the menu on its row.
+- The navigation changes when you have no notebooks.
 
-## Featured Technologies Used
-- React Quill
-  - noteworthy uses the beautiful rich text editor, React Quill to markdown notes, which alllows users to save their notes with specific formatting rules so that their notes look exactly the way they want them to when they come back. React Quill and noteworthy allow users to save more than just text; videos, pictures & links are all savable filetypes.
-- React Typist
-  - On our landing page, in order to animate the title screen, I utilized the React Typist package to give the impression to the user that another person was typing on the screen.
-- Javascript Time Ago
-  - For documenting how "long ago," your note was last updated, I fed each note's `updated at` timestamp to the Javascript Time Ago technology to give users a more pleasant and readable timestamp.
-  
-## Major Technologies Used
-### Frontend
-- React
-- React Router
-- Redux
+### Tags
+- Add tags from the row under the editor: type a name and press Enter, or click the × on a tag to remove it. The Tags page lists your tags and the notes under each.
 
-### Backend
-- Node.js and Express
-- PostgreSQL
-- Passport with JSON Web Tokens, and bcrypt for passwords
+![noteworthy's landing page: "Notes worthy for any moment." beside a low-poly lion, with Sign up and Try the demo buttons](./docs/home.jpg)
 
-### Testing
-- Node's built-in test runner, run against [PGlite](https://pglite.dev) (PostgreSQL compiled to WebAssembly), so the tests need no database server
-- GitHub Actions runs the tests and the production build on every push and pull request
+## How it works
+
+Autosave is the part that had to be right, because a lost note is the one thing a note app can't do. Each open note gets a `NoteSaver` ([`src/state/util/noteSaver.js`](./src/state/util/noteSaver.js)):
+
+- **One save in flight at a time.** Text typed while a save is on its way waits for it, so an older save can never land after a newer one. Nothing counts as saved until the server says so.
+- **Retries for a sleeping server.** Render's free plan answers 502 for about 30 seconds while it wakes, so a failed save is retried after 5, 10 and 20 seconds before the editor reports an error.
+- **Saving on close.** When the tab is hidden or closed, unsaved text goes out as a `keepalive` request, which can outlive the page. Browsers refuse keepalive bodies past 64 KB in total, so if a bigger save is still on its way, the page asks before it closes.
+
+## Built with
+
+- **Front end:** React, React Router and Redux
+- **Back end:** Node.js and Express, PostgreSQL, and Passport with JSON Web Tokens, with bcrypt for passwords
+- **Editor:** [React Quill](https://github.com/zenoamaro/react-quill), a rich text editor that keeps each note's formatting, pictures, videos and links
+- **Landing page:** React Typist, to type the title out as if someone were at the keyboard
+- **Timestamps:** Javascript Time Ago, which turns each note's `updated_at` into "Updated just now"
+- **Hosting:** Render
 
 The backend was first written in Ruby on Rails and later rebuilt in Node.js and Express.
 
-### Hosting
-- Render
+## Run it locally
 
-## Getting Started
-1. **Clone the repository:**
+Create a PostgreSQL database, then set two environment variables: `DATABASE_URL` (its connection string) and `JWT_SECRET` (any long random string).
 
-    ```bash
-    git clone https://github.com/alextongme/noteworthy.git
-    ```
+```bash
+git clone https://github.com/alextongme/noteworthy.git && cd noteworthy && npm install
+psql "$DATABASE_URL" -f server/database.sql
+npm run build && PORT=3000 npm start
+```
 
-2. **Install dependencies:**
+The `psql` line creates the tables and the demo data. Then open http://localhost:3000.
 
-    ```bash
-    cd noteworthy
-    npm install
-    ```
+## Tests
 
-3. **Create a PostgreSQL database, then set two environment variables:** `DATABASE_URL` (its connection string) and `JWT_SECRET` (any long random string).
-
-4. **Create the tables and the demo data:**
-
-    ```bash
-    psql "$DATABASE_URL" -f server/database.sql
-    ```
-
-5. **Build the front end and start the server:**
-
-    ```bash
-    npm run build
-    PORT=3000 npm start
-    ```
-
-6. **Visit [http://localhost:3000](http://localhost:3000) in your browser.**
-
-## Running the Tests
 ```bash
 npm test
 ```
 
-The tests start the real Express app against an in-memory PostgreSQL database built from `server/database.sql`, so they need no `DATABASE_URL` and never touch a real database. They cover sign-up and login (the demo login included), creating, saving, moving and deleting notes, notebooks and tags, and that one user can never read or change another user's notes, notebooks or tags.
+The tests start the real Express app against an in-memory PostgreSQL database ([PGlite](https://pglite.dev), PostgreSQL compiled to WebAssembly) built from `server/database.sql`, so they need no `DATABASE_URL` and never touch a real database. They cover sign-up and login (the demo login included), creating, saving, moving and deleting notes, notebooks and tags, and that one user can never read or change another user's notes, notebooks or tags.
 
-Front-end tests run in the same command: the Redux reducers that keep notes and tags in step, and the editor's tag row, rendered with `react-dom/server`. `tests/babel-register.js` compiles the `src/` files with the Babel presets webpack uses, so no browser or extra test framework is needed.
+Front-end tests run in the same command: the Redux reducers that keep notes and tags in step, and the editor's tag row, rendered with `react-dom/server`. `tests/babel-register.js` compiles the `src/` files with the Babel presets webpack uses, so no browser or extra test framework is needed. GitHub Actions runs the tests and the production build on every push and pull request.
 
-## Future Improvements
-### Migrate to TypeScript
-- Move codebase to TypeScript.
+## Status
 
-### Migrate to Modern React
-- Use React hooks and ensure entire project is utilizing modern React principles.
+Live. The first version was built in 10 days. Still to do:
 
-### Convert Notebook Menu to Match Tag Menu Styling
-- Use React hooks and ensure entire project is utilizing modern React principles.
+- Move the codebase to TypeScript.
+- Move the remaining class components to hooks and modern React.
+- Restyle the notebook menu to match the tag menu.
+- Sharing: let users share notes and edit them together in real time.
 
-### Sharing
-- Allow users to share notes and collaborate in real-time.
-
-## Screenshots
-<p align="center">
-	<img width="800" src="https://github.com/alextongme/noteworthy/blob/f65d07b408232076691fc7e4df7a5a630a4377b0/app/assets/images/readme_images/userAuth.gif?raw=true"/>
-</p>
-<p align="center">
-	<img width="800" src="https://github.com/alextongme/noteworthy/blob/f65d07b408232076691fc7e4df7a5a630a4377b0/app/assets/images/readme_images/logout.gif?raw=true" />
-</p>
-<p align="center">
-	<img width="800" src="https://github.com/alextongme/noteworthy/blob/f65d07b408232076691fc7e4df7a5a630a4377b0/app/assets/images/readme_images/loginSplash.png?raw=true" />
-</p>
-<p align="center">
-	<img width="800" src="https://github.com/alextongme/noteworthy/blob/f65d07b408232076691fc7e4df7a5a630a4377b0/app/assets/images/readme_images/videosInEditor.gif?raw=true" />
-</p>
-<p align="center">
-	<img width="800" src="https://github.com/alextongme/noteworthy/blob/f65d07b408232076691fc7e4df7a5a630a4377b0/app/assets/images/readme_images/makeNoteInSpecificNB.gif?raw=true" />
-</p>
-<p align="center">
-	<img width="800" src="https://github.com/alextongme/noteworthy/blob/f65d07b408232076691fc7e4df7a5a630a4377b0/app/assets/images/readme_images/expandNb.gif?raw=true" />
-</p>
-<p align="center">
-	<img width="800" src="https://github.com/alextongme/noteworthy/blob/f65d07b408232076691fc7e4df7a5a630a4377b0/app/assets/images/readme_images/renameNb.gif?raw=true" />
-</p>
-<p align="center">
-	<img width="800" src="https://github.com/alextongme/noteworthy/blob/f65d07b408232076691fc7e4df7a5a630a4377b0/app/assets/images/readme_images/noNotebooks.gif?raw=true" />
-</p>
-
-## Contributing
-- Pull requests are always welcome. For major changes, please open an issue first to discuss what you would like to change.
+Pull requests are welcome. For a major change, please open an issue first.
 
 ## License
-- MIT
 
-## Contact
-- Developer: Alex Tong
-- [Email](alextongme@gmail.com)
-- [LinkedIn](https://linkedin.com/in/alextongme)
+[MIT](./LICENSE)
 
-### Links
-- https://guides.rubyonrails.org/getting_started.html#mvc-and-you
+---
+
+Built by [Alex Tong](https://alextong.me/?utm_source=github&utm_medium=bio&utm_campaign=evergreen&utm_content=footer). [Email](mailto:alextongme@gmail.com) · [LinkedIn](https://linkedin.com/in/alextongme)
