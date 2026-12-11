@@ -6,9 +6,12 @@
 // in the background; only the sun, moon and mane shards carry colour.
 //
 // Motion: everything is drawn in its resting place first, and the animations
-// are added inside prefers-reduced-motion: no-preference. At most one thing
-// loops in each panel.
+// are added inside prefers-reduced-motion: no-preference. Keep it slow: the
+// sun sinks and rises, a family of lions walks along the ground, and birds
+// cross the sky where a panel asks for them.
 // ============================================
+@use "sass:math";
+
 $mane-red: #EC1C24;
 $mane-crimson: #C1272D;
 $mane-wine: #7A1F2B;
@@ -84,9 +87,88 @@ $cream: #FDF6E4;
 .savanna__sun { fill: var(--sav-sun); }
 .savanna__glow { fill: var(--sav-sun); opacity: 0.07; }
 
-.savanna--sunset .savanna__sunGroup {
-    transform: translateY(20px);
+.savanna__sunGroup {
+    --sun-y: 0px;
+    transform: translateY(var(--sun-y));
 }
+
+.savanna--sunset .savanna__sunGroup {
+    --sun-y: 20px;
+}
+
+.savanna__glow {
+    transform-box: fill-box;
+    transform-origin: center;
+}
+
+// ── Lions ──
+// The top edge of the near ground, as NEAR_EDGE in Savanna.jsx. The walk
+// keyframes go through each point, so the feet stay on the ground.
+$ground: (0 132, 180 124, 360 134, 540 126, 760 136, 960 128, 1160 136, 1320 128, 1440 134);
+$feet-sink: 1.5;
+// Drawing units a second: about as far as a stride carries a lion.
+$walk-speed: 13.5;
+// Where a walk starts and ends, out of sight at both sides: the whole
+// drawing, or the middle that a narrow panel shows.
+$walk-wide: (-100, 1540);
+$walk-narrow: (40, 880);
+
+@function ground-y($x) {
+    $prev: nth($ground, 1);
+    @if $x <= nth($prev, 1) {
+        @return nth($prev, 2) + $feet-sink;
+    }
+    @each $point in $ground {
+        @if $x <= nth($point, 1) {
+            $x0: nth($prev, 1);
+            $y0: nth($prev, 2);
+            @return $y0 + math.div((nth($point, 2) - $y0) * ($x - $x0), nth($point, 1) - $x0) + $feet-sink;
+        }
+        $prev: $point;
+    }
+    @return nth($prev, 2) + $feet-sink;
+}
+
+@function walk-seconds($walk) {
+    @return math.div(nth($walk, 2) - nth($walk, 1), $walk-speed) * 1s;
+}
+
+@mixin walk-keyframes($name, $walk) {
+    $from: nth($walk, 1);
+    $to: nth($walk, 2);
+
+    @keyframes #{$name} {
+        0% { transform: translate(#{$from}px, #{ground-y($from)}px); }
+        @each $point in $ground {
+            $x: nth($point, 1);
+            @if $x > $from and $x < $to {
+                #{math.percentage(math.div($x - $from, $to - $from))} {
+                    transform: translate(#{$x}px, #{nth($point, 2) + $feet-sink}px);
+                }
+            }
+        }
+        100% { transform: translate(#{$to}px, #{ground-y($to)}px); }
+    }
+}
+
+// Legs swing from the hip, the tail from its root.
+.savanna__leg {
+    transform-box: fill-box;
+    transform-origin: 50% 0;
+}
+
+.savanna__tail {
+    transform-box: fill-box;
+    transform-origin: 100% 0;
+}
+
+// How far through its walk each panel's pride is when the page opens, so
+// the panels are not in step and the first one has lions in view.
+.savanna--day { --walk-start: -30s; }
+.savanna--sunset { --walk-start: -40s; }
+.savanna--dusk { --walk-start: -85s; }
+.savanna--night { --walk-start: -60s; }
+.savanna--narrow { --walk-start: -12s; }
 
 // ── Sky: stars and moon ──
 .savanna__sky {
@@ -328,6 +410,35 @@ $shards: (
 // ============================================
 // MOTION
 // ============================================
+@include walk-keyframes(lionWalk, $walk-wide);
+@include walk-keyframes(lionWalkNarrow, $walk-narrow);
+
+// A step for each leg pair, so the body rises twice a stride.
+@keyframes legSwing {
+    from { transform: rotate(-16deg); }
+    to { transform: rotate(16deg); }
+}
+
+@keyframes lionBob {
+    from { transform: translateY(0); }
+    to { transform: translateY(-0.7px); }
+}
+
+@keyframes tailSway {
+    from { transform: rotate(-6deg); }
+    to { transform: rotate(10deg); }
+}
+
+@keyframes sunSink {
+    from { transform: translateY(var(--sun-y)); }
+    to { transform: translateY(calc(var(--sun-y) + 16px)); }
+}
+
+@keyframes glowPulse {
+    from { transform: scale(1); opacity: 0.07; }
+    to { transform: scale(1.08); opacity: 0.12; }
+}
+
 @keyframes shardDrift {
     0% { transform: translate(0, 0) rotate(0deg); opacity: 0; }
     12% { opacity: 0.9; }
@@ -392,6 +503,48 @@ $shards: (
         animation-name: starTwinkle;
         animation-timing-function: ease-in-out;
         animation-iteration-count: infinite;
+    }
+
+    .savanna__sunGroup {
+        animation: sunSink 14s ease-in-out infinite alternate;
+    }
+
+    .savanna__glow {
+        animation: glowPulse 5s ease-in-out infinite alternate;
+
+        & + .savanna__glow { animation-delay: -2.5s; }
+    }
+
+    // Each lion starts `--behind` units after the lioness, at the same speed.
+    .savanna__walker {
+        animation: lionWalk walk-seconds($walk-wide) linear infinite;
+        animation-delay: calc(var(--walk-start) + var(--behind) * #{math.div(1s, $walk-speed)});
+    }
+
+    .savanna--narrow .savanna__walker {
+        animation-name: lionWalkNarrow;
+        animation-duration: walk-seconds($walk-narrow);
+    }
+
+    .savanna__leg {
+        animation: legSwing 0.55s ease-in-out infinite alternate;
+    }
+
+    .savanna__leg--b { animation-delay: -0.55s; }
+
+    .savanna__lionBody {
+        animation: lionBob 0.275s ease-in-out infinite alternate;
+    }
+
+    .savanna__tail {
+        animation: tailSway 1.4s ease-in-out infinite alternate;
+    }
+
+    // Shorter legs, quicker steps.
+    .savanna__walker--cub {
+        .savanna__leg { animation-duration: 0.3s; }
+        .savanna__leg--b { animation-delay: -0.3s; }
+        .savanna__lionBody { animation-duration: 0.15s; }
     }
 
     .savanna__flock {

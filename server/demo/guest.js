@@ -84,7 +84,7 @@ async function deleteExpiredGuests() {
     );
 }
 
-// Each guest is about 55 rows, made without a login, so creation is limited
+// Each guest is about 80 rows, made without a login, so creation is limited
 // per IP and in total. The counts live in memory: a restart forgets them,
 // which is fine for a free single-instance server.
 const WINDOW_MS = 60 * 60 * 1000;

@@ -7,40 +7,40 @@
   "notebooks": [
     {
       "name": "Getting Started",
-      "created_ago": "0 days 0 hours",
+      "created_ago": "120 days",
       "updated_ago": "0 days 0 hours"
     },
     {
       "name": "Inspiration",
-      "created_ago": "0 days 0 hours",
-      "updated_ago": "0 days 0 hours"
+      "created_ago": "118 days",
+      "updated_ago": "11 days"
     },
     {
       "name": "Work Projects",
-      "created_ago": "0 days 0 hours",
-      "updated_ago": "0 days 0 hours"
+      "created_ago": "115 days",
+      "updated_ago": "0 days 20 hours"
     },
     {
       "name": "Reading List",
-      "created_ago": "0 days 0 hours",
-      "updated_ago": "0 days 0 hours"
+      "created_ago": "100 days",
+      "updated_ago": "3 days"
     },
     {
       "name": "Travel",
-      "created_ago": "0 days 0 hours",
-      "updated_ago": "0 days 0 hours"
+      "created_ago": "60 days",
+      "updated_ago": "3 days"
     },
     {
       "name": "Personal",
-      "created_ago": "0 days 0 hours",
-      "updated_ago": "0 days 0 hours"
+      "created_ago": "110 days",
+      "updated_ago": "0 days 1 hours"
     }
   ],
   "notes": [
     {
       "notebook": "Getting Started",
       "title": "Welcome to Noteworthy!",
-      "body": "<h1><strong>Welcome to Noteworthy</strong></h1><p><br></p><p>This is your <strong>rich text editor</strong>. You can format text in many ways:</p><ul><li><strong>Bold text</strong> for emphasis</li><li><em>Italic text</em> for style</li><li><u>Underlined text</u> for importance</li><li><s>Strikethrough</s> for completed items</li></ul><p><br></p><h2>Organize Your Life</h2><p>Use <strong>notebooks</strong> to group related notes together. Use <strong>tags</strong> to cross-reference notes across notebooks.</p><p><br></p><blockquote>The palest ink is better than the best memory. — Chinese Proverb</blockquote><p><br></p><p>Try editing this note to get started!</p>",
+      "body": "<h1><strong>Welcome to Noteworthy</strong></h1><p><br></p><p>This is your <strong>rich text editor</strong>. You can format text in many ways:</p><ul><li><strong>Bold text</strong> for emphasis</li><li><em>Italic text</em> for style</li><li><u>Underlined text</u> for importance</li><li><s>Strikethrough</s> for completed items</li></ul><p><br></p><h2>Organize Your Life</h2><p>Use <strong>notebooks</strong> to group related notes together. Use <strong>tags</strong> to cross-reference notes across notebooks.</p><p><br></p><blockquote>The palest ink is better than the best memory. — Chinese Proverb</blockquote><p><br></p><h2>Try this</h2><ul data-checked=\"false\"><li>Tick this box</li><li>Search the note list for <em>tokyo</em></li><li>Turn on <strong>Tongula Mode</strong> in the sidebar for dark mode</li><li>Click <strong>New note</strong> and write something of your own</li></ul><p><br></p><p>This account is yours for 24 hours, so edit or delete anything.</p><h2>Try this</h2><ul data-checked=\"false\"><li>Tick this box</li><li>Search the note list for <em>tokyo</em></li><li>Turn on <strong>Tongula Mode</strong> in the sidebar for dark mode</li><li>Click <strong>New note</strong> and write something of your own</li></ul><p><br></p><p>This account is yours for 24 hours, so edit or delete anything.</p><h2>Try this</h2><ul data-checked=\"false\"><li>Tick this box</li><li>Search the note list for <em>tokyo</em></li><li>Turn on <strong>Tongula Mode</strong> in the sidebar for dark mode</li><li>Click <strong>New note</strong> and write something of your own</li></ul><p><br></p><p>This account is yours for 24 hours, so edit or delete anything.</p>",
       "created_ago": "0 days 0 hours",
       "updated_ago": "0 days 0 hours"
     },
@@ -48,134 +48,211 @@
       "notebook": "Getting Started",
       "title": "Keyboard Shortcuts",
       "body": "<h2><strong>Keyboard Shortcuts</strong></h2><p><br></p><p>Master these shortcuts to speed up your workflow:</p><p><br></p><pre class=\"ql-syntax\" spellcheck=\"false\">Ctrl/Cmd + B    → Bold&#10;Ctrl/Cmd + I    → Italic&#10;Ctrl/Cmd + U    → Underline&#10;Ctrl/Cmd + Z    → Undo&#10;Ctrl/Cmd + Y    → Redo</pre><p><br></p><p>The editor supports <span class=\"ql-font-monospace\">monospace code</span>, <span class=\"ql-size-large\">large text</span>, and <span class=\"ql-size-small\">small text</span> too.</p>",
-      "created_ago": "0 days 0 hours",
-      "updated_ago": "0 days 0 hours"
-    },
-    {
-      "notebook": "Inspiration",
-      "title": "Rodney vs. Daewon",
-      "body": "<h2>Rodney vs. Daewon</h2><p><br></p><p>Daewon Song's part from <em>Rodney Mullen vs. Daewon Song</em> (1997), from Thrasher's Classics series.</p><p><br></p><iframe class=\"ql-video\" frameborder=\"0\" allowfullscreen=\"true\" src=\"https://www.youtube.com/embed/gLZu-6-2Eyg\"></iframe><p><br></p><p><em>Round 2 came out in 1999 and Round 3 in 2004.</em></p>",
-      "created_ago": "0 days 0 hours",
-      "updated_ago": "0 days 0 hours"
-    },
-    {
-      "notebook": "Inspiration",
-      "title": "The Art of Productivity",
-      "body": "<h1>The Art of Productivity</h1><p><br></p><p>A curated collection of ideas on <strong>getting things done</strong>.</p><p><br></p><h2>The Eisenhower Matrix</h2><ol><li><strong>Urgent + Important</strong> — Do it now</li><li><strong>Important, Not Urgent</strong> — Schedule it</li><li><strong>Urgent, Not Important</strong> — Delegate it</li><li><strong>Neither</strong> — Eliminate it</li></ol><p><br></p><h2>Watch: How to Multiply Your Time</h2><iframe class=\"ql-video\" frameborder=\"0\" allowfullscreen=\"true\" src=\"https://www.youtube.com/embed/y2X7c9TUQJ8\"></iframe><p><br></p><blockquote>You do not rise to the level of your goals. You fall to the level of your systems. — James Clear</blockquote>",
-      "created_ago": "0 days 0 hours",
-      "updated_ago": "0 days 0 hours"
-    },
-    {
-      "notebook": "Inspiration",
-      "title": "Creative Coding Inspo",
-      "body": "<h2>Creative Coding Inspiration</h2><p><br></p><p>Amazing things people are building with code:</p><p><br></p><iframe class=\"ql-video\" frameborder=\"0\" allowfullscreen=\"true\" src=\"https://www.youtube.com/embed/4Se0_w0ISYk\"></iframe><p><br></p><h3>Ideas to Try</h3><ul><li>Generative art with <strong>p5.js</strong></li><li>Audio visualizers with <strong>Web Audio API</strong></li><li>3D scenes with <strong>Three.js</strong></li><li>Shader experiments on <strong>Shadertoy</strong></li></ul><p><br></p><p><span class=\"ql-font-monospace\">const creativity = passion + code;</span></p>",
-      "created_ago": "0 days 0 hours",
-      "updated_ago": "0 days 0 hours"
-    },
-    {
-      "notebook": "Work Projects",
-      "title": "Q1 Planning Notes",
-      "body": "<h1>Q1 2026 Planning</h1><p><br></p><h2>Goals</h2><ol><li><strong>Launch v2.0</strong> of the product by end of February</li><li>Increase test coverage to <strong>80%</strong></li><li>Reduce average response time to <strong>&lt;200ms</strong></li></ol><p><br></p><h2>Team Assignments</h2><pre class=\"ql-syntax\" spellcheck=\"false\">Frontend  → Alex, Sarah&#10;Backend   → Mike, Priya&#10;DevOps    → Jordan&#10;Design    → Emma</pre><p><br></p><h2>Key Milestones</h2><ul><li><s>Week 1-2: Architecture review</s></li><li><s>Week 3-4: Core feature development</s></li><li>Week 5-6: Integration testing</li><li>Week 7-8: Beta release + feedback</li></ul><p><br></p><p><em>Next sync: Monday 10am</em></p>",
-      "created_ago": "0 days 0 hours",
-      "updated_ago": "0 days 0 hours"
-    },
-    {
-      "notebook": "Work Projects",
-      "title": "Meeting Notes - Design Review",
-      "body": "<h2>Design Review Meeting</h2><p><em>March 3, 2026</em></p><p><br></p><h3>Attendees</h3><p>Alex, Emma, Sarah, Mike</p><p><br></p><h3>Discussion Points</h3><ul><li>New <strong>color system</strong> approved — moving to Material-inspired dark theme</li><li>Typography: switching from Raleway to <strong>Inter</strong> for better readability</li><li>Emma will deliver updated component library by <strong>Friday</strong></li></ul><p><br></p><h3>Action Items</h3><ol><li>Alex: Update CSS variables across all components</li><li>Sarah: Implement responsive breakpoints</li><li>Mike: API response shape review</li></ol><p><br></p><blockquote>Good design is as little design as possible. — Dieter Rams</blockquote>",
-      "created_ago": "0 days 0 hours",
-      "updated_ago": "0 days 0 hours"
+      "created_ago": "120 days",
+      "updated_ago": "41 days"
     },
     {
       "notebook": "Getting Started",
       "title": "Tags and Notebooks",
       "body": "<h2>Tags and Notebooks</h2><p><br></p><p>Every note lives in exactly <strong>one notebook</strong>. Think of notebooks as folders: Work, Travel, Personal.</p><p><br></p><p><strong>Tags</strong> cut across notebooks. A note in Work and a note in Personal can both be tagged <em>todo</em>, and opening that tag on the Tags page shows them together.</p><p><br></p><h3>Tips</h3><ul><li>Add a tag at the bottom of the editor, under the note.</li><li>Keep tags short and lowercase so they are easy to scan.</li><li>Notes save while you type, so there is no save button to forget.</li></ul>",
-      "created_ago": "45 days 0 hours",
-      "updated_ago": "6 days 0 hours"
+      "created_ago": "45 days",
+      "updated_ago": "6 days"
     },
     {
-      "notebook": "Work Projects",
-      "title": "Sprint Retro",
-      "body": "<h2>Sprint Retro</h2><p><br></p><h3>Went well</h3><ul><li>Shipped the new onboarding flow two days early</li><li>Pairing on the flaky tests cut CI failures in half</li></ul><p><br></p><h3>Did not go well</h3><ul><li>Too many tickets pulled in mid-sprint</li><li>Design handoff for settings was late</li></ul><p><br></p><h3>Try next sprint</h3><ol><li>No new tickets after Wednesday without a swap</li><li>Design review on Monday, not Thursday</li><li>Keep pairing on anything that touches CI</li></ol>",
-      "created_ago": "2 days 0 hours",
-      "updated_ago": "2 days 0 hours"
+      "notebook": "Inspiration",
+      "title": "Rodney vs. Daewon",
+      "body": "<h2>Rodney vs. Daewon</h2><p><br></p><p>Daewon Song's part from <em>Rodney Mullen vs. Daewon Song</em> (1997), from Thrasher's Classics series.</p><p><br></p><iframe class=\"ql-video\" frameborder=\"0\" allowfullscreen=\"true\" src=\"https://www.youtube.com/embed/gLZu-6-2Eyg\"></iframe><p><br></p><p><em>Round 2 came out in 1999 and Round 3 in 2004.</em></p><p><br></p><p>Watched this on repeat in middle school. Still can't believe some of these lines.</p><p><br></p><p>Watched this on repeat in middle school. Still can't believe some of these lines.</p><p><br></p><p>Watched this on repeat in middle school. Still can't believe some of these lines.</p>",
+      "created_ago": "95 days",
+      "updated_ago": "95 days"
     },
     {
-      "notebook": "Work Projects",
-      "title": "API Rate Limiting Ideas",
-      "body": "<h2>API Rate Limiting</h2><p><br></p><p>Goal: stop one noisy client from slowing everyone else down.</p><p><br></p><h3>Token bucket</h3><ul><li>Each client gets a bucket of N tokens that refills at a steady rate.</li><li>Every request takes one token. Empty bucket means the request is refused.</li><li>Allows short bursts but caps the average rate.</li></ul><p><br></p><h3>Implementation notes</h3><pre class=\"ql-syntax\" spellcheck=\"false\">key   = rate:{client_id}:{minute}&#10;INCR key, EXPIRE key 60&#10;count &gt; limit  →  429 Too Many Requests</pre><p><br></p><p>Send a <span class=\"ql-font-monospace\">Retry-After</span> header with every 429 so clients know when to try again.</p>",
-      "created_ago": "14 days 0 hours",
-      "updated_ago": "9 days 0 hours"
+      "notebook": "Inspiration",
+      "title": "The Art of Productivity",
+      "body": "<h1>The Art of Productivity</h1><p><br></p><p>A curated collection of ideas on <strong>getting things done</strong>.</p><p><br></p><h2>The Eisenhower Matrix</h2><ol><li><strong>Urgent + Important</strong> — Do it now</li><li><strong>Important, Not Urgent</strong> — Schedule it</li><li><strong>Urgent, Not Important</strong> — Delegate it</li><li><strong>Neither</strong> — Eliminate it</li></ol><p><br></p><h2>Watch: How to Multiply Your Time</h2><iframe class=\"ql-video\" frameborder=\"0\" allowfullscreen=\"true\" src=\"https://www.youtube.com/embed/y2X7c9TUQJ8\"></iframe><p><br></p><blockquote>You do not rise to the level of your goals. You fall to the level of your systems. — James Clear</blockquote>",
+      "created_ago": "88 days",
+      "updated_ago": "52 days"
     },
     {
-      "notebook": "Work Projects",
-      "title": "1:1 Agenda",
-      "body": "<h2>1:1 Agenda</h2><p><br></p><ol><li>Status on the search migration, and what is blocking it</li><li>Feedback on last week's design doc</li><li>Q3 goals: what should I own?</li><li><s>Ask about conference budget</s></li></ol><p><br></p><p><em>Bring: the latency graphs from Tuesday.</em></p>",
-      "created_ago": "8 days 0 hours",
-      "updated_ago": "0 days 20 hours"
+      "notebook": "Inspiration",
+      "title": "Creative Coding Inspo",
+      "body": "<h2>Creative Coding Inspiration</h2><p><br></p><p>Amazing things people are building with code:</p><p><br></p><iframe class=\"ql-video\" frameborder=\"0\" allowfullscreen=\"true\" src=\"https://www.youtube.com/embed/4Se0_w0ISYk\"></iframe><p><br></p><h3>Ideas to Try</h3><ul><li>Generative art with <strong>p5.js</strong></li><li>Audio visualizers with <strong>Web Audio API</strong></li><li>3D scenes with <strong>Three.js</strong></li><li>Shader experiments on <strong>Shadertoy</strong></li></ul><p><br></p><p><span class=\"ql-font-monospace\">const creativity = passion + code;</span></p><p><br></p><h3>Sketch to try this weekend</h3><pre class=\"ql-syntax\" spellcheck=\"false\">function setup() {\n  createCanvas(400, 400);\n  noStroke();\n}\n\nfunction draw() {\n  background(20, 20); // low alpha leaves trails\n  const x = width / 2 + sin(frameCount * 0.03) * 120;\n  const y = height / 2 + cos(frameCount * 0.05) * 120;\n  fill(255, 180, 60);\n  circle(x, y, 24);\n}</pre><p>Paste into the <a href=\"https://editor.p5js.org/\" rel=\"noopener noreferrer\" target=\"_blank\">p5.js web editor</a> and press play.</p><p><br></p><h3>Sketch to try this weekend</h3><pre class=\"ql-syntax\" spellcheck=\"false\">function setup() {\n  createCanvas(400, 400);\n  noStroke();\n}\n\nfunction draw() {\n  background(20, 20); // low alpha leaves trails\n  const x = width / 2 + sin(frameCount * 0.03) * 120;\n  const y = height / 2 + cos(frameCount * 0.05) * 120;\n  fill(255, 180, 60);\n  circle(x, y, 24);\n}</pre><p>Paste into the <a href=\"https://editor.p5js.org/\" rel=\"noopener noreferrer\" target=\"_blank\">p5.js web editor</a> and press play.</p><p><br></p><h3>Sketch to try this weekend</h3><pre class=\"ql-syntax\" spellcheck=\"false\">function setup() {\n  createCanvas(400, 400);\n  noStroke();\n}\n\nfunction draw() {\n  background(20, 20); // low alpha leaves trails\n  const x = width / 2 + sin(frameCount * 0.03) * 120;\n  const y = height / 2 + cos(frameCount * 0.05) * 120;\n  fill(255, 180, 60);\n  circle(x, y, 24);\n}</pre><p>Paste into the <a href=\"https://editor.p5js.org/\" rel=\"noopener noreferrer\" target=\"_blank\">p5.js web editor</a> and press play.</p>",
+      "created_ago": "77 days",
+      "updated_ago": "23 days"
     },
     {
       "notebook": "Inspiration",
       "title": "App Ideas",
-      "body": "<h2>App Ideas</h2><p><br></p><ul><li><strong>Plant tracker</strong>: photo of each plant, reminders that learn how fast the soil dries out</li><li><strong>Shared grocery list</strong> sorted by store aisle</li><li><strong>Commute playlist</strong> that fits the exact length of the trip</li><li><strong>Recipe scaler</strong>: paste a recipe, pick servings, get new amounts</li></ul>",
-      "created_ago": "70 days 0 hours",
-      "updated_ago": "18 days 0 hours"
+      "body": "<h2>App Ideas</h2><p><br></p><ul><li><strong>Plant tracker</strong>: photo of each plant, reminders that learn how fast the soil dries out</li><li><s><strong>Shared grocery list</strong> sorted by store aisle</s> (exists. it's called a group chat)</li><li><strong>Commute playlist</strong> that fits the exact length of the trip</li><li><strong>Recipe scaler</strong>: paste a recipe, pick servings, get new amounts</li><li><strong>Couch fit checker</strong>: door width + couch size, tells you if it'll make the turn</li></ul><p><br></p><p><em>Rule: if I still want it in a month, build a weekend version.</em></p>",
+      "created_ago": "70 days",
+      "updated_ago": "18 days"
+    },
+    {
+      "notebook": "Inspiration",
+      "title": "ASCII Art Collection",
+      "body": "<h2>ASCII art I keep around</h2><p>For code comments, READMEs and the occasional reply in chat.</p><p><br></p><h3>Lion</h3><pre class=\"ql-syntax\" spellcheck=\"false\">        \\ \\ | | / /\n      \\  .-'''''-.  /\n    --  /         \\  --\n   --  |  (o) (o)  |  --\n   --  |    \\_/    |  --\n    --  \\  '---'  /  --\n      /  '-.___.-'  \\\n        / / | | \\ \\</pre><p><br></p><h3>Cat (looks like Miso)</h3><pre class=\"ql-syntax\" spellcheck=\"false\"> /\\_/\\\n( o.o )\n &gt; ^ &lt;</pre><p><br></p><h3>Coffee</h3><pre class=\"ql-syntax\" spellcheck=\"false\">    ( (\n     ) )\n  .______.\n  |      |]\n  \\      /\n   `----'</pre><p><br></p><h3>Moods</h3><pre class=\"ql-syntax\" spellcheck=\"false\">when the build breaks:   (╯°□°)╯︵ ┻━┻\nwhen it's fixed:         ┬─┬ノ( º _ ºノ)\n\"works on my machine\":   ¯\\_(ツ)_/¯\nevery progress bar:      [████████░░] 80%</pre>",
+      "created_ago": "64 days",
+      "updated_ago": "11 days"
+    },
+    {
+      "notebook": "Work Projects",
+      "title": "Q1 Planning Notes",
+      "body": "<h1>Q1 Planning</h1><p><br></p><h2>Goals</h2><ol><li><strong>Launch v2.0</strong> of the product by <span style=\"background-color: #ffff00;\">end of February</span></li><li>Increase test coverage to <strong>80%</strong></li><li>Reduce average response time to <strong>&lt;200ms</strong></li></ol><p><br></p><h2>Team Assignments</h2><pre class=\"ql-syntax\" spellcheck=\"false\">Frontend  → Alex, Sarah\nBackend   → Mike, Priya\nDevOps    → Jordan\nDesign    → Emma</pre><p><br></p><h2>Key Milestones</h2><ul data-checked=\"true\"><li>Week 1-2: Architecture review</li><li>Week 3-4: Core feature development</li></ul><ul data-checked=\"false\"><li>Week 5-6: Integration testing</li><li>Week 7-8: Beta release + feedback</li></ul><p><br></p><p><em>Next sync: Monday 10am</em></p>",
+      "created_ago": "21 days",
+      "updated_ago": "1 days 4 hours"
+    },
+    {
+      "notebook": "Work Projects",
+      "title": "Meeting Notes - Design Review",
+      "body": "<h2>Design Review Meeting</h2><p><em>Tuesday, 2pm · Settings redesign</em></p><p><br></p><h3>Attendees</h3><p>Alex, Emma, Sarah, Mike</p><p><br></p><h3>Discussion Points</h3><ul><li>New <strong>color system</strong> <span style=\"background-color: #ffff00;\">approved</span>: moving to the Material-inspired dark theme</li><li>Typography: switching from Raleway to <strong>Inter</strong> for better readability</li><li>Emma will deliver the updated component library by <strong>Friday</strong></li><li>Open question: do we keep the sidebar on tablets? <span style=\"color: #e60000;\">Decide by next review.</span></li></ul><p><br></p><h3>Action Items</h3><ul data-checked=\"true\"><li>Alex: update CSS variables across all components</li></ul><ul data-checked=\"false\"><li>Sarah: implement responsive breakpoints</li><li>Mike: review the API response shape</li></ul><p><br></p><blockquote>Good design is as little design as possible. — Dieter Rams</blockquote>",
+      "created_ago": "9 days",
+      "updated_ago": "9 days"
+    },
+    {
+      "notebook": "Work Projects",
+      "title": "Sprint Retro",
+      "body": "<h2>Sprint Retro</h2><p><br></p><h3>Went well</h3><ul><li>Shipped the new onboarding flow two days early</li><li>Pairing on the flaky tests cut CI failures in half</li></ul><p><br></p><h3>Did not go well</h3><ul><li>Too many tickets pulled in mid-sprint</li><li>Design handoff for settings was late</li><li>The checkout incident ate most of Thursday</li></ul><p><br></p><h3>Try next sprint</h3><ul data-checked=\"false\"><li>No new tickets after Wednesday without a swap</li><li>Design review on Monday, not Thursday</li><li>Keep pairing on anything that touches CI</li></ul>",
+      "created_ago": "2 days",
+      "updated_ago": "2 days"
+    },
+    {
+      "notebook": "Work Projects",
+      "title": "API Rate Limiting Ideas",
+      "body": "<h2>API Rate Limiting</h2><p><br></p><p>Goal: stop one noisy client from slowing everyone else down.</p><p><br></p><h3>Where it sits</h3><pre class=\"ql-syntax\" spellcheck=\"false\"> [web app]     [mobile]\n      \\          /\n       v        v\n   +----------------+\n   |  API gateway   |\n   +-------+--------+\n           |\n           v\n   +----------------+    +-----------+\n   |  notify-svc    |---&gt;|  Redis    |\n   |  (rate limit)  |&lt;---| (buckets) |\n   +-------+--------+    +-----------+\n           |\n           v\n   +----------------+\n   |  queue         |\n   +-------+--------+\n           |\n      +----+----+\n      v         v\n   [email]   [push]</pre><p><br></p><h3>Token bucket</h3><ul><li>Each client gets a bucket of N tokens that refills at a steady rate.</li><li>Every request takes one token. Empty bucket means the request is refused.</li><li>Allows short bursts but caps the average rate.</li></ul><p><br></p><h3>Implementation notes</h3><pre class=\"ql-syntax\" spellcheck=\"false\">key   = rate:{client_id}:{minute}\nINCR key, EXPIRE key 60\ncount &gt; limit  →  429 Too Many Requests</pre><p><br></p><p>Send a <span class=\"ql-font-monospace\">Retry-After</span> header with every 429 so clients know when to try again.</p>",
+      "created_ago": "14 days",
+      "updated_ago": "9 days"
+    },
+    {
+      "notebook": "Work Projects",
+      "title": "1:1 Agenda",
+      "body": "<h2>1:1 Agenda</h2><p><br></p><ol><li>Status on the search migration, and what is blocking it</li><li>Feedback on last week's design doc</li><li>Q3 goals: what should I own?</li><li><s>Ask about conference budget</s></li></ol><p><br></p><p>Tuesday's latency spike, from the dashboard:</p><p><img src=\"/images/demo/latency.svg\"></p><p><em>p95 went from ~180ms to almost 400ms right after deploy 4812. See the incident note.</em></p>",
+      "created_ago": "8 days",
+      "updated_ago": "0 days 20 hours"
+    },
+    {
+      "notebook": "Work Projects",
+      "title": "Incident: Checkout 502s",
+      "body": "<h2>Incident: checkout 502s</h2><p><strong>Status:</strong> <span style=\"color: #008a00;\">resolved</span> · Sev 2 · about 22 minutes of errors</p><p><br></p><h3>Timeline</h3><pre class=\"ql-syntax\" spellcheck=\"false\">14:02  alert: checkout 5xx above 2%\n14:05  paged (me). deploy 4812 went out at 13:51\n14:11  502s only, and only from the load balancer\n14:19  rolled back 4812 -&gt; 4811\n14:24  error rate back to normal\n15:40  root cause found (below)</pre><p><br></p><h3>What happened</h3><p>Deploy 4812 swapped our HTTP server setup for the framework default, and our keep-alive settings went with it. Node closes idle connections after 5 seconds by default; the load balancer keeps them for 60. So the load balancer would send a request down a connection Node had already closed, get nothing back, and answer 502.</p><p><br></p><h3>Fix</h3><pre class=\"ql-syntax\" spellcheck=\"false\">// server.js: both were lost in 4812\nserver.keepAliveTimeout = 65_000; // longer than the LB's 60s\nserver.headersTimeout = 66_000;   // must be above keepAliveTimeout</pre><p><br></p><h3>Follow-ups</h3><ul data-checked=\"true\"><li>Put the timeouts back, with a test that checks them</li></ul><ul data-checked=\"false\"><li>Alert on 502 rate per node pool, not just total 5xx</li><li>Write this up for Thursday's eng review</li></ul>",
+      "created_ago": "5 days",
+      "updated_ago": "4 days 22 hours"
+    },
+    {
+      "notebook": "Work Projects",
+      "title": "Snippets I Always Forget",
+      "body": "<h2>Snippets I always forget</h2><p><br></p><h3>git</h3><pre class=\"ql-syntax\" spellcheck=\"false\"># undo the last commit, keep the changes\ngit reset --soft HEAD~1\n\n# delete local branches already merged\ngit branch --merged main | grep -v main | xargs git branch -d\n\n# who changed this line?\ngit blame -L 40,60 src/server.js</pre><p><br></p><h3>shell</h3><pre class=\"ql-syntax\" spellcheck=\"false\"># what's using port 3000?\nlsof -i :3000\n\n# pretty-print JSON from an API\ncurl -s localhost:3000/api/health | jq .\n\n# find big files\ndu -sh * | sort -h</pre><p><br></p><h3>psql</h3><pre class=\"ql-syntax\" spellcheck=\"false\">\\dt+                    -- tables, with sizes\n\\x auto                 -- wide rows go vertical\nEXPLAIN ANALYZE SELECT ...;</pre>",
+      "created_ago": "100 days",
+      "updated_ago": "13 days"
     },
     {
       "notebook": "Reading List",
       "title": "Books to Read",
-      "body": "<h2>Books to Read</h2><p><br></p><ul><li><s>Atomic Habits — James Clear</s></li><li><s>The Design of Everyday Things — Don Norman</s></li><li>Deep Work — Cal Newport</li><li>Project Hail Mary — Andy Weir</li><li>Designing Data-Intensive Applications — Martin Kleppmann</li><li>Four Thousand Weeks — Oliver Burkeman</li></ul><p><br></p><p><em>One fiction, one non-fiction at a time.</em></p>",
-      "created_ago": "60 days 0 hours",
-      "updated_ago": "4 days 0 hours"
+      "body": "<h2>Books to Read</h2><p><br></p><ul data-checked=\"true\"><li>Atomic Habits — James Clear</li><li>The Design of Everyday Things — Don Norman</li></ul><ul data-checked=\"false\"><li>Deep Work — Cal Newport <em>(reading now, p. 112)</em></li><li>Project Hail Mary — Andy Weir</li><li>Designing Data-Intensive Applications — Martin Kleppmann</li><li>Four Thousand Weeks — Oliver Burkeman</li></ul><p><br></p><p><em>One fiction, one non-fiction at a time.</em></p>",
+      "created_ago": "60 days",
+      "updated_ago": "4 days"
     },
     {
       "notebook": "Reading List",
       "title": "Notes: The Design of Everyday Things",
-      "body": "<h2>The Design of Everyday Things</h2><p><em>Don Norman</em></p><p><br></p><h3>Key ideas</h3><ul><li><strong>Affordances</strong>: what actions an object makes possible.</li><li><strong>Signifiers</strong>: the cues that show where to act, like a flat plate on a door that says push.</li><li><strong>Mapping</strong>: controls laid out like the things they control, such as stove knobs that match the burners.</li><li><strong>Feedback</strong>: every action should get an immediate, clear response.</li><li><strong>Conceptual model</strong>: the story a user builds about how the thing works.</li></ul><p><br></p><p><strong>Big takeaway:</strong> when people struggle with something, blame the design before the person.</p>",
-      "created_ago": "30 days 0 hours",
-      "updated_ago": "12 days 0 hours"
+      "body": "<h2>The Design of Everyday Things</h2><p><em>Don Norman</em></p><p><br></p><h3>Key ideas</h3><ul><li><strong>Affordances</strong>: what actions an object makes possible.</li><li><strong>Signifiers</strong>: the cues that show where to act, like a flat plate on a door that says push.</li><li><strong>Mapping</strong>: controls laid out like the things they control, such as stove knobs that match the burners.</li><li><strong>Feedback</strong>: every action should get an immediate, clear response.</li><li><strong>Conceptual model</strong>: the story a user builds about how the thing works.</li></ul><p><br></p><p><strong>Big takeaway:</strong> when people struggle with something, <span style=\"background-color: #ffff00;\"><span style=\"background-color: #ffff00;\"><span style=\"background-color: #ffff00;\">blame the design before the person.</span></span></span></p>",
+      "created_ago": "30 days",
+      "updated_ago": "12 days"
+    },
+    {
+      "notebook": "Reading List",
+      "title": "Articles to Read Later",
+      "body": "<h2>Read later</h2><p><br></p><ul data-checked=\"true\"><li><a href=\"https://mcfunley.com/choose-boring-technology\" rel=\"noopener noreferrer\" target=\"_blank\">Choose Boring Technology</a> — Dan McKinley</li></ul><ul data-checked=\"false\"><li><a href=\"https://paulgraham.com/makersschedule.html\" rel=\"noopener noreferrer\" target=\"_blank\">Maker's Schedule, Manager's Schedule</a> — Paul Graham</li><li><a href=\"https://www.joelonsoftware.com/2000/04/06/things-you-should-never-do-part-i/\" rel=\"noopener noreferrer\" target=\"_blank\">Things You Should Never Do, Part I</a> — Joel Spolsky</li><li><a href=\"https://martinfowler.com/articles/is-quality-worth-cost.html\" rel=\"noopener noreferrer\" target=\"_blank\">Is High Quality Software Worth the Cost?</a> — Martin Fowler</li></ul><p><br></p><p>Sam: <em>\"read the boring tech one before the migration meeting\"</em>. Done, and Sam was right.</p>",
+      "created_ago": "26 days",
+      "updated_ago": "3 days 6 hours"
     },
     {
       "notebook": "Travel",
       "title": "Tokyo Trip: Packing List",
-      "body": "<h2>Tokyo Packing List</h2><p><br></p><ul><li><s>Passport</s></li><li><s>Suica card added to phone wallet</s></li><li>Some cash in yen; plenty of small places are cash only</li><li>Comfortable walking shoes</li><li>eSIM for data</li><li>Small bag for trash, since public bins are rare</li></ul><p><br></p><p>No plug adapter needed: Japan uses the same plug shape as the US.</p>",
-      "created_ago": "18 days 0 hours",
-      "updated_ago": "3 days 0 hours"
+      "body": "<h2>Tokyo Packing List</h2><p><br></p><ul data-checked=\"true\"><li>Passport</li><li>Suica card added to phone wallet</li></ul><ul data-checked=\"false\"><li>Some cash in yen; plenty of small places are cash only</li><li>Comfortable walking shoes</li><li>eSIM for data</li><li>Small bag for trash, since public bins are rare</li></ul><p><br></p><p>No plug adapter needed: Japan uses the same two-pin plug as the US.</p>",
+      "created_ago": "18 days",
+      "updated_ago": "3 days"
     },
     {
       "notebook": "Travel",
       "title": "Tokyo Trip: Itinerary",
-      "body": "<h2>Tokyo Itinerary</h2><p><br></p><ol><li><strong>Day 1</strong>: Shibuya Crossing, Shibuya Sky at sunset</li><li><strong>Day 2</strong>: Senso-ji in Asakusa early, then Ueno Park</li><li><strong>Day 3</strong>: teamLab Planets, lunch at Tsukiji Outer Market</li><li><strong>Day 4</strong>: Day trip to Kamakura for the Great Buddha</li><li><strong>Day 5</strong>: Shinjuku Gyoen in the morning, dinner in Omoide Yokocho</li></ol><p><br></p><p><em>Book teamLab tickets ahead; they sell out.</em></p>",
-      "created_ago": "21 days 0 hours",
-      "updated_ago": "7 days 0 hours"
+      "body": "<h2>Tokyo Itinerary</h2><p><br></p><h3>Day 1: Shibuya</h3><p>Shibuya Crossing, then Shibuya Sky at sunset. Sunset slots sell out, so book early.</p><p><img src=\"/images/demo/shibuya.jpg\"></p><p><br></p><h3>Day 2: Asakusa</h3><p>Senso-ji early, before the crowds. Ueno Park after.</p><p><img src=\"/images/demo/sensoji.jpg\"></p><p><br></p><h3>Day 3: teamLab</h3><p><a href=\"https://www.teamlab.art/e/planets/\" rel=\"noopener noreferrer\" target=\"_blank\">teamLab Planets</a> (wear shorts, you wade through water), then lunch at Tsukiji Outer Market.</p><p><br></p><h3>Day 4: Kamakura</h3><p>Day trip for the Great Buddha, about an hour from Tokyo Station on the JR Yokosuka Line.</p><p><img src=\"/images/demo/daibutsu.jpg\"></p><p><br></p><h3>Day 5: Shinjuku</h3><p>Shinjuku Gyoen in the morning, dinner in Omoide Yokocho.</p><p><br></p><p><em>Book teamLab tickets ahead; they sell out.</em></p>",
+      "created_ago": "21 days",
+      "updated_ago": "7 days"
+    },
+    {
+      "notebook": "Travel",
+      "title": "Tokyo: Useful Phrases",
+      "body": "<h2>Useful phrases</h2><p><br></p><ul><li><strong>すみません</strong> (sumimasen): excuse me / sorry</li><li><strong>ありがとうございます</strong> (arigatō gozaimasu): thank you</li><li><strong>これをください</strong> (kore o kudasai): this one, please</li><li><strong>お会計お願いします</strong> (okaikei onegaishimasu): the check, please</li><li><strong>トイレはどこですか</strong> (toire wa doko desu ka): where is the bathroom?</li><li><strong>英語のメニューはありますか</strong> (eigo no menyū wa arimasu ka): is there an English menu?</li></ul><p><br></p><p><em>Practice the check one. Restaurants won't bring it unless you ask.</em></p>",
+      "created_ago": "16 days",
+      "updated_ago": "5 days 2 hours"
     },
     {
       "notebook": "Travel",
       "title": "Weekend in the Hudson Valley",
-      "body": "<h2>Hudson Valley Weekend</h2><p><br></p><ul><li>Metro-North Hudson Line from Grand Central to Beacon</li><li>Dia Beacon in the morning</li><li>Lunch on Main Street in Beacon</li><li>Hike in Hudson Highlands State Park; check trail closures first</li><li>Sunset by the river in Cold Spring</li></ul>",
-      "created_ago": "40 days 0 hours",
-      "updated_ago": "25 days 0 hours"
+      "body": "<h2>Hudson Valley Weekend</h2><p><br></p><ul data-checked=\"true\"><li>Metro-North Hudson Line from Grand Central to Beacon</li><li>Dia Beacon in the morning</li><li>Lunch on Main Street in Beacon</li></ul><ul data-checked=\"false\"><li>Hike in Hudson Highlands State Park (trail was closed, next time)</li></ul><ul data-checked=\"true\"><li>Sunset by the river in Cold Spring</li></ul><p><br></p><p><img src=\"/images/demo/coldspring.jpg\"></p><p><em>Cold Spring, from the riverfront. Come back in October for the leaves.</em></p>",
+      "created_ago": "40 days",
+      "updated_ago": "25 days"
+    },
+    {
+      "notebook": "Personal",
+      "title": "",
+      "body": "<p>call landlord re: radiator banging at 6am</p><p>library books due Thursday</p><p>dentist → move to next month?</p><p>song from the coffee shop: hum it into the phone next time</p>",
+      "created_ago": "0 days 6 hours",
+      "updated_ago": "0 days 1 hours"
     },
     {
       "notebook": "Personal",
       "title": "Grocery List",
-      "body": "<h2>Groceries</h2><p><br></p><ul><li><s>Eggs</s></li><li><s>Oat milk</s></li><li>Spinach</li><li>Lemons</li><li>Rice</li><li>Coffee beans</li><li>Dish soap</li></ul>",
-      "created_ago": "2 days 0 hours",
+      "body": "<h2>Groceries</h2><p><br></p><ul data-checked=\"true\"><li>Eggs</li><li>Oat milk</li></ul><ul data-checked=\"false\"><li>Spinach</li><li>Lemons</li><li>Rice</li><li>Coffee beans</li><li>Dish soap</li><li>Cat food (salmon, the blue can)</li></ul>",
+      "created_ago": "2 days",
       "updated_ago": "0 days 3 hours"
     },
     {
       "notebook": "Personal",
       "title": "Sunday Pancakes",
-      "body": "<h2>Sunday Pancakes</h2><p><em>Makes about 8</em></p><p><br></p><h3>Ingredients</h3><ul><li>1½ cups flour</li><li>3½ tsp baking powder</li><li>1 tbsp sugar</li><li>¼ tsp salt</li><li>1¼ cups milk</li><li>1 egg</li><li>3 tbsp melted butter</li></ul><p><br></p><h3>Steps</h3><ol><li>Whisk the dry ingredients together.</li><li>Add the milk, egg and butter and mix until just combined. A few lumps are fine.</li><li>Pour about ¼ cup per pancake onto a hot, greased pan.</li><li>Flip when bubbles form on top, then cook until golden.</li></ol>",
-      "created_ago": "50 days 0 hours",
-      "updated_ago": "15 days 0 hours"
+      "body": "<h2>Sunday Pancakes</h2><p><em>Makes about 8</em></p><p><img src=\"/images/demo/pancakes.jpg\"></p><p>Added blueberries last time. Do that again.</p><p><br></p><h3>Ingredients</h3><ul><li>1½ cups flour</li><li>3½ tsp baking powder</li><li>1 tbsp sugar</li><li>¼ tsp salt</li><li>1¼ cups milk</li><li>1 egg</li><li>3 tbsp melted butter</li></ul><p><br></p><h3>Steps</h3><ol><li>Whisk the dry ingredients together.</li><li>Add the milk, egg and butter and mix until just combined. A few lumps are fine.</li><li>Pour about ¼ cup per pancake onto a hot, greased pan.</li><li>Flip when bubbles form on top, then cook until golden.</li></ol>",
+      "created_ago": "50 days",
+      "updated_ago": "15 days"
     },
     {
       "notebook": "Personal",
       "title": "Gift Ideas",
-      "body": "<h2>Gift Ideas</h2><p><br></p><ul><li><strong>Mom</strong>: pottery class for two</li><li><strong>Dad</strong>: a good chef's knife</li><li><strong>Sam</strong>: concert tickets</li><li><s><strong>Jess</strong>: plant and a nice pot</s></li></ul>",
-      "created_ago": "90 days 0 hours",
-      "updated_ago": "33 days 0 hours"
+      "body": "<h2>Gift Ideas</h2><p><em>Budget: <span style=\"background-color: #cce8cc;\">about $75 each</span></em></p><p><br></p><ul data-checked=\"false\"><li><strong>Mom</strong>: pottery class for two</li><li><strong>Dad</strong>: a good chef's knife</li><li><strong>Sam</strong>: concert tickets</li></ul><ul data-checked=\"true\"><li><strong>Jess</strong>: plant and a nice pot</li></ul>",
+      "created_ago": "90 days",
+      "updated_ago": "10 days"
+    },
+    {
+      "notebook": "Personal",
+      "title": "Miso",
+      "body": "<h2>Miso 🐈</h2><p><img src=\"/images/demo/cat.jpg\"></p><p>Asleep on the keyboard during standup again. She typed <em>jjjjjjjjjjjjjj</em> into the team chat.</p><p><br></p><h3>Vet</h3><ul><li>Dr. Patel</li><li>Next shots due in March</li><li>Ask about her teeth at the next visit</li></ul><p><br></p><h3>Weight</h3><pre class=\"ql-syntax\" spellcheck=\"false\">date     weight    note\nAug 2    9.8 lb\nOct 14   10.4 lb   more treats than I admit\nDec 1    10.1 lb   vet says \"perfect\"</pre><p><br></p><h3>Food</h3><ul><li>Salmon pâté, the blue can (<strong>not</strong> the chicken one, she won't touch it)</li><li>¼ cup dry food in the morning</li></ul>",
+      "created_ago": "110 days",
+      "updated_ago": "8 days"
+    },
+    {
+      "notebook": "Personal",
+      "title": "Guitar Practice",
+      "body": "<h2>Guitar practice</h2><p>Goal: switch between these four cleanly enough to play along with anything.</p><p><br></p><h3>Chords</h3><pre class=\"ql-syntax\" spellcheck=\"false\">e|---3-----0-----2-----0---|\nB|---0-----1-----3-----0---|\nG|---0-----0-----2-----0---|\nD|---0-----2-----0-----2---|\nA|---2-----3-----x-----2---|\nE|---3-----x-----x-----0---|\n     G     C     D     Em</pre><p><br></p><h3>Strumming pattern</h3><pre class=\"ql-syntax\" spellcheck=\"false\">1   2   &amp;   3   &amp;   4   &amp;\nD   D   U       U   D   U</pre><p><br></p><h3>Log</h3><ul data-checked=\"true\"><li>Mon: 15 min, G → C changes</li><li>Wed: 20 min, all four with a metronome at 70</li></ul><ul data-checked=\"false\"><li>Fri: try the F barre chord (ugh)</li></ul>",
+      "created_ago": "58 days",
+      "updated_ago": "1 days 6 hours"
+    },
+    {
+      "notebook": "Personal",
+      "title": "Plant Care",
+      "body": "<h2>Plant care</h2><p><img src=\"/images/demo/monstera.jpg\"></p><p>Monstera's <span style=\"background-color: #ffff00;\">7th leaf</span> is unrolling!</p><p><br></p><pre class=\"ql-syntax\" spellcheck=\"false\">plant         water             light\nmonstera      every 7-10 days   bright, indirect\npothos        when it droops    anywhere\nsnake plant   every 3 weeks     low is fine\nfiddle leaf   don't touch it.   it knows.</pre><p><br></p><p><strong>Rule:</strong> water when the top 2 inches of soil are dry. Follow the soil, not the calendar.</p>",
+      "created_ago": "80 days",
+      "updated_ago": "20 days"
+    },
+    {
+      "notebook": "Personal",
+      "title": "Sunday Reset",
+      "body": "<h2>Sunday reset</h2><p><br></p><p><span class=\"ql-font-serif\">Slow morning. Oat latte from the corner place, which was much better than it had any right to be.</span></p><p><img src=\"/images/demo/latte.jpg\"></p><p><span class=\"ql-font-serif\">Cleaned the apartment, called Mom, made a pot of lentil soup for the week.</span></p><p><br></p><h3>Three good things</h3><ol><li>Finally fixed the bike's back brake</li><li>Miso slept on my feet all night</li><li>Finished the Kleppmann chapter on replication</li></ol><p><br></p><h3>This week</h3><ul data-checked=\"false\"><li>Gym Tuesday and Thursday</li><li>Call Dad back</li><li>Book the Tokyo flights before prices go up</li></ul>",
+      "created_ago": "4 days",
+      "updated_ago": "4 days"
+    },
+    {
+      "notebook": "Personal",
+      "title": "Will the Couch Fit?",
+      "body": "<h2>Will the couch fit?</h2><p><br></p><p>Couch: <span class=\"ql-font-monospace\">84\" long, 36\" deep, 32\" tall</span>. Front door: <span class=\"ql-font-monospace\">32\" wide</span>.</p><p><br></p><pre class=\"ql-syntax\" spellcheck=\"false\">+-----------------+---------+\n|                 |         |\n|   LIVING ROOM   | BEDROOM |\n|    14' x 11'    | 10' x 9'|\n|                           |\n|  [==couch==]    +--   ----+\n|                 |         |\n|                 |  BATH   |\n+----   ----------+---------+\n      ^ front door (32\")</pre><p><br></p><p>Zero inches to spare. <span style=\"background-color: #ffff00;\">Take the legs off (4\") and it goes in on its back.</span></p><p><s>Measure the hallway turn</s> it's fine, the door opens straight into the living room.</p>",
+      "created_ago": "35 days",
+      "updated_ago": "34 days"
     }
   ],
   "tags": [
@@ -186,7 +263,9 @@
     "travel",
     "todo",
     "ideas",
-    "recipes"
+    "recipes",
+    "fun",
+    "home"
   ],
   "note_tags": [
     [
@@ -194,8 +273,28 @@
       "tutorial"
     ],
     [
+      "Keyboard Shortcuts",
+      "tutorial"
+    ],
+    [
+      "Tags and Notebooks",
+      "tutorial"
+    ],
+    [
       "The Art of Productivity",
       "productivity"
+    ],
+    [
+      "Creative Coding Inspo",
+      "ideas"
+    ],
+    [
+      "App Ideas",
+      "ideas"
+    ],
+    [
+      "ASCII Art Collection",
+      "fun"
     ],
     [
       "Q1 Planning Notes",
@@ -204,18 +303,6 @@
     [
       "Meeting Notes - Design Review",
       "work"
-    ],
-    [
-      "Tags and Notebooks",
-      "tutorial"
-    ],
-    [
-      "Keyboard Shortcuts",
-      "tutorial"
-    ],
-    [
-      "Creative Coding Inspo",
-      "ideas"
     ],
     [
       "Sprint Retro",
@@ -238,8 +325,12 @@
       "todo"
     ],
     [
-      "App Ideas",
-      "ideas"
+      "Incident: Checkout 502s",
+      "work"
+    ],
+    [
+      "Snippets I Always Forget",
+      "work"
     ],
     [
       "Books to Read",
@@ -254,6 +345,14 @@
       "reading"
     ],
     [
+      "Articles to Read Later",
+      "reading"
+    ],
+    [
+      "Articles to Read Later",
+      "todo"
+    ],
+    [
       "Tokyo Trip: Packing List",
       "travel"
     ],
@@ -263,6 +362,10 @@
     ],
     [
       "Tokyo Trip: Itinerary",
+      "travel"
+    ],
+    [
+      "Tokyo: Useful Phrases",
       "travel"
     ],
     [
@@ -280,6 +383,22 @@
     [
       "Gift Ideas",
       "ideas"
+    ],
+    [
+      "Guitar Practice",
+      "fun"
+    ],
+    [
+      "Plant Care",
+      "home"
+    ],
+    [
+      "Will the Couch Fit?",
+      "home"
+    ],
+    [
+      "Will the Couch Fit?",
+      "fun"
     ]
   ]
 }

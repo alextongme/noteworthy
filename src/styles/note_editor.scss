@@ -388,6 +388,17 @@ $radius-sm: 6px;
     }
 }
 
+// The reset gives code blocks the body font too. Monospace keeps columns and
+// ASCII drawings lined up, and long lines scroll rather than wrap, so a
+// drawing keeps its shape on a phone.
+.ql-snow .ql-editor pre.ql-syntax {
+    font-family: Menlo, Monaco, Consolas, 'Courier New', monospace;
+    font-size: 13px;
+    line-height: 1.5;
+    white-space: pre;
+    overflow-x: auto;
+}
+
 // A ticked checklist item reads as done.
 .ql-editor ul[data-checked=true] > li {
     color: $text-medium;
