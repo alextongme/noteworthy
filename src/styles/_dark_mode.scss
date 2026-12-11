@@ -210,6 +210,9 @@ $drac-muted: mix($drac-comment, $drac-fg, 70%);
         h1, h2, h3 { color: $drac-purple; }
         ul[data-checked=true] > li { color: $drac-muted; }
         .ql-font-monospace { color: $drac-green; }
+        // Highlights are light colours, so their text goes dark. A colour
+        // set on the text itself is inline and still wins.
+        [style*="background-color"] { color: $drac-bg; }
     }
 
     .noteEditor__footer { border-top-color: $drac-current; }

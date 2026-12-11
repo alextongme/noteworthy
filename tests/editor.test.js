@@ -26,6 +26,8 @@ const MARKUP_FORMATS = [
     [/ql-video/, "video"],
     [/ql-font-/, "font"],
     [/ql-size-/, "size"],
+    [/style="[^"]*(?<!-)color:/, "color"],
+    [/background-color:/, "background"],
 ];
 
 test("the editor keeps every format the demo notes use, headings included", () => {

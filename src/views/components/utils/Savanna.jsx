@@ -100,6 +100,74 @@ function Flock() {
     );
 }
 
+// The top edge of the near ground. The lions walk along it, so savanna.scss
+// repeats these points in $ground: change both together.
+const NEAR_EDGE = [[0, 132], [180, 124], [360, 134], [540, 126], [760, 136], [960, 128], [1160, 136], [1320, 128], [1440, 134]];
+const NEAR_GROUND = `0,160 ${NEAR_EDGE.map((pt) => pt.join(",")).join(" ")} 1440,160`;
+
+// Where the ground is at x, with the feet sunk a little into it.
+function feetAt(x) {
+    const i = NEAR_EDGE.findIndex(([px]) => px >= x);
+    const [x1, y1] = NEAR_EDGE[i];
+    const [x0, y0] = NEAR_EDGE[i - 1];
+    return y0 + ((y1 - y0) * (x - x0)) / (x1 - x0) + 1.5;
+}
+
+// One lion walking right, feet on y = 0. The legs swing in diagonal pairs
+// (a and b) from the hip; the body, head and tail sit on top of them.
+function Lion({ mane = false }) {
+    return (
+        <>
+            <polygon className="savanna__leg savanna__leg--a" points="-16,-12 -10,-12 -11,-4 -12,0 -15,0 -14,-4" />
+            <polygon className="savanna__leg savanna__leg--b" points="-14,-12 -8,-12 -9,-4 -10,0 -13,0 -12,-4" />
+            <polygon className="savanna__leg savanna__leg--b" points="6,-11 11,-11 10.5,0 7.5,0" />
+            <polygon className="savanna__leg savanna__leg--a" points="8,-11 13,-11 12.5,0 9.5,0" />
+            <g className="savanna__lionBody">
+                <polygon className="savanna__tail" points="-17,-15 -23,-11 -26,-5 -27,-7 -26,-2 -23,-4 -22,-9 -16,-12" />
+                <polygon points="-18,-15 -15,-19 -2,-18 9,-20 14,-15 13,-8 2,-8 -10,-9 -17,-11" />
+                {mane ? (
+                    <>
+                        <polygon points="4,-18 5,-24 8,-27 9,-31 13,-31 15,-34 18,-31 21,-31 22,-27 25,-24 24,-19 25,-15 22,-12 21,-8 17,-9 13,-6 11,-10 7,-11" />
+                        <polygon points="18,-26 25,-23 27,-19 24,-16 19,-16" />
+                        <polygon points="15,-28 17,-32 19,-28" />
+                    </>
+                ) : (
+                    <>
+                        <polygon points="8,-19 13,-24 19,-25 24,-21 26,-17 21,-15 14,-12" />
+                        <polygon points="13,-24 14,-28 17,-25" />
+                    </>
+                )}
+            </g>
+        </>
+    );
+}
+
+// A lioness, her cub and a male, walking left to right along the ground.
+// They stand still with the lioness at PRIDE_X; when motion is allowed,
+// savanna.scss walks each one along the ground, `behind` drawing units
+// after the lioness.
+const PRIDE_X = 660;
+const PRIDE = [
+    { role: "lioness", behind: 0, scale: 0.95 },
+    { role: "cub", behind: 38, scale: 0.55 },
+    { role: "male", behind: 80, scale: 1.1, mane: true },
+];
+
+function Pride() {
+    return PRIDE.map(({ role, behind, scale, mane }) => (
+        <g
+            className={`savanna__walker savanna__walker--${role}`}
+            transform={`translate(${PRIDE_X - behind} ${feetAt(PRIDE_X - behind)})`}
+            style={{ "--behind": behind }}
+            key={role}
+        >
+            <g className="savanna__near" transform={`scale(${scale})`}>
+                <Lion mane={mane} />
+            </g>
+        </g>
+    ));
+}
+
 const STARS = 16;
 
 // The strip of land at the foot of a panel, and the sky over it. `time`
@@ -141,7 +209,9 @@ export function Savanna({ time = "day", birds = false, narrow = false, className
                 <Acacia x={1300} scale={0.78} flip />
                 {time !== "night" && <Acacia x={1010} scale={0.5} />}
 
-                <polygon className="savanna__near" points="0,160 0,132 180,124 360,134 540,126 760,136 960,128 1160,136 1320,128 1440,134 1440,160" />
+                <Pride />
+
+                <polygon className="savanna__near" points={NEAR_GROUND} />
 
                 <Grass x={96} y={131} />
                 <Grass x={372} y={136} />
