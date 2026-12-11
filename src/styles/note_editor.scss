@@ -266,19 +266,42 @@ $radius-sm: 6px;
     opacity: 1;
 }
 
-.noteEditor__button {
-    margin-left: 12px;
-    width: 18px;
-    opacity: 0.4;
-    transition: opacity 0.15s ease;
+// Footer links (PortfolioLinks, the same on every portfolio project): grey at
+// rest, ink on hover and keyboard focus. The rhino is orange at rest and turns
+// ink with the others; it also grazes on mouse hover.
+.noteEditor__links {
+    display: flex;
+    align-items: center;
+    gap: 12px;
 }
 
-// The icons are inside the links, so the link's hover brings them up.
-.noteEditor__footer a {
+.noteEditor__links .portfolioLink {
+    display: flex;
+    color: $text-medium;
+    transition: color 0.15s ease;
+
+    svg {
+        width: 18px;
+        height: 18px;
+    }
+
+    .portfolioLink__rhino {
+        width: 20px;
+        height: 20px;
+    }
+
+    path {
+        transition: fill 0.15s ease;
+    }
+
     @include hover {
-        .noteEditor__button {
-            opacity: 0.8;
-        }
+        color: $text-dark;
+    }
+}
+
+.noteEditor__links .rhino-link {
+    @include hover {
+        path { fill: $text-dark; }
     }
 }
 

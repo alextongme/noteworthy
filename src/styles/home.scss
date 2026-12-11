@@ -684,30 +684,34 @@ $sun-gold: #F5B625;
 }
 
 // ============================================
-// SHARED LINK BUTTONS (used in fifth section)
+// FOOTER LINKS (PortfolioLinks, the same on every portfolio project):
+// muted cream at rest, full cream on hover and keyboard focus. The rhino is
+// orange at rest and turns cream with the others; it also grazes on mouse
+// hover (started in PortfolioLinks.jsx).
 // ============================================
-.home__button {
-    height: 32px;
-    width: 32px;
-    border-radius: 50%;
-    object-fit: cover;
-    opacity: 1;
-    filter: invert(95%) sepia(11%) saturate(704%) hue-rotate(317deg) brightness(105%) contrast(98%);
-    transition: opacity 0.15s ease;
-}
+.home__fifthDiv__footerRight .portfolioLink {
+    display: flex;
+    color: $text-inverse-muted;
+    transition: color 0.15s ease;
 
-// The icon is an image inside the link, so the link's hover dims it.
-.home__fifthDiv__footerRight a {
+    svg {
+        width: 32px;
+        height: 32px;
+    }
+
+    path {
+        transition: fill 0.15s ease;
+    }
+
     @include hover {
-        .home__button {
-            opacity: 0.6;
-        }
+        color: $text-inverse;
     }
 }
 
-.home__button--avatar {
-    filter: none;
-    object-fit: cover;
+.home__fifthDiv__footerRight .rhino-link {
+    @include hover {
+        path { fill: $text-inverse; }
+    }
 }
 
 // ============================================
