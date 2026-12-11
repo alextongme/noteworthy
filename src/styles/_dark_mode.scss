@@ -105,6 +105,16 @@ $drac-muted: mix($drac-comment, $drac-fg, 70%);
 
     .notesNav__navbar--left { color: $drac-muted; }
     .notesNav__h2--noNotes { color: $drac-muted; }
+    .notesNav__noMatches { color: $drac-muted; }
+    .notesNav__search--icon { color: $drac-muted; }
+    .notesNav__search--input {
+        background: $drac-current;
+        border-color: $drac-comment;
+        color: $drac-fg;
+        &::placeholder { color: $drac-muted; }
+        &:focus { @include drac-field-focus; }
+    }
+    .noteNavItem__title--untitled { color: $drac-muted; }
 
     .noteNavItem {
         color: $drac-fg;
@@ -150,6 +160,17 @@ $drac-muted: mix($drac-comment, $drac-fg, 70%);
         @include hover { color: $drac-red; background: rgba($drac-red, 0.12); }
     }
 
+    .noteEditor__confirmDelete--text { color: $drac-fg; }
+    .noteEditor__confirmDelete--cancel {
+        color: $drac-muted;
+        @include hover { color: $drac-fg; background: $drac-current; }
+    }
+    .noteEditor__confirmDelete--delete {
+        color: $drac-bg;
+        background: $drac-red;
+        @include hover { background: lighten($drac-red, 6%); }
+    }
+
     .noteEditor__input--title {
         color: $drac-fg;
         &::placeholder { color: $drac-muted; }
@@ -187,6 +208,7 @@ $drac-muted: mix($drac-comment, $drac-fg, 70%);
 
         a { color: $drac-cyan; }
         h1, h2, h3 { color: $drac-purple; }
+        ul[data-checked=true] > li { color: $drac-muted; }
         .ql-font-monospace { color: $drac-green; }
     }
 

@@ -6,7 +6,7 @@
 
 **Live demo: https://noteworthy-zmkd.onrender.com**
 
-![noteworthy's editor: the sidebar with colored icons, the list of notes, and the Welcome note open with its formatting and a tutorial tag](./docs/app.jpg)
+![noteworthy's editor: the sidebar with colored icons, the list of notes with its search box, and the Welcome note open with its headings, the formatting toolbar and a tutorial tag](./docs/app.jpg)
 
 Click **DEMO** on the login form to sign in as the demo user, with sample notes, notebooks and tags. It runs on Render's free plan, so the first load after a quiet spell takes about half a minute while the server wakes up. Works on a phone, a tablet or a desktop browser.
 
@@ -20,14 +20,19 @@ noteworthy started as a clone of [Evernote](https://www.evernote.com) and became
 
 ### Notes
 - A personalized welcome screen.
-- Format notes with one click: indentation, fonts, sizes, colors and background colors.
+- Format notes with one click: headings, checklists, indentation, fonts, sizes, colors and background colors. Tick a checklist item and it is crossed out.
 - Add photos, videos and links inside a note.
 - Notes save on their own a second after you stop typing, and when you click away or close the tab.
+- A word count shows while you write.
+- Deleting a note asks first, since it can't be undone.
+
+### Search
+- The search box above the note list filters it as you type, by title and text. Several words find notes that have all of them. Press Escape to clear it.
 
 ### Dark mode
 - Switch between light and dark through the sidebar's **Tongula Mode** button.
 
-![noteworthy in dark mode, with the Keyboard Shortcuts note open](./docs/dark.jpg)
+![noteworthy in dark mode, with the Keyboard Shortcuts note open and its heading in purple](./docs/dark.jpg)
 
 ### Notebooks
 - Every note lives in a notebook. Pick the notebook for a new note from the dropdown in the sidebar.
@@ -79,7 +84,7 @@ npm test
 
 The tests start the real Express app against an in-memory PostgreSQL database ([PGlite](https://pglite.dev), PostgreSQL compiled to WebAssembly) built from `server/database.sql`, so they need no `DATABASE_URL` and never touch a real database. They cover sign-up and login (the demo login included), creating, saving, moving and deleting notes, notebooks and tags, and that one user can never read or change another user's notes, notebooks or tags.
 
-Front-end tests run in the same command: the Redux reducers that keep notes and tags in step, and the editor's tag row, rendered with `react-dom/server`. `tests/babel-register.js` compiles the `src/` files with the Babel presets webpack uses, so no browser or extra test framework is needed. GitHub Actions runs the tests and the production build on every push and pull request.
+Front-end tests run in the same command: the Redux reducers that keep notes and tags in step, the editor's tag row (rendered with `react-dom/server`), the note search and word count, and a check that the editor keeps every format the demo notes use. That last one is there because Quill silently drops any format the editor doesn't list, and the next save stores the note without it. `tests/babel-register.js` compiles the `src/` files with the Babel presets webpack uses, so no browser or extra test framework is needed. GitHub Actions runs the tests and the production build on every push and pull request.
 
 ## Status
 

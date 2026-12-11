@@ -115,10 +115,15 @@ export default class NoteSaver {
         return [...this.inFlight].every((r) => r.keepalive);
     }
 
-    // The note was deleted: never save it again.
+    // The note is being deleted: never save it again.
     stop() {
         this.stopped = true;
         clearTimeout(this.retryTimer);
         this.retryTimer = null;
+    }
+
+    // The delete failed and the note is still there: save it again.
+    resume() {
+        this.stopped = false;
     }
 }

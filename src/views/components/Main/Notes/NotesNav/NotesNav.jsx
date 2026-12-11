@@ -1,4 +1,4 @@
-import React, {useEffect} from "react";
+import React, { useState } from "react";
 import {NavLink, useRouteMatch } from 'react-router-dom';
 import * as ComUtil from '../../../utils/utils';
 import { Paw } from '../../../utils/Savanna';
@@ -15,8 +15,10 @@ const NotesNav = () => {
     const tags = useSelector(state => state.entities.tags);
 
     const match = useRouteMatch();
+    const [query, setQuery] = useState("");
     let sortedNotes;
     let selectedNotes = [];
+    let shownNotes = [];
     let notebookName = "All notes";
 
     /// pick which notes you want, all notes or notes from a specific notebook
@@ -47,8 +49,11 @@ const NotesNav = () => {
             }
         }
         selectedNotes = selectedNotes.filter(Boolean);
+        shownNotes = selectedNotes.filter((note) => ComUtil.noteMatches(note, query));
 
-        sortedNotes = selectedNotes.sort((a,b) => {
+        sortedNotes = shownNotes.length === 0 && query.trim() ? (
+            <p className="notesNav__noMatches">No notes match “{query.trim()}”.</p>
+        ) : shownNotes.sort((a,b) => {
             // sort by updated at
             return (a.updated_at > b.updated_at ? -1 : 1)}).map((note, idx) => {
                     let path;
@@ -68,7 +73,9 @@ const NotesNav = () => {
                                 key={idx}
                                 className="noteNavItem"
                                 activeClassName="noteNavItem--active">
-                                <h2 className="noteNavItem__title">{note.title}</h2>
+                                <h2 className={`noteNavItem__title${(note.title || '').trim() ? '' : ' noteNavItem__title--untitled'}`}>
+                                    {(note.title || '').trim() || 'Untitled'}
+                                </h2>
                                 
                                 <div className="noteNavItem__bodyContainer">
                                     <p className="noteNavItem__snippet">{ComUtil.snippet(note.body)}</p>
@@ -88,9 +95,23 @@ const NotesNav = () => {
                 {notebookName}
                 <nav className="notesNav__navbar universal__h3">
                     <div className="notesNav__navbar--left">
-                        {selectedNotes.length} notes
+                        {query.trim() ? `${shownNotes.length} of ${selectedNotes.length}` : selectedNotes.length} notes
                     </div>
                 </nav>
+                {selectedNotes.length > 0 && (
+                    <div className="notesNav__search">
+                        <i className="fas fa-search notesNav__search--icon" aria-hidden="true" />
+                        <input
+                            type="search"
+                            className="notesNav__search--input"
+                            value={query}
+                            onChange={(event) => setQuery(event.currentTarget.value)}
+                            onKeyDown={(event) => { if (event.key === 'Escape') setQuery(""); }}
+                            placeholder="Search notes"
+                            aria-label="Search notes"
+                        />
+                    </div>
+                )}
             </header>
             
             <section className="notesNav__indexSection">

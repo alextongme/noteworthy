@@ -27,6 +27,15 @@ export const snippet = (html, maxLength = 200) => {
     return text.length > maxLength ? `${text.slice(0, maxLength).trimEnd()}…` : text;
 };
 
+// Whether a note's title or text contains the search, ignoring case. A blank
+// search matches every note.
+export const noteMatches = (note, query) => {
+    const words = String(query || '').toLowerCase().split(/\s+/).filter(Boolean);
+    if (!words.length) return true;
+    const text = `${note.title || ''} ${snippet(note.body, Infinity)}`.toLowerCase();
+    return words.every((word) => text.includes(word));
+};
+
 // A DEMO guest: server/demo/guest.js names each one guest_ plus 16 hex
 // digits. Signups through the app get their email as username, so never
 // match. Guests play Mike Demo (template.json) and get his avatar: the
