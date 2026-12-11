@@ -2,6 +2,7 @@ import React from "react";
 import ReactQuill from 'react-quill';
 import {NavLink} from 'react-router-dom';
 import NoteTags from './NoteTags';
+import PortfolioLinks from '../../../utils/PortfolioLinks';
 import NoteSaver from '../../../../../state/util/noteSaver';
 
 // How long typing has to pause before the note saves.
@@ -235,16 +236,8 @@ class NoteEditor extends React.Component {
                 <section className="noteEditor__footer">
                     <h3 className="universal__h3 footer__characterLength">
                     {this.state.length} / ∞</h3>
-                    <div>
-                        <a href='https://alextong.me/?utm_source=github&utm_medium=bio&utm_campaign=evergreen&utm_content=footer' aria-label='Alex Tong'>
-                            <svg className="noteEditor__button" style={{width: '20px', height: '20px', filter: 'none'}} viewBox="-20 -117 450 450" aria-hidden="true" focusable="false"><path fill="#EF5B2A" fillRule="evenodd" d="M156 4C97 13 35 60 9 115Q1 131 20 127C16 153 20 185 26 202Q29 212 35 212H96Q103 212 103 205C103 178 123 156 149 156C175 156 195 178 195 205Q195 212 202 212H264Q270 212 270 206V168C296 179 334 193 352 191Q356 191 360 186C396 146 413 117 397 84Q388 71 386 82C385 97 375 112 360 116L350 119L335 105V99C335 88 329 80 317 82L311 83L298 71C298 56 301 38 301 33Q301 25 294 29L269 45C229 16 190-1 156 4ZM314 112.5A9.5 9.5 0 1 0 295 112.5A9.5 9.5 0 1 0 314 112.5Z"/></svg>
-                        </a>
-                        <a href='https://www.linkedin.com/in/alextongme' aria-label='LinkedIn'>
-                            <svg className="noteEditor__button" width="18" height="18" viewBox="-2 -2 28 28" aria-hidden="true" focusable="false"><path fill="#000" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 4.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-                        </a>
-                        <a href='https://github.com/alextongme'>
-                            <img src={window.github} alt='github' className="noteEditor__button" />
-                        </a>
+                    <div className='noteEditor__links'>
+                        <PortfolioLinks />
                     </div>
                 </section>
             </div>

@@ -192,7 +192,15 @@ $drac-muted: mix($drac-comment, $drac-fg, 70%);
 
     .noteEditor__footer { border-top-color: $drac-current; }
     .footer__characterLength { color: $drac-muted; }
-    .noteEditor__button { filter: invert(0.7); }
+    .noteEditor__links .portfolioLink {
+        color: $drac-muted;
+        @include hover { color: $drac-fg; }
+    }
+    .noteEditor__links .rhino-link {
+        @include hover {
+            path { fill: $drac-fg; }
+        }
+    }
 
     .noteEditor__link--tags { background: $drac-current; color: $drac-fg; }
     .noteEditor__tags--remove {
@@ -329,7 +337,7 @@ $drac-muted: mix($drac-comment, $drac-fg, 70%);
         border-color: rgba($drac-comment, 0.3);
         color: $drac-fg;
 
-        &:hover { border-color: $drac-purple; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4); }
+        @include tag-card-active { border-color: $drac-purple; }
     }
 
     // Each tag card gets a Dracula accent color
