@@ -73,27 +73,34 @@ $tag-colors: (
     display: grid;
     grid-template-rows: 1fr auto auto;
     gap: 8px;
-    transition: all 0.3s ease;
+    transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
     cursor: pointer;
+}
 
-    &:hover {
-        transform: translateY(-4px);
-        border-color: rgba(1, 168, 45, 0.3);
-        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+// A card flashes its own color when a mouse is over it, and the same when
+// the keyboard is on its link. Flat: no lift, no shadow (guide rules 2 and 3).
+@mixin tag-card-active {
+    @media (hover: hover) and (pointer: fine) {
+        &:hover { @content; }
     }
+    &:has(.tag__link:focus-visible) { @content; }
 }
 
 @each $num, $color in $tag-colors {
-    .tag__container--#{$num}:hover {
-        background: $color;
-        border-color: $color;
-        color: white !important;
+    .tag__container--#{$num} {
+        @include tag-card-active {
+            background: $color;
+            border-color: $color;
+            color: white !important;
+        }
     }
 }
 
 // White text is unreadable on the cream card.
-.tag__container--7:hover {
-    color: #2d3436 !important;
+.tag__container--7 {
+    @include tag-card-active {
+        color: #2d3436 !important;
+    }
 }
 
 .tag__link {
@@ -142,7 +149,7 @@ $tag-colors: (
     cursor: pointer !important;
     transition: color 0.2s ease;
 
-    &:hover {
+    @include hover {
         color: $accent-danger;
     }
 }
