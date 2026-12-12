@@ -14,16 +14,29 @@ $font-display: 'CaeciliaLTStd-Bold', Georgia, serif;
 $radius-md: 10px;
 $radius-lg: 16px;
 
+// At least one screen tall, but free to grow: on a phone the keyboard scrolls
+// the page to the focused field, and a fixed 100vh page with overflow hidden
+// clipped the title and showed the white page underneath.
 .sessionForm {
-    width: 100vw;
-    height: 100vh;
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding: 24px 0;
+    box-sizing: border-box;
     display: flex;
     justify-content: center;
     align-items: center;
+    background-color: $bg-dark;
     background-image: url('/images/sessionWallpaper.jpeg');
     background-size: cover;
     position: relative;
-    overflow: hidden;
+}
+
+// Whatever the browser shows past the page (a keyboard scroll, an iPhone
+// overscroll) is dark behind the login and sign-up forms, not white.
+html:has(.sessionForm),
+body:has(.sessionForm) {
+    background-color: $bg-dark;
 }
 
 .sessionForm__section--form {
