@@ -199,10 +199,11 @@ const notes = {
     11: { id: 11, title: "meeting", body: "<p>b</p>", notebook_id: 1, notebook: { id: 1, name: "work" }, tags: [], updated_at: "2026-12-02" },
 };
 
-function render(path, routePath, Component, entities) {
+function render(path, routePath, Component, entities, notesLoad = "loading") {
     const store = createStore(rootReducer, {
         entities: Object.assign({ users: { 3: user }, notebooks: {}, notes: {}, tags: {} }, entities),
         session: { id: 3 },
+        ui: { notesLoad },
     }, applyMiddleware(thunk));
 
     return renderToStaticMarkup(
@@ -213,6 +214,41 @@ function render(path, routePath, Component, entities) {
         )
     );
 }
+
+test("the notes list says it is loading, not that there are no notes, before anything arrives", () => {
+    const html = render("/main/notes", "/main/notes", NotesNav, {});
+
+    assert.match(html, /Loading your notes/);
+    assert.doesNotMatch(html, /no notes to display/);
+});
+
+test("a failed first load says so and offers to try again", () => {
+    const html = render("/main/notes", "/main/notes", NotesNav, {}, "failed");
+
+    assert.match(html, /Couldn&#x27;t load your notes\./);
+    assert.match(html, /Try again/);
+    assert.doesNotMatch(html, /no notes to display/);
+});
+
+test("once loaded, a user with no notebooks is told there are no notes", () => {
+    const html = render("/main/notes", "/main/notes", NotesNav, {}, "loaded");
+
+    assert.match(html, /no notes to display/);
+    assert.doesNotMatch(html, /Loading your notes/);
+});
+
+test("loading the notes ends as loaded, or as failed when a request fails", async () => {
+    const { loadNotes } = require("../src/state/actions/note");
+
+    const ok = createStore(rootReducer, applyMiddleware(thunk));
+    assert.equal(ok.getState().ui.notesLoad, "loading");
+    await withFetch(respond(200, []), () => ok.dispatch(loadNotes()));
+    assert.equal(ok.getState().ui.notesLoad, "loaded");
+
+    const down = createStore(rootReducer, applyMiddleware(thunk));
+    await withFetch(respond(502, "Bad Gateway", "text/html"), () => down.dispatch(loadNotes()));
+    assert.equal(down.getState().ui.notesLoad, "failed");
+});
 
 test("a notebook page renders before its notes arrive", () => {
     const html = render("/main/notebooks/1/notes", "/main/notebooks/:notebookId/notes", NotesNav, { notebooks });
