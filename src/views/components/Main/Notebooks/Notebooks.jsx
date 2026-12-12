@@ -9,11 +9,8 @@ const Notebooks = () => {
     // map state and dispatch
     const dispatch = useDispatch();
     useEffect(() => {
-        // debugger
         dispatch(fetchNotebooks());
-        // debugger
         dispatch(fetchNotes());
-        // debugger
     }, []);
 
     const notebooksObj = useSelector(state => state.entities.notebooks);
@@ -26,7 +23,6 @@ const Notebooks = () => {
         } else {
             className = "notebooks__tableRow notebooks__tableRow--odd";
         }
-        // debugger
         return (
             <NotebookItemContainer key={notebook.id} notebook={notebook} cssName={className} />
         );

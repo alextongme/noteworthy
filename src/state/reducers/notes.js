@@ -31,7 +31,6 @@ function syncTag(notes, tag, noteIdsWithTag) {
 
 export default (prevState = {}, action) => {
     Object.freeze(prevState);
-    // debugger
     let nextState = Object.assign({}, prevState);
     switch(action.type) {
         
@@ -50,7 +49,6 @@ export default (prevState = {}, action) => {
 
         // when deleting a note, remove it from the state
         case REMOVE_NOTE:
-            // debugger
             delete nextState[action.note.id]
             return nextState;
         

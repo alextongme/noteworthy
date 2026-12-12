@@ -2,7 +2,6 @@ import React from 'react';
 
 class NotebookForm extends React.Component {
     constructor(props) {
-        // debugger
         super(props);
         this.state = props.notebook;
 
@@ -11,10 +10,8 @@ class NotebookForm extends React.Component {
     }
 
     handleSubmit(event) {
-        // debugger
         event.preventDefault();
         const notebook = Object.assign({}, this.state);
-        // debugger
         if(this.props.notebooks) {
             if(this.props.notebooks.length === 0) {
                 this.props.action(notebook).then((nb) => {

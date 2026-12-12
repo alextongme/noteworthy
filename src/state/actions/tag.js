@@ -47,9 +47,7 @@ export const createTag = (tag) => (dispatch) => {
 };
 
 // export const updatetag = (tag) => (dispatch) => {
-//     // debugger
 //     return APIUtil.updatetag(tag).then((tag) => {
-//         // debugger
 //         return dispatch(receivetag(tag));
 //     });
 // };

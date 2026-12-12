@@ -35,9 +35,7 @@ export const changeDefaultNotebook = (notebookId) => {
 
 // UI ACTIONS
 export const updateDefaultNotebook = (notebookId) => (dispatch) => {
-    // debugger
     return APIUtil.updateDefaultNotebook(notebookId).then(() => {
-        // debugger
         return dispatch(changeDefaultNotebook(notebookId));
     });
 };
@@ -60,15 +58,12 @@ export const fetchNotebook = (notebookId) => (dispatch) => {
 
 export const createNotebook = (notebook) => (dispatch) => {
     return APIUtil.createNotebook(notebook).then((notebook) => {
-        // debugger
         return dispatch(receiveNotebook(notebook));
     });
 };
 
 export const updateNotebook = (notebook) => (dispatch) => {
-    // debugger
     return APIUtil.updateNotebook(notebook).then((notebook) => {
-        // debugger
         return dispatch(receiveNotebook(notebook));
     });
 };

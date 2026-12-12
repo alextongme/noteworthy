@@ -35,7 +35,6 @@ const Modal = ({modal, closeModal}) => {
       <div className="modal__background" onClick={closeModal}>
 
         <section className="modal__child" onClick={(e) => {
-          // debugger
             return (e.stopPropagation());
             } }>
           { component }

@@ -15,7 +15,6 @@ const mapStateToProps = (state) => {
 }
 
 const mapDispatchToProps = (dispatch) => {
-    // debugger
     return {
         action: (notebook) => dispatch(createNotebook(notebook)),
         closeModal: () => dispatch(closeModal()),

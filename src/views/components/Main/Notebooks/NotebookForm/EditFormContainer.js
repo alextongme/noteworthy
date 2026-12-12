@@ -8,9 +8,7 @@ import {withRouter} from 'react-router';
 
 class EditFormContainer extends React.Component {
     componentDidMount() {
-        // debugger
         // this.props.fetchNotebook(this.props.match.params.notebookId);
-        // debugger
     }
 
     render() {
@@ -30,7 +28,6 @@ class EditFormContainer extends React.Component {
 }
 
 const mapStateToProps = (state, ownProps) => {
-    // debugger
     return {
         notebook: state.entities.notebooks[state.ui.dropdown.notebookId],
         formType: "Rename notebook"
@@ -38,7 +35,6 @@ const mapStateToProps = (state, ownProps) => {
 }
 
 const mapDispatchToProps = (dispatch) => {
-    // debugger
     return {
         // fetchNotebook: (notebookId) => dispatch(fetchNotebook(notebookId)),
         updateNotebook: (notebook) => dispatch(updateNotebook(notebook)),

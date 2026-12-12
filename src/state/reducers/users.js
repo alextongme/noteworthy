@@ -14,7 +14,6 @@ export default (prevState = {}, action) => {
     
     switch(action.type) {
         case CHANGE_DEFAULT_NOTEBOOK_ID:
-            // debugger
             currUserId = Object.values(nextState)[0].id;
             return ({
                 ...prevState,

@@ -44,23 +44,19 @@ export const fetchNote = (noteId) => (dispatch) => {
 };
 
 export const createNote = (note) => (dispatch) => {
-    // debugger
     return APIUtil.createNote(note).then((note) => {
-        // debugger
         return dispatch(receiveNote(note));
     });
 };
 
 export const updateNote = (note, options) => (dispatch) => {
     return APIUtil.updateNote(note, options).then((note) => {
-        // debugger
         return dispatch(receiveNote(note));
     });
 };
 
 export const deleteNote = (noteId) => (dispatch) => {
     return APIUtil.deleteNote(noteId).then((note) => {
-        // debugger
         return dispatch(removeNote(note));
     });
 };
