@@ -51,8 +51,10 @@ class LoginForm extends React.Component {
             <div className="sessionForm">
                 <section className="sessionForm__section--form">
                     <section className="sessionForm__section--header">
-                        <img src={window.nLogo} alt="" className="sessionForm__logo" />
-                        <h1 className="sessionForm__h1">noteworthy</h1>
+                        <NavLink exact to="/" className="sessionForm__home">
+                            <img src={window.nLogo} alt="" className="sessionForm__logo" />
+                            <h1 className="sessionForm__h1">noteworthy</h1>
+                        </NavLink>
                         <h3 className="universal__h3 sessionForm__h3">Never miss a roar.</h3>
                     </section>
 

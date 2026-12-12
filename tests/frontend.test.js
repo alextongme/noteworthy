@@ -8,6 +8,7 @@ const { test } = require("node:test");
 const assert = require("node:assert/strict");
 const React = require("react");
 const { renderToStaticMarkup } = require("react-dom/server");
+const { MemoryRouter } = require("react-router-dom");
 
 const notesReducer = require("../src/state/reducers/notes").default;
 const tagsReducer = require("../src/state/reducers/tags").default;
@@ -81,14 +82,17 @@ test("a typed tag is trimmed, and blanks or repeats are not sent", () => {
 
 test("the tag row shows each tag with a labelled remove button", () => {
     const html = renderToStaticMarkup(
-        React.createElement(NoteTags, {
-            tags: [{ id: 7, name: "work" }, { id: 8, name: "ideas" }],
-            onAdd() {},
-            onRemove() {},
-        })
+        React.createElement(MemoryRouter, null,
+            React.createElement(NoteTags, {
+                tags: [{ id: 7, name: "work" }, { id: 8, name: "ideas" }],
+                onAdd() {},
+                onRemove() {},
+            })
+        )
     );
 
-    assert.match(html, />work<button[^>]*aria-label="Remove tag work"/);
-    assert.match(html, />ideas<button[^>]*aria-label="Remove tag ideas"/);
+    // Each tag's name links to the notes with that tag.
+    assert.match(html, /<a[^>]*href="\/main\/tags\/7\/notes"[^>]*>work<\/a><button[^>]*aria-label="Remove tag work"/);
+    assert.match(html, /<a[^>]*href="\/main\/tags\/8\/notes"[^>]*>ideas<\/a><button[^>]*aria-label="Remove tag ideas"/);
     assert.match(html, /<input[^>]*placeholder="Add a tag"/);
 });
