@@ -42,6 +42,25 @@ test("an unknown API path gets a JSON 404, not the app's page", async () => {
     }
 });
 
+test("GET /healthz answers 200 without touching the database", async () => {
+    const realQuery = ctx.db.query;
+    let queries = 0;
+    ctx.db.query = (...args) => {
+        queries += 1;
+        return realQuery.apply(ctx.db, args);
+    };
+
+    try {
+        const res = await fetch(`${ctx.baseUrl}/healthz`, { signal: AbortSignal.timeout(10000) });
+        assert.equal(res.status, 200);
+        assert.equal(await res.text(), "ok");
+        assert.equal(res.headers.get("cache-control"), "no-store");
+        assert.equal(queries, 0);
+    } finally {
+        ctx.db.query = realQuery;
+    }
+});
+
 // Where the app sends a visitor who opens `path`. StaticRouter records a
 // redirect in its context instead of following it.
 function redirectFor(path, loggedIn) {

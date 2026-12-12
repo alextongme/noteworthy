@@ -5,6 +5,7 @@ services:
     plan: free
     buildCommand: "./bin/render-build.sh"
     startCommand: "npm start"
+    healthCheckPath: /healthz
     envVars:
       - key: DATABASE_URL
         sync: false
