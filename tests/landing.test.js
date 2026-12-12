@@ -72,6 +72,10 @@ test("index.html points shares at the live site with a correct image", () => {
     assert.equal(meta("og:image"), "https://noteworthy-zmkd.onrender.com/images/noteworthy.png");
     assert.equal(meta("og:image:type"), "image/png");
     assert.ok(meta("og:description"), "og:description uses property=, not name=");
+    assert.doesNotMatch(meta("og:description"), /Evernote|Material/, "the old clone copy is gone");
+    assert.match(html, /<meta name="twitter:card" content="summary_large_image">/);
+    assert.match(html, /<link rel="apple-touch-icon" href="\/images\/apple-touch-icon\.png">/);
+    assert.ok(fs.statSync(path.join(__dirname, "..", "public", "images", "apple-touch-icon.png")).size > 0);
     assert.ok(!/tongsalex\.com/.test(html));
     assert.ok(!/Raleway/.test(html), "Raleway is not used anywhere");
 });
