@@ -57,13 +57,14 @@ app.get("/api/warm", async (req, res) => {
 
 // MOVED: once the app lives at its new address, the old host sets REDIRECT_TO
 // (never set where the app is live). A page visit is sent to the same path
-// there. /api is left alone so tabs already open on the old address keep
+// there with a permanent 301, so search engines move the old address's
+// standing to the new one. /api is left alone so tabs already open on the old address keep
 // saving, and /healthz so the host's health check still passes.
 app.use((req, res, next) => {
     const redirectTo = (process.env.REDIRECT_TO || "").replace(/\/+$/, "");
     const exempt = req.path === "/healthz" || req.path === "/api" || req.path.startsWith("/api/");
-    if (!redirectTo || req.method !== "GET" || exempt) return next();
-    res.redirect(302, redirectTo + req.originalUrl);
+    if (!redirectTo || (req.method !== "GET" && req.method !== "HEAD") || exempt) return next();
+    res.redirect(301, redirectTo + req.originalUrl);
 });
 
 if (process.env.NODE_ENV !== "test") app.use(morgan("dev"));

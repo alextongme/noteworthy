@@ -54,19 +54,21 @@ test("GET /api/warm answers 503 when the database is down", async () => {
 test("without REDIRECT_TO, pages are not redirected", async () => {
     delete process.env.REDIRECT_TO;
     const res = await get("/notes/5");
-    assert.notEqual(res.status, 302);
+    assert.notEqual(res.status, 301);
     assert.equal(res.headers.get("location"), null);
 });
 
-test("with REDIRECT_TO, a page visit gets a 302 to the same path there", async (t) => {
+test("with REDIRECT_TO, a page visit gets a 301 to the same path there", async (t) => {
     process.env.REDIRECT_TO = "https://noteworthy.alextong.me/";
     t.after(() => { delete process.env.REDIRECT_TO; });
 
     for (const url of ["/", "/login", "/notes/5?tag=work"]) {
         const res = await get(url);
-        assert.equal(res.status, 302, url);
+        assert.equal(res.status, 301, url);
         assert.equal(res.headers.get("location"), "https://noteworthy.alextong.me" + url, url);
     }
+    const head = await fetch(ctx.baseUrl + "/", { method: "HEAD", redirect: "manual", signal: AbortSignal.timeout(10000) });
+    assert.equal(head.status, 301, "HEAD /");
 });
 
 test("with REDIRECT_TO, /api and /healthz are never redirected", async (t) => {
