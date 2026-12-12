@@ -7,7 +7,6 @@ import * as ComUtil from '../../../utils/utils';
 class NotebookItem extends React.Component {
     constructor(props) {
         super(props);
-        // debugger
         this.state = {
             expanded: false,
             expandButton: "fas fa-chevron-circle-right",
@@ -63,7 +62,6 @@ class NotebookItem extends React.Component {
     ////////////////////////////////////////////////// showing hiding dropdown
     
     toggleNextDropdown(){
-        // debugger
         if (this.state.dropdown == true){
             this.setState({
                 dropdown: false,
@@ -89,7 +87,6 @@ class NotebookItem extends React.Component {
     }
 
     toggleDropdown(){
-        // debugger
         if (this.state.dropdown == true){
             this.props.editNotebookId(null);
             this.setState({
@@ -104,7 +101,6 @@ class NotebookItem extends React.Component {
     }
 
     render() {
-        // debugger
         return (
             <>
                 <tr className={this.cssName}>

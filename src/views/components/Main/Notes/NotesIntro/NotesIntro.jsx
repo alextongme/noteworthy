@@ -9,7 +9,6 @@ const NotesIntro = () => {
     // Signups have no first name, which used to show as "Hello !".
     const firstName = users[0].first_name;
 
-    // debugger
     return (
         <div className="notesIntro">
             <Savanna time="day" birds narrow className="savanna--daylight" />

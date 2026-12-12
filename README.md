@@ -66,15 +66,22 @@ The backend was first written in Ruby on Rails and later rebuilt in Node.js and 
 
 ## Run it locally
 
-Create a PostgreSQL database, then set two environment variables: `DATABASE_URL` (its connection string) and `JWT_SECRET` (any long random string).
-
 ```bash
-git clone https://github.com/alextongme/noteworthy.git && cd noteworthy && npm install
-psql "$DATABASE_URL" -f server/database.sql
-npm run build && PORT=3000 npm start
+git clone https://github.com/alextongme/noteworthy.git && cd noteworthy
+npm install && npm run dev:local
 ```
 
-The `psql` line creates the tables and the demo data. Then open http://localhost:3000.
+Then open http://localhost:3001. This needs no database server: it runs on [PGlite](https://pglite.dev), PostgreSQL compiled to WebAssembly, in memory, so DEMO, sign up and login all work and a restart starts again from the demo data.
+
+To run it against your own PostgreSQL instead, set `DATABASE_URL` (its connection string) and `JWT_SECRET` (any long random string). The app asks for SSL whenever `DATABASE_URL` is set, so for a local database without SSL, end the connection string with `?sslmode=disable`.
+
+```bash
+psql "$DATABASE_URL" -f server/database.sql
+npm run build && cp -r public/images public/fonts dist/
+PORT=3000 npm start
+```
+
+The `psql` line creates the tables and the demo data, and the `cp` puts the images and fonts where the server looks for them. Then open http://localhost:3000.
 
 ## Tests
 
@@ -103,4 +110,4 @@ Pull requests are welcome. For a major change, please open an issue first.
 
 ---
 
-Built by [Alex Tong](https://alextong.me/?utm_source=github&utm_medium=bio&utm_campaign=evergreen&utm_content=footer). [Email](mailto:alextongme@gmail.com) · [LinkedIn](https://linkedin.com/in/alextongme)
+Built by [Alex Tong](https://alextong.me/?utm_source=github&utm_medium=bio&utm_campaign=evergreen&utm_content=footer). [Email](mailto:alextongme@gmail.com) · [LinkedIn](https://www.linkedin.com/in/alextongme)

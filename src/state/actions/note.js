@@ -1,8 +1,10 @@
 import * as APIUtil from '../util/noteApi';
+import { fetchNotebooks } from './notebook';
 
 export const RECEIVE_NOTE = "RECEIVE_NOTE";
 export const RECEIVE_NOTES = "RECEIVE_NOTES";
 export const REMOVE_NOTE = "REMOVE_NOTE";
+export const NOTES_LOAD = "NOTES_LOAD";
 
 export const receiveNote = (note) => {
     return {
@@ -42,23 +44,19 @@ export const fetchNote = (noteId) => (dispatch) => {
 };
 
 export const createNote = (note) => (dispatch) => {
-    // debugger
     return APIUtil.createNote(note).then((note) => {
-        // debugger
         return dispatch(receiveNote(note));
     });
 };
 
 export const updateNote = (note, options) => (dispatch) => {
     return APIUtil.updateNote(note, options).then((note) => {
-        // debugger
         return dispatch(receiveNote(note));
     });
 };
 
 export const deleteNote = (noteId) => (dispatch) => {
     return APIUtil.deleteNote(noteId).then((note) => {
-        // debugger
         return dispatch(removeNote(note));
     });
 };
@@ -69,4 +67,22 @@ export const moveNote = (noteId, notebookId) => (dispatch) => {
     return APIUtil.updateNote({ id: noteId, notebook: { id: notebookId } }).then((note) => {
         return dispatch(receiveNote(note));
     });
+};
+
+export const notesLoad = (status) => {
+    return {
+        type: NOTES_LOAD,
+        status
+    }
+};
+
+// The notes list needs both the notes and the notebooks. Until both arrive it
+// says it is loading, and if either request fails it says so and offers to
+// try again, instead of "There are no notes to display".
+export const loadNotes = () => (dispatch) => {
+    dispatch(notesLoad("loading"));
+    return Promise.all([dispatch(fetchNotes()), dispatch(fetchNotebooks())]).then(
+        () => dispatch(notesLoad("loaded")),
+        () => dispatch(notesLoad("failed"))
+    );
 };

@@ -1,6 +1,5 @@
 import { connect } from 'react-redux';
-import { fetchNotebooks } from '../../../state/actions/notebook';
-import { fetchNotes } from '../../../state/actions/note';
+import { loadNotes } from '../../../state/actions/note';
 import { fetchTags } from '../../../state/actions/tag';
 import Main from './Main';
 
@@ -14,8 +13,7 @@ const mapStateToProps = (state) => {
 
 const mapDispatchToProps = (dispatch) => {
     return {
-        fetchNotebooks: () => dispatch(fetchNotebooks()),
-        fetchNotes: () => dispatch(fetchNotes()),
+        loadNotes: () => dispatch(loadNotes()),
         fetchTags: () => dispatch(fetchTags())
     }
 }

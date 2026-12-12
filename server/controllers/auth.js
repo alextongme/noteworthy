@@ -18,38 +18,51 @@ const cookieOptions = (extra) => ({
 
 const allowGuest = createThrottle();
 
+// A new user, their first notebook (set as the default) and their first
+// note, in one statement, so a failure part way never leaves a user with no
+// notebook. Built like CREATE_GUEST in server/demo/guest.js: both ids are
+// taken from their sequences first, and the foreign keys are checked when
+// the whole statement ends.
+const CREATE_USER = `
+WITH new_user AS MATERIALIZED (
+    SELECT nextval(pg_get_serial_sequence('users', 'id')) AS id
+),
+new_notebook AS MATERIALIZED (
+    SELECT nextval(pg_get_serial_sequence('notebooks', 'id')) AS id
+),
+ins_user AS (
+    INSERT INTO users (id, email, username, password, default_notebook_id)
+    SELECT u.id, $1, $2, $3, nb.id
+    FROM new_user u, new_notebook nb
+    RETURNING id, username, email, first_name, last_name, default_notebook_id
+),
+ins_notebook AS (
+    INSERT INTO notebooks (id, user_id, name)
+    SELECT nb.id, u.id, $4
+    FROM new_notebook nb, new_user u
+),
+ins_note AS (
+    INSERT INTO notes (user_id, notebook_id, title, body)
+    SELECT u.id, nb.id, $5, $6
+    FROM new_user u, new_notebook nb
+)
+SELECT * FROM ins_user`;
+
 const register = async (req, res) => {
     const { email, password } = req.body;
     try {
         const username = req.body.username || email.split('@')[0];
         const hashedPassword = await hash(password, 10);
 
-        const { rows } = await db.query(
-            "INSERT INTO users(email, username, password) VALUES($1, $2, $3) RETURNING id, username, email, first_name, last_name, default_notebook_id",
-            [email, username, hashedPassword]
-        );
-
+        const { rows } = await db.query(CREATE_USER, [
+            email,
+            username,
+            hashedPassword,
+            "Your first notebook!",
+            "Your first note!",
+            '<p><span class="ql-font-monospace ql-size-huge">Your first message!</span></p>',
+        ]);
         const user = rows[0];
-
-        // Create default notebook
-        const nb = await db.query(
-            "INSERT INTO notebooks(user_id, name) VALUES($1, $2) RETURNING id",
-            [user.id, "Your first notebook!"]
-        );
-        const notebookId = nb.rows[0].id;
-
-        // Set default notebook
-        await db.query(
-            "UPDATE users SET default_notebook_id = $1 WHERE id = $2",
-            [notebookId, user.id]
-        );
-        user.default_notebook_id = notebookId;
-
-        // Create default note
-        await db.query(
-            "INSERT INTO notes(user_id, notebook_id, title, body) VALUES($1, $2, $3, $4)",
-            [user.id, notebookId, "Your first note!", '<p><span class="ql-font-monospace ql-size-huge">Your first message!</span></p>']
-        );
 
         const token = sign({ id: user.id }, SECRET, { expiresIn: LOGIN_TTL });
 

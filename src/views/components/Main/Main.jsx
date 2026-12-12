@@ -39,8 +39,7 @@ class Main extends React.Component {
     }
 
     componentDidMount() {
-        this.props.fetchNotes();
-        this.props.fetchNotebooks();
+        this.props.loadNotes();
         this.props.fetchTags();
         document.addEventListener('keydown', this.closeOnEscape);
     }

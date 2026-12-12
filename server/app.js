@@ -31,6 +31,15 @@ process.on("unhandledRejection", (reason) => {
 
 // MIDDLEWARE
 app.use(securityHeaders);
+
+// HEALTH CHECK: Render's health check and the alextong.me /work card (which
+// wakes the sleeping free-plan server before a visitor clicks) call this. It
+// answers without touching the database, and before the request logger so
+// the checks don't fill the log.
+app.get("/healthz", (req, res) => {
+    res.set("Cache-Control", "no-store").type("text/plain").send("ok");
+});
+
 if (process.env.NODE_ENV !== "test") app.use(morgan("dev"));
 // Quill stores a pasted image inside the note as base64, so one photo passes
 // express's 100 KB default. Kept at 2 MB because GET /api/notes sends every

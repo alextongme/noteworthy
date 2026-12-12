@@ -3,8 +3,7 @@ import {NavLink, useRouteMatch } from 'react-router-dom';
 import * as ComUtil from '../../../utils/utils';
 import { Paw } from '../../../utils/Savanna';
 
-import { fetchNotebooks } from '../../../../../state/actions/notebook';
-import { fetchNotes } from '../../../../../state/actions/note';
+import { loadNotes } from '../../../../../state/actions/note';
 
 import { useSelector, useDispatch } from "react-redux";
 
@@ -13,6 +12,7 @@ const NotesNav = () => {
     const notebooks = useSelector(state => state.entities.notebooks);
     const notes = useSelector(state => state.entities.notes);
     const tags = useSelector(state => state.entities.tags);
+    const load = useSelector(state => state.ui.notesLoad);
 
     const match = useRouteMatch();
     const [query, setQuery] = useState("");
@@ -87,6 +87,20 @@ const NotesNav = () => {
                         </div>
                     );
                 })
+    }
+
+    // Until the first notes and notebooks arrive, say so rather than "There
+    // are no notes", and if they never arrive, say that and offer a retry.
+    const waiting = load !== "loaded" && (Object.keys(notebooks).length === 0 || Object.keys(notes).length === 0);
+    if (waiting && load === "failed") {
+        sortedNotes = (
+            <div className="notesNav__noMatches" role="alert">
+                <p>Couldn't load your notes.</p>
+                <button type="button" className="universal__button notesNav__retry" onClick={() => dispatch(loadNotes())}>Try again</button>
+            </div>
+        );
+    } else if (waiting) {
+        sortedNotes = <p className="notesNav__noMatches" role="status">Loading your notes…</p>;
     }
 
     return (

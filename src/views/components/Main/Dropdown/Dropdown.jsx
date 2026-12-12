@@ -37,17 +37,12 @@ class Dropdown extends React.Component {
     if (!window.confirm("Delete this notebook and all of its notes? This can't be undone.")) return;
     let nbDeletedId = this.props.currNotebookId;
     this.props.deleteNotebook(nbDeletedId);
-    // debugger
     if(this.props.notebookIds.length === 1) {
       this.props.updateDefaultNotebook(undefined);
-      // debugger
     } else if(nbDeletedId == this.props.user.default_notebook_id) {
-      // debugger
       for(let i = 0; i < this.props.notebookIds.length; i++) {
-        // debugger
         if(this.props.notebookIds[i] != nbDeletedId) {
           this.props.updateDefaultNotebook(this.props.notebookIds[i]);
-          // debugger
           return;
         }
       }

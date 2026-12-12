@@ -49,7 +49,7 @@ class SignupForm extends React.Component {
             <div className="sessionForm">
                 <section className="sessionForm__section--form">
                     <section className="sessionForm__section--header">
-                        <img src={window.nLogo} className="sessionForm__logo" />
+                        <img src={window.nLogo} alt="" className="sessionForm__logo" />
                         <h1 className="sessionForm__h1">noteworthy</h1>
                         <h2 className="universal__h3 sessionForm__h3">You can always edit a bad page. You can’t edit a blank page.</h2>
                     </section>

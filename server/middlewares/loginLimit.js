@@ -32,4 +32,19 @@ function createLoginLimit({ perIp = LOGIN_ATTEMPTS, windowMs = LOGIN_WINDOW_MS, 
     };
 }
 
-module.exports = { createLoginLimit, ipKey, LOGIN_ATTEMPTS };
+// Each sign-up writes a user, a notebook and a note before anyone has logged
+// in, and costs a bcrypt hash, so sign-ups are limited per IP too, the same
+// way. It also runs before the validator.
+const SIGNUP_ATTEMPTS = 20;
+const SIGNUP_WINDOW_MS = 60 * 60 * 1000;
+
+function createSignupLimit({ perIp = SIGNUP_ATTEMPTS, windowMs = SIGNUP_WINDOW_MS, now } = {}) {
+    const allow = createThrottle({ perIp, total: Infinity, windowMs, now });
+
+    return function signupLimit(req, res, next) {
+        if (allow(ipKey(req.ip))) return next();
+        return res.status(429).json({ error: "Too many sign-ups from this network. Please try again later." });
+    };
+}
+
+module.exports = { createLoginLimit, createSignupLimit, ipKey, LOGIN_ATTEMPTS, SIGNUP_ATTEMPTS };

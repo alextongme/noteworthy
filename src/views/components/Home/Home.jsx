@@ -19,6 +19,12 @@ export function isTypingTarget(target) {
     return tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || !!target.isContentEditable;
 }
 
+// The headline types itself out. With reduced motion asked for, it shows whole.
+export function prefersReducedMotion() {
+    return typeof window !== 'undefined' && typeof window.matchMedia === 'function'
+        && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
+
 export default function Home() {
     // Redux selectors
     const currentUser = useSelector((state) => state.session.id );
@@ -29,6 +35,7 @@ export default function Home() {
 
     // Ref for snap container
     const snapRef = useRef(null);
+    const [reduceMotion] = useState(prefersReducedMotion);
 
     // WASD / arrow key navigation
     useEffect(() => {
@@ -137,7 +144,7 @@ export default function Home() {
 
             <footer className="home__fifthDiv__footer">
                 <div className="home__fifthDiv__footerLeft">
-                    <img src={window.nLogo} className="home__fifthDiv__footerLogo" />
+                    <img src={window.nLogo} alt="" className="home__fifthDiv__footerLogo" />
                     <span className="home__fifthDiv__footerName">noteworthy</span>
                 </div>
                 <div className="home__fifthDiv__footerRight">
@@ -149,7 +156,7 @@ export default function Home() {
         signupSheet = (<li className="home__content home__content--fifth">
             <footer className="home__fifthDiv__footer">
                 <div className="home__fifthDiv__footerLeft">
-                    <img src={window.nLogo} className="home__fifthDiv__footerLogo" />
+                    <img src={window.nLogo} alt="" className="home__fifthDiv__footerLogo" />
                     <span className="home__fifthDiv__footerName">noteworthy</span>
                 </div>
                 <div className="home__fifthDiv__footerRight">
@@ -164,7 +171,7 @@ export default function Home() {
                 <nav className="home__navbar">
                     <div className="home__navbar--left">
                         <NavLink exact to="/">
-                            <img src={window.nLogo} className="home__image--logo" />
+                            <img src={window.nLogo} alt="noteworthy home" className="home__image--logo" />
                         </NavLink>
 
                         <h1 className="home__h1--logo">noteworthy</h1>
@@ -176,14 +183,20 @@ export default function Home() {
                     <li className="home__content home__content--first">
                         <Savanna time="day" />
                         <section className="home__content--left">
-                            <Typist className="home__h1--left">
-                                Notes<Typist.Delay ms={300} />
-                                <br />
-                                worthy 
-                                <Typist.Delay ms={300} />
-                                <br />
-                                for any moment.
-                            </Typist>
+                            {reduceMotion ? (
+                                <div className="home__h1--left">
+                                    Notes<br />worthy<br />for any moment.
+                                </div>
+                            ) : (
+                                <Typist className="home__h1--left">
+                                    Notes<Typist.Delay ms={300} />
+                                    <br />
+                                    worthy
+                                    <Typist.Delay ms={300} />
+                                    <br />
+                                    for any moment.
+                                </Typist>
+                            )}
                             <h2 className="home__h2--left universal__h2">
                                 A new editor, made for the Kings and Queens of all the jungles. Write, organize and tag your notes from any browser. With Noteworthy, you'll never need a pen.
                             </h2>
@@ -197,7 +210,7 @@ export default function Home() {
                             {demoTried && <div role="alert">{errorOutputs}</div>}
                         </section>
                         <section className="home__content--right">
-                            <img src={window.lionHome} className="home__image--rick" />
+                            <img src={window.lionHome} alt="" className="home__image--rick" />
                             <ManeShards />
 
                         </section>

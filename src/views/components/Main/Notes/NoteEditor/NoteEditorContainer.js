@@ -11,7 +11,6 @@ import NotesIntro from '../NotesIntro/NotesIntro'
 class NoteEditorContainer extends React.Component {
     render() {
         const {notebooks, deleteNote, updateNote, moveNote, note, match, history, createTag, deleteNoteTag} = this.props;
-        // debugger
         // the note's notebook may not have loaded yet after a refresh
         const notebook = note && notebooks[note.notebook_id];
         if(!notebook) {
