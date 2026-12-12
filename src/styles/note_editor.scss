@@ -231,6 +231,55 @@ $radius-sm: 6px;
     width: auto !important;
 }
 
+// The "/" menu (SlashMenu.jsx). Fixed to the screen so the editor's
+// overflow can't cut it off; SlashMenu places it at the cursor. Width and
+// height match MENU_WIDTH and MENU_HEIGHT there.
+.slashMenu {
+    position: fixed;
+    z-index: 5;
+    width: 200px;
+    max-height: 240px;
+    overflow-y: auto;
+    margin: 4px 0 0;
+    padding: 4px;
+    list-style: none;
+    background: $bg-white;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 10px;
+    box-shadow: $shadow-float;
+    font-family: $font-sans;
+    font-size: 13px;
+}
+
+// No room under the line: SlashMenu gives the line's top, and the menu sits
+// on top of it.
+.slashMenu--above {
+    margin: -4px 0 0;
+    transform: translateY(-100%);
+}
+
+.slashMenu__item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    border-radius: $radius-sm;
+    color: $text-dark;
+    cursor: pointer;
+}
+
+// One highlighted row: the pointer moves it as the arrow keys do.
+.slashMenu__item--active {
+    background: #eef0f6;
+}
+
+.slashMenu__hint {
+    width: 24px;
+    text-align: center;
+    font-weight: 700;
+    color: $text-medium;
+}
+
 // Tags row
 .noteEditor__tags {
     grid-row: 4 / 5;

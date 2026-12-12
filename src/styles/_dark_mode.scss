@@ -215,6 +215,10 @@ $drac-muted: mix($drac-comment, $drac-fg, 70%);
         [style*="background-color"] { color: $drac-bg; }
     }
 
+    .slashMenu { background: $drac-current; border-color: $drac-comment; }
+    .slashMenu__item { color: $drac-fg; }
+    .slashMenu__item--active { background: rgba($drac-purple, 0.3); }
+    .slashMenu__hint { color: $drac-muted; }
     .noteEditor__footer { border-top-color: $drac-current; }
     .footer__characterLength { color: $drac-muted; }
     .noteEditor__links .portfolioLink {

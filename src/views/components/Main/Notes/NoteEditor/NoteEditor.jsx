@@ -2,6 +2,7 @@ import React from "react";
 import ReactQuill from 'react-quill';
 import {NavLink} from 'react-router-dom';
 import NoteTags from './NoteTags';
+import SlashMenu from './SlashMenu';
 import { FORMATS, countWords } from './editorConfig';
 import PortfolioLinks from '../../../utils/PortfolioLinks';
 import NoteSaver from '../../../../../state/util/noteSaver';
@@ -28,6 +29,7 @@ class NoteEditor extends React.Component {
             title,
             body,
             words: 0,
+            editor: null,
             saveStatus: null,
             confirmingDelete: false,
             deleteError: false
@@ -112,7 +114,9 @@ class NoteEditor extends React.Component {
 
     componentDidMount() {
         this.mounted = true;
-        this.setState({ words: countWords(this.quill.current.getEditor().getText()) });
+        // Quill exists only once ReactQuill has mounted; the "/" menu needs it.
+        const editor = this.quill.current.getEditor();
+        this.setState({ words: countWords(editor.getText()), editor });
         window.addEventListener('beforeunload', this.confirmLeave);
         window.addEventListener('pagehide', this.flush);
         document.addEventListener('visibilitychange', this.flushOnHide);
@@ -248,6 +252,7 @@ class NoteEditor extends React.Component {
                         placeholder={"Start your note..."}
                         modules={modules}
                         formats={FORMATS} />
+                    {this.state.editor && <SlashMenu quill={this.state.editor} />}
                 </div>
                 <NoteTags
                     tags={this.props.note.tags}
