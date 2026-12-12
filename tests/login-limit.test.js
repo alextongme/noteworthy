@@ -27,7 +27,7 @@ test(`the login after ${LOGIN_ATTEMPTS} attempts gets a 429`, async () => {
     assert.deepEqual(refused.body, { error: "Too many login attempts. Please try again in a few minutes." });
 
     assert.equal((await api.post("/api/auth/register", { email: "other@example.com", password: "secret123" })).status, 201,
-        "signing up is not limited");
+        "signing up has its own, separate limit");
 });
 
 test("the limit is per IP and lifts when the window passes", () => {

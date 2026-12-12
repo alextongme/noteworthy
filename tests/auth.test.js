@@ -91,6 +91,35 @@ test("signing up creates a first notebook and a first note", async () => {
     assert.equal(notes[0].title, "Your first note!");
 });
 
+test("signing up writes the user, notebook and note in one statement", async () => {
+    const realQuery = ctx.db.query;
+    const writes = [];
+    ctx.db.query = (text, params) => {
+        if (/\b(INSERT|UPDATE|DELETE)\b/i.test(text)) writes.push(text);
+        return realQuery.call(ctx.db, text, params);
+    };
+
+    let res;
+    try {
+        res = await client(ctx.baseUrl).post("/api/auth/register", { email: "atomic@example.com", password: "secret123" });
+    } finally {
+        ctx.db.query = realQuery;
+    }
+
+    assert.equal(res.status, 201);
+    assert.equal(writes.length, 1, "one statement, so a failure part way leaves nothing behind");
+
+    const { rows } = await ctx.db.query(
+        `SELECT u.default_notebook_id, nb.id AS notebook_id, n.title
+         FROM users u JOIN notebooks nb ON nb.user_id = u.id JOIN notes n ON n.notebook_id = nb.id
+         WHERE u.email = $1`,
+        ["atomic@example.com"]
+    );
+    assert.equal(rows.length, 1);
+    assert.equal(rows[0].default_notebook_id, rows[0].notebook_id);
+    assert.equal(rows[0].title, "Your first note!");
+});
+
 test("signing up checks the email and the password", async () => {
     const api = client(ctx.baseUrl);
 
