@@ -500,4 +500,17 @@ em {
     .noteEditor__button--trash {
         padding: 10px;
     }
+
+    // With the keyboard up, the rows around the text left room for about
+    // two lines. While the text or its toolbar has focus, the tags and the
+    // footer under it step aside. Rows above stay put, so the "/" menu keeps
+    // the room it had above the first line.
+    .noteEditor:has(.noteEditor__quillContainer:focus-within) {
+        grid-template-rows: 48px 56px minmax(0, 1fr) 0 0;
+
+        .noteEditor__tags,
+        .noteEditor__footer {
+            display: none;
+        }
+    }
 }
