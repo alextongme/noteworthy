@@ -73,6 +73,7 @@ function client(baseUrl, startCookie = "") {
         get: (url) => request("GET", url),
         post: (url, body) => request("POST", url, body),
         patch: (url, body) => request("PATCH", url, body),
+        put: (url, body) => request("PUT", url, body),
         delete: (url, body) => request("DELETE", url, body),
         cookie: () => cookie,
     };

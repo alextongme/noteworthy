@@ -5,6 +5,7 @@ const { sendError } = require("../errors");
 const { userAuth } = require("../middlewares/auth");
 const { refuseDemoWrites } = require("../middlewares/demoReadOnly");
 const { numericId } = require("../middlewares/numericId");
+const { coverRoutes } = require("../covers");
 
 router.use(userAuth);
 router.use(refuseDemoWrites);
@@ -13,7 +14,7 @@ router.param("id", numericId("Notebook"));
 // One query for all of a user's notebooks (or one of them), each with the ids
 // of its notes, newest first, in the shape the frontend reads.
 const NOTEBOOKS_SQL = `
-    SELECT nb.id, nb.name, nb.created_at, nb.updated_at,
+    SELECT nb.id, nb.name, nb.created_at, nb.updated_at, nb.cover_at,
            COALESCE((
                SELECT json_agg(n.id ORDER BY n.updated_at DESC)
                FROM notes n
@@ -28,6 +29,8 @@ async function formatNotebook(notebookId, userId) {
     const { rows } = await pool.query(`${NOTEBOOKS_SQL} AND nb.id = $2`, [userId, notebookId]);
     return rows[0] || null;
 }
+
+coverRoutes(router, { table: "notebooks", owner: "user_id", label: "Notebook", format: formatNotebook });
 
 // GET all notebooks for current user
 router.get("/", async (req, res) => {

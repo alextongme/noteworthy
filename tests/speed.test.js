@@ -72,7 +72,7 @@ test("a listed notebook and tag have the same fields as before", async () => {
     const notebooks = Object.values((await api.get("/api/notebooks")).body);
     const second = notebooks.find((nb) => nb.name === "Second");
 
-    assert.deepEqual(Object.keys(second).sort(), ["created_at", "id", "name", "note_ids", "updated_at", "user_ids"]);
+    assert.deepEqual(Object.keys(second).sort(), ["cover_at", "created_at", "id", "name", "note_ids", "updated_at", "user_ids"]);
     assert.equal(second.note_ids.length, 10);
     assert.ok(second.note_ids.every((id) => typeof id === "number"));
 
@@ -81,6 +81,6 @@ test("a listed notebook and tag have the same fields as before", async () => {
 
     const tags = Object.values((await api.get("/api/tags")).body);
     const thirds = tags.find((t) => t.name === "thirds");
-    assert.deepEqual(Object.keys(thirds).sort(), ["author_id", "created_at", "id", "name", "note_ids", "updated_at"]);
+    assert.deepEqual(Object.keys(thirds).sort(), ["author_id", "cover_at", "created_at", "id", "name", "note_ids", "updated_at"]);
     assert.equal(thirds.note_ids.length, 7);
 });

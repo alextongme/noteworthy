@@ -90,6 +90,9 @@ $card-colors: (
 
 @each $num, $color in $card-colors {
     .cardGrid__card--#{$num} {
+        // The second color of a cover's print (below)
+        --card-ink: #{$color};
+
         @include card-active {
             background: $color;
             border-color: $color;
@@ -103,6 +106,11 @@ $card-colors: (
     @include card-active {
         color: #2d3436 !important;
     }
+}
+
+// Charcoal would print a cover almost black on slate: lavender instead.
+.cardGrid__card--6 {
+    --card-ink: #a29bfe;
 }
 
 .cardGrid__link {
@@ -154,6 +162,124 @@ $card-colors: (
     @include hover {
         color: $accent-danger;
     }
+}
+
+// ============================================
+// COVER IMAGES
+// ============================================
+// A card with a cover shows it as a two-color print, like a risograph: the
+// picture's shadows in slate and its highlights in the card's own color, so a
+// grid of covers still reads as the card palette. With a mouse over the card
+// (or the keyboard on its link) the print develops into the photo.
+//
+// The layers, bottom to top: the card's color, the picture in grey multiplied
+// onto it (black stays black, white takes the color), slate lightened over
+// that (black becomes slate), the photo (shown on hover), and a shade under
+// the words so the name reads on any picture.
+.cardGrid__card--cover {
+    // The cover sits behind the card's words but inside the card
+    isolation: isolate;
+
+    .cardGrid__link {
+        align-self: end;
+    }
+
+    .cardGrid__meta {
+        color: rgba($text-inverse, 0.8);
+    }
+}
+
+.cardGrid__cover {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    border-radius: calc(#{$radius-lg} - 1px);
+    background-color: var(--card-ink);
+
+    &::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+            to top,
+            rgba($bg-dark, 0.92) 0%,
+            rgba($bg-dark, 0.6) 40%,
+            rgba($bg-dark, 0) 72%
+        );
+    }
+}
+
+.cardGrid__coverPrint,
+.cardGrid__coverInk,
+.cardGrid__coverPhoto {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.cardGrid__coverPrint,
+.cardGrid__coverPhoto {
+    object-fit: cover;
+}
+
+.cardGrid__coverPrint {
+    filter: grayscale(1) contrast(1.2);
+    mix-blend-mode: multiply;
+}
+
+.cardGrid__coverInk {
+    background-color: $bg-dark;
+    mix-blend-mode: lighten;
+}
+
+.cardGrid__coverPhoto {
+    opacity: 0;
+    transition: opacity 0.6s ease;
+
+    @media (prefers-reduced-motion: reduce) {
+        transition: none;
+    }
+}
+
+// More specific than .cardGrid__card--N, so the cream card's dark hover text
+// doesn't land on the dark shade.
+.cardGrid__card.cardGrid__card--cover {
+    @include card-active {
+        color: $text-inverse !important;
+
+        .cardGrid__coverPhoto {
+            opacity: 1;
+        }
+    }
+}
+
+.cardGrid__coverActions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-left: auto;
+}
+
+// Not the trash icon's red: these add or take off a picture
+.cardGrid__icon--cover {
+    @include hover {
+        color: $text-inverse;
+    }
+
+    &:disabled {
+        opacity: 0.4;
+        cursor: progress !important;
+    }
+}
+
+.cardGrid__coverError {
+    position: relative;
+    z-index: 1;
+    font-family: $font-sans;
+    font-size: 12px;
+    color: $accent-danger;
 }
 
 @media (max-width: 900px) {

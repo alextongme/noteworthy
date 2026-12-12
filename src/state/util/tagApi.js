@@ -20,3 +20,12 @@ export const deleteNoteTag = (tag) =>
         method: 'DELETE',
         body: JSON.stringify({ tag }),
     });
+
+export const setTagCover = (tagId, cover) =>
+    apiFetch(`/api/tags/${tagId}/cover`, {
+        method: 'PUT',
+        body: JSON.stringify({ cover }),
+    });
+
+export const removeTagCover = (tagId) =>
+    apiFetch(`/api/tags/${tagId}/cover`, { method: 'DELETE' });

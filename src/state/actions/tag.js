@@ -63,3 +63,10 @@ export const deleteNoteTag = (tag) => (dispatch) => {
         return dispatch(receiveTag(tag));
     });
 };
+// cover is a data URL, or null to take the cover off.
+export const setTagCover = (tagId, cover) => (dispatch) => {
+    const request = cover
+        ? APIUtil.setTagCover(tagId, cover)
+        : APIUtil.removeTagCover(tagId);
+    return request.then((tag) => dispatch(receiveTag(tag)));
+};

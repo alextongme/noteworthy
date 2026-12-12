@@ -1,6 +1,7 @@
 import { connect } from 'react-redux';
 import NotebookItem from './NotebookItem';
 import { editNotebookId } from '../../../../../state/actions/dropdown';
+import { setNotebookCover } from '../../../../../state/actions/notebook';
 
 const mapStateToProps = (state, ownProps) => {
     return {
@@ -11,6 +12,7 @@ const mapStateToProps = (state, ownProps) => {
 const mapDispatchToProps = (dispatch) => {
     return {
         editNotebookId: (notebookId) => dispatch(editNotebookId(notebookId)),
+        setNotebookCover: (notebookId, cover) => dispatch(setNotebookCover(notebookId, cover)),
     }
 };
 
