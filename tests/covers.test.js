@@ -73,6 +73,7 @@ for (const kind of ["notebooks", "tags"]) {
             "data:image/svg+xml;base64,PHN2Zz48c2NyaXB0PmFsZXJ0KDEpPC9zY3JpcHQ+PC9zdmc+",
             "data:text/html;base64,PGgxPmhpPC9oMT4=",
             "https://example.com/cat.jpg",
+            "/images/demo/cat.jpg",
             "data:image/jpeg;base64,not base64!",
             `data:image/jpeg;base64,${"A".repeat(600000)}`,
             "",

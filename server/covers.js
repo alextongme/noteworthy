@@ -8,6 +8,11 @@ const { sendError } = require("./errors");
 const MAX_COVER_LENGTH = 600000;
 const COVER_PATTERN = /^data:(image\/(?:jpeg|png|webp));base64,([A-Za-z0-9+/]+={0,2})$/;
 
+// A demo notebook's cover is one of the site's own demo photos, named by
+// path in server/demo/template.json, so each guest doesn't store a copy.
+// Only the template sets one: PUT accepts data URLs alone.
+const DEMO_COVER = /^\/images\/demo\/[a-z0-9-]+\.jpg$/;
+
 function parseCover(value) {
     if (typeof value !== "string" || value.length > MAX_COVER_LENGTH) return null;
     const match = COVER_PATTERN.exec(value);
@@ -25,11 +30,14 @@ function coverRoutes(router, { table, owner, label, format }) {
                 `SELECT cover FROM ${table} WHERE id = $1 AND ${owner} = $2`,
                 [req.params.id, req.user.id]
             );
-            const cover = rows[0] && parseCover(rows[0].cover);
-            if (!cover) return res.status(404).json({ error: `${label} has no cover` });
+            const stored = rows[0] && rows[0].cover;
+            const cover = parseCover(stored);
+            const demo = typeof stored === "string" && DEMO_COVER.test(stored);
+            if (!cover && !demo) return res.status(404).json({ error: `${label} has no cover` });
 
             // The URL carries the cover's date, so a new cover gets a new URL.
             res.set("Cache-Control", "private, max-age=31536000, immutable");
+            if (demo) return res.redirect(302, stored);
             res.type(cover.type).send(Buffer.from(cover.data, "base64"));
         } catch (error) {
             sendError(res, error);
