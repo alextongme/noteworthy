@@ -2,6 +2,7 @@ import React from "react";
 import { NavLink } from 'react-router-dom';
 import DropdownContainer from '../../Dropdown/DropdownContainer';
 import * as ComUtil from '../../../utils/utils';
+import { CardCover, CoverButtons, coverUrl } from '../../CardCover/CardCover';
 
 // One notebook card. The name's link covers the card and opens the
 // notebook's notes; the actions button sits above it with rename and delete.
@@ -27,9 +28,11 @@ class NotebookItem extends React.Component {
     render() {
         const { notebook } = this.props;
         const count = notebook.note_ids.length;
+        const cover = coverUrl('notebooks', notebook);
 
         return (
-            <div className={`cardGrid__card cardGrid__card--${notebook.id % 8}`}>
+            <div className={`cardGrid__card cardGrid__card--${notebook.id % 8}${cover ? ' cardGrid__card--cover' : ''}`}>
+                {cover && <CardCover src={cover} />}
                 <NavLink
                     to={`/main/notebooks/${notebook.id}/notes`}
                     className="cardGrid__link">
@@ -59,6 +62,10 @@ class NotebookItem extends React.Component {
                                 notebookId={notebook.id} />
                         )}
                     </div>
+                    <CoverButtons
+                        name={notebook.name}
+                        hasCover={Boolean(cover)}
+                        onChange={(dataUrl) => this.props.setNotebookCover(notebook.id, dataUrl)} />
                 </section>
             </div>
         );

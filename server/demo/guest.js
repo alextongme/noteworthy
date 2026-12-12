@@ -21,7 +21,8 @@ new_user AS MATERIALIZED (
 ),
 nb AS MATERIALIZED (
     SELECT nextval(pg_get_serial_sequence('notebooks', 'id')) AS id,
-           e->>'name' AS name, e->>'created_ago' AS created_ago, e->>'updated_ago' AS updated_ago
+           e->>'name' AS name, e->>'cover' AS cover,
+           e->>'created_ago' AS created_ago, e->>'updated_ago' AS updated_ago
     FROM tpl, jsonb_array_elements(tpl.j->'notebooks') AS e
 ),
 nt AS MATERIALIZED (
@@ -42,8 +43,9 @@ ins_user AS (
     RETURNING id, username, email, first_name, last_name, default_notebook_id
 ),
 ins_notebooks AS (
-    INSERT INTO notebooks (id, user_id, name, created_at, updated_at)
-    SELECT nb.id, u.id, nb.name, now() - nb.created_ago::interval, now() - nb.updated_ago::interval
+    INSERT INTO notebooks (id, user_id, name, cover, cover_at, created_at, updated_at)
+    SELECT nb.id, u.id, nb.name, nb.cover, CASE WHEN nb.cover IS NOT NULL THEN now() END,
+           now() - nb.created_ago::interval, now() - nb.updated_ago::interval
     FROM nb, new_user u
 ),
 ins_notes AS (

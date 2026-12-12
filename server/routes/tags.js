@@ -6,6 +6,7 @@ const { userAuth } = require("../middlewares/auth");
 const { refuseDemoWrites } = require("../middlewares/demoReadOnly");
 const { ownsNote } = require("../ownership");
 const { numericId } = require("../middlewares/numericId");
+const { coverRoutes } = require("../covers");
 
 router.use(userAuth);
 router.use(refuseDemoWrites);
@@ -14,7 +15,7 @@ router.param("id", numericId("Tag"));
 // One query for all of a user's tags (or one of them), each with the ids of
 // the user's notes that carry it, in the shape the frontend reads.
 const TAGS_SQL = `
-    SELECT t.id, t.name, t.author_id, t.created_at, t.updated_at,
+    SELECT t.id, t.name, t.author_id, t.created_at, t.updated_at, t.cover_at,
            COALESCE((
                SELECT json_agg(nt.note_id)
                FROM note_tags nt
@@ -29,6 +30,8 @@ async function formatTag(tagId, userId) {
     const { rows } = await pool.query(`${TAGS_SQL} AND t.id = $2`, [userId, tagId]);
     return rows[0] || null;
 }
+
+coverRoutes(router, { table: "tags", owner: "author_id", label: "Tag", format: formatTag });
 
 // GET all tags for current user
 router.get("/", async (req, res) => {

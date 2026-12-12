@@ -47,6 +47,23 @@ test("DEMO makes a logged-in guest with a full copy of the template", async () =
     const defaultNotebook = notebooks.find((nb) => nb.id === user.default_notebook_id);
     assert.equal(defaultNotebook.name, template.user.default_notebook);
 
+    // A notebook with a cover in the template redirects to that demo photo
+    for (const source of template.notebooks) {
+        const notebook = notebooks.find((nb) => nb.name === source.name);
+        assert.equal(Boolean(notebook.cover_at), Boolean(source.cover), source.name);
+        const res = await fetch(`${ctx.baseUrl}/api/notebooks/${notebook.id}/cover`, {
+            headers: { Cookie: api.cookie() },
+            redirect: "manual",
+        });
+        if (source.cover) {
+            assert.equal(res.status, 302, source.name);
+            assert.equal(res.headers.get("location"), source.cover);
+            assert.ok(require("fs").existsSync(require("path").join(__dirname, "..", "public", source.cover)), source.cover);
+        } else {
+            assert.equal(res.status, 404, source.name);
+        }
+    }
+
     const pancakes = notes.find((n) => n.title === "Sunday Pancakes");
     const source = template.notes.find((n) => n.title === "Sunday Pancakes");
     assert.equal(pancakes.body, source.body);

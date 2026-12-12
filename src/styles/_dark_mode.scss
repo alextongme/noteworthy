@@ -247,7 +247,8 @@ $drac-muted: mix($drac-comment, $drac-fg, 70%);
         @include hover { background: lighten($drac-purple, 6%); border-color: lighten($drac-purple, 6%); }
     }
 
-    .notebooks__actions .cardGrid__icon {
+    .notebooks__actions .cardGrid__icon,
+    .cardGrid__icon--cover {
         @include hover { color: $drac-fg; background: $drac-current; }
     }
 
@@ -267,15 +268,15 @@ $drac-muted: mix($drac-comment, $drac-fg, 70%);
         @include card-active { border-color: $drac-purple; }
     }
 
-    // Each card gets a Dracula accent color
-    .cardGrid__card--0 { border-left: 3px solid $drac-purple; .cardGrid__link { color: $drac-purple; } }
-    .cardGrid__card--1 { border-left: 3px solid $drac-pink; .cardGrid__link { color: $drac-pink; } }
-    .cardGrid__card--2 { border-left: 3px solid $drac-cyan; .cardGrid__link { color: $drac-cyan; } }
-    .cardGrid__card--3 { border-left: 3px solid $drac-green; .cardGrid__link { color: $drac-green; } }
-    .cardGrid__card--4 { border-left: 3px solid $drac-orange; .cardGrid__link { color: $drac-orange; } }
-    .cardGrid__card--5 { border-left: 3px solid $drac-yellow; .cardGrid__link { color: $drac-yellow; } }
-    .cardGrid__card--6 { border-left: 3px solid $drac-red; .cardGrid__link { color: $drac-red; } }
-    .cardGrid__card--7 { border-left: 3px solid $drac-fg; .cardGrid__link { color: $drac-fg; } }
+    // Each card gets a Dracula accent color, which also inks its cover
+    .cardGrid__card--0 { --card-ink: #{$drac-purple}; border-left: 3px solid $drac-purple; .cardGrid__link { color: $drac-purple; } }
+    .cardGrid__card--1 { --card-ink: #{$drac-pink}; border-left: 3px solid $drac-pink; .cardGrid__link { color: $drac-pink; } }
+    .cardGrid__card--2 { --card-ink: #{$drac-cyan}; border-left: 3px solid $drac-cyan; .cardGrid__link { color: $drac-cyan; } }
+    .cardGrid__card--3 { --card-ink: #{$drac-green}; border-left: 3px solid $drac-green; .cardGrid__link { color: $drac-green; } }
+    .cardGrid__card--4 { --card-ink: #{$drac-orange}; border-left: 3px solid $drac-orange; .cardGrid__link { color: $drac-orange; } }
+    .cardGrid__card--5 { --card-ink: #{$drac-yellow}; border-left: 3px solid $drac-yellow; .cardGrid__link { color: $drac-yellow; } }
+    .cardGrid__card--6 { --card-ink: #{$drac-red}; border-left: 3px solid $drac-red; .cardGrid__link { color: $drac-red; } }
+    .cardGrid__card--7 { --card-ink: #{$drac-fg}; border-left: 3px solid $drac-fg; .cardGrid__link { color: $drac-fg; } }
 
     .cardGrid__meta { color: $drac-muted; }
     .cardGrid__icon {

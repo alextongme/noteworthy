@@ -7,11 +7,13 @@
   "notebooks": [
     {
       "name": "Getting Started",
+      "cover": "/images/demo/coldspring.jpg",
       "created_ago": "120 days",
       "updated_ago": "0 days 0 hours"
     },
     {
       "name": "Inspiration",
+      "cover": "/images/demo/monstera.jpg",
       "created_ago": "118 days",
       "updated_ago": "0 days 0 hours 30 minutes"
     },
@@ -22,16 +24,19 @@
     },
     {
       "name": "Reading List",
+      "cover": "/images/demo/latte.jpg",
       "created_ago": "100 days",
       "updated_ago": "3 days"
     },
     {
       "name": "Travel",
+      "cover": "/images/demo/shibuya.jpg",
       "created_ago": "60 days",
       "updated_ago": "3 days"
     },
     {
       "name": "Personal",
+      "cover": "/images/demo/cat.jpg",
       "created_ago": "110 days",
       "updated_ago": "0 days 1 hours"
     }

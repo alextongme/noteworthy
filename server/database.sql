@@ -61,6 +61,14 @@ CREATE TABLE IF NOT EXISTS note_tags (
     UNIQUE(note_id, tag_id)
 );
 
+-- Cover images for the Notebooks and Tags card grids: a data URL the browser
+-- has already shrunk, and when it was set (the image's URL carries it, so a
+-- new cover is never served from the browser's cache of the old one).
+ALTER TABLE notebooks ADD COLUMN IF NOT EXISTS cover TEXT;
+ALTER TABLE notebooks ADD COLUMN IF NOT EXISTS cover_at TIMESTAMPTZ;
+ALTER TABLE tags ADD COLUMN IF NOT EXISTS cover TEXT;
+ALTER TABLE tags ADD COLUMN IF NOT EXISTS cover_at TIMESTAMPTZ;
+
 -- Guests: each DEMO click makes a user with is_guest = true and a copy of
 -- server/demo/template.json. Guests older than 24 hours are deleted by this
 -- column. CREATE TABLE IF NOT EXISTS never changes a table that exists, so

@@ -73,3 +73,10 @@ export const deleteNotebook = (notebookId) => (dispatch) => {
         return dispatch(removeNotebook(notebook));
     });
 };
+// cover is a data URL, or null to take the cover off.
+export const setNotebookCover = (notebookId, cover) => (dispatch) => {
+    const request = cover
+        ? APIUtil.setNotebookCover(notebookId, cover)
+        : APIUtil.removeNotebookCover(notebookId);
+    return request.then((notebook) => dispatch(receiveNotebook(notebook)));
+};

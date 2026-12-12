@@ -26,3 +26,12 @@ export const updateNotebook = (notebook) =>
 
 export const deleteNotebook = (notebookId) =>
     apiFetch(`/api/notebooks/${notebookId}`, { method: 'DELETE' });
+
+export const setNotebookCover = (notebookId, cover) =>
+    apiFetch(`/api/notebooks/${notebookId}/cover`, {
+        method: 'PUT',
+        body: JSON.stringify({ cover }),
+    });
+
+export const removeNotebookCover = (notebookId) =>
+    apiFetch(`/api/notebooks/${notebookId}/cover`, { method: 'DELETE' });
