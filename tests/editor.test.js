@@ -6,7 +6,9 @@ const { test } = require("node:test");
 const assert = require("node:assert/strict");
 
 const template = require("../server/demo/template.json");
-const { FORMATS, countWords } = require("../src/views/components/Main/Notes/NoteEditor/editorConfig");
+const {
+    FORMATS, countWords, SLASH_COMMANDS, filterCommands, slashQuery,
+} = require("../src/views/components/Main/Notes/NoteEditor/editorConfig");
 const { noteMatches } = require("../src/views/components/utils/utils");
 const NoteSaver = require("../src/state/util/noteSaver").default;
 
@@ -44,6 +46,33 @@ test("the word count counts words, not characters", () => {
     assert.equal(countWords("\n"), 0, "an empty note (Quill keeps one newline)");
     assert.equal(countWords("Hello world\n"), 2);
     assert.equal(countWords("  one\n\ntwo   three \n"), 3);
+});
+
+const labels = (query) => filterCommands(query).map((command) => command.label);
+
+test("the / menu narrows to commands with a word starting with what was typed", () => {
+    assert.equal(labels("").length, SLASH_COMMANDS.length, "just the / lists them all");
+    assert.deepEqual(labels("hea"), ["Heading 1", "Heading 2"]);
+    assert.deepEqual(labels("HEA"), ["Heading 1", "Heading 2"], "case doesn't matter");
+    assert.deepEqual(labels("list"), ["Bullet list", "Numbered list"]);
+    assert.deepEqual(labels("q"), ["Quote"]);
+    assert.deepEqual(labels("u"), [], "middle of a word: no match, so the menu closes");
+});
+
+test("the / menu opens only for a / at the start of a line or after a space", () => {
+    assert.equal(slashQuery("/"), "");
+    assert.equal(slashQuery("/hea"), "hea");
+    assert.equal(slashQuery("my note /co"), "co");
+    assert.equal(slashQuery("a/b"), null, "a / inside a word");
+    assert.equal(slashQuery("see https://x"), null, "a link");
+    assert.equal(slashQuery("/hea "), null, "a space ends the command");
+    assert.equal(slashQuery(""), null);
+});
+
+test("every / command is a format the editor keeps", () => {
+    for (const command of SLASH_COMMANDS) {
+        assert.ok(FORMATS.includes(command.format), `${command.label} uses ${command.format}`);
+    }
 });
 
 const note = { title: "Groceries", body: "<p>Buy <strong>oat milk</strong> &amp; eggs</p>" };

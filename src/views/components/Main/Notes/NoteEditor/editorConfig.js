@@ -16,3 +16,28 @@ export const FORMATS = [
 
 // The note's words, counted from Quill's plain text.
 export const countWords = (text) => (String(text || '').match(/\S+/g) || []).length;
+
+// The "/" menu. Each command is the same quill.format(format, value) call the
+// toolbar makes, so the note stores the same HTML either way.
+export const SLASH_COMMANDS = [
+    { label: 'Heading 1', hint: 'H1', format: 'header', value: 1 },
+    { label: 'Heading 2', hint: 'H2', format: 'header', value: 2 },
+    { label: 'Bullet list', hint: '•', format: 'list', value: 'bullet' },
+    { label: 'Numbered list', hint: '1.', format: 'list', value: 'ordered' },
+    { label: 'Quote', hint: '“', format: 'blockquote', value: true },
+    { label: 'Code block', hint: '{}', format: 'code-block', value: true },
+];
+
+// The commands with a word that starts with what was typed after the "/":
+// "hea" leaves both headings, "list" both lists.
+export const filterCommands = (query) => SLASH_COMMANDS.filter((command) =>
+    command.label.toLowerCase().split(' ').some((word) => word.startsWith(query.toLowerCase())));
+
+// Given the line's text up to the cursor, what was typed after a "/" that
+// starts the line or follows a space: "" right after the "/", "hea" after
+// "/hea". null when there is no such "/" (no menu), so "a/b" and links are
+// left alone, and a space ends the command.
+export const slashQuery = (textBeforeCursor) => {
+    const match = textBeforeCursor.match(/(?:^|\s)\/(\S*)$/);
+    return match ? match[1] : null;
+};
