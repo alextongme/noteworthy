@@ -239,24 +239,7 @@ $drac-muted: mix($drac-comment, $drac-fg, 70%);
     .noteEditor__form--input { color: $drac-fg; }
     .noteEditor__form--input::placeholder { color: $drac-muted; }
 
-    // ── Notebooks view ──
-    .notebooks {
-        background: darken($drac-bg, 2%);
-    }
-
-    .notebooks__header { border-bottom-color: $drac-current; }
-    .notebooks__h1--title { color: $drac-fg; }
-
-    .notebooks__search {
-        background: $drac-current;
-        border-color: $drac-comment;
-        color: $drac-fg;
-        &:focus { @include drac-field-focus; }
-        &::placeholder { color: $drac-muted; }
-    }
-
-    .notebooks__h2--title { color: $drac-muted; }
-
+    // ── Notebooks view (its cards are in the card grid below) ──
     .notebooks__button--add {
         color: $drac-bg;
         background: $drac-purple;
@@ -264,123 +247,38 @@ $drac-muted: mix($drac-comment, $drac-fg, 70%);
         @include hover { background: lighten($drac-purple, 6%); border-color: lighten($drac-purple, 6%); }
     }
 
-    .notebooks__table { border-top-color: $drac-comment; }
-
-    .notebooks__tableRow--header {
-        background-color: $drac-current;
-        color: $drac-fg;
-    }
-
-    .notebooks__tableCol--header { color: $drac-muted; }
-
-    .notebooks__tableRow--even { background-color: $drac-bg; }
-    .notebooks__tableRow--odd { background-color: darken($drac-bg, 2%); }
-    .notebooks__tableRow {
-        @media (hover: hover) and (pointer: fine) {
-            &:hover { background-color: rgba($drac-fg, 0.04); }
-        }
-    }
-
-    .notebooks__tableCol { color: rgba($drac-fg, 0.7); }
-    .notebooks__links { color: $drac-fg; }
-
-    .notebooks__actions,
-    .notebooks__expand {
-        color: $drac-muted;
+    .notebooks__actions .cardGrid__icon {
         @include hover { color: $drac-fg; background: $drac-current; }
     }
-
-    // ── Notebook note items (expanded) ──
-    .notebookNoteItems__tableRow--even { background-color: $drac-bg; }
-    .notebookNoteItems__tableRow--odd { background-color: darken($drac-bg, 2%); }
-    .notebookNoteItems__links { color: $drac-fg; }
-    .notebookNoteItems__delete {
-        color: $drac-muted;
-        @include hover { color: $drac-red; background: rgba($drac-red, 0.12); }
-    }
-    .notebookNoteItems__addButton {
-        color: $drac-muted;
-        @include hover { color: $drac-fg; }
-    }
-
-    // ── Notebook menu ──
-    .dropdown {
-        background-color: $drac-current;
-        border-color: $drac-comment;
-    }
-
-    .dropdown__button {
-        color: $drac-fg;
-        @include hover { background-color: rgba($drac-fg, 0.08); color: $drac-fg; }
-    }
-
-    // ── Notebook form (modal) ──
-    .notebookForm {
-        background-color: $drac-bg;
-        border: 1px solid $drac-current;
-    }
-
-    .notebookForm__h2--header { color: $drac-fg; }
-    .notebookForm__close {
-        color: $drac-muted;
-        @include hover { color: $drac-fg; }
-    }
-    .notebookForm__label { color: $drac-muted; }
-
-    .notebookForm__input {
-        background: $drac-current;
-        border-color: $drac-comment;
-        color: $drac-fg;
-        &:focus { @include drac-field-focus; }
-    }
-
-    .notebookForm__button--submit {
-        background: $drac-purple;
-        color: $drac-bg;
-        @include hover { background: lighten($drac-purple, 6%); }
-    }
-
-    .notebookForm__button--cancel {
-        background-color: $drac-current;
-        border-color: $drac-comment;
-        color: $drac-fg;
-        @include hover { background-color: lighten($drac-current, 5%); color: $drac-fg; }
-    }
-
-    // ── Notes Intro / Notebooks Intro ──
-    .notesIntro { background: $drac-bg; }
-    .notesIntro__h1 { color: $drac-fg; }
-    .notesIntro__h2 { color: $drac-muted; }
-    .notesIntro__avatar { border-color: $drac-fg; }
 
     .notebooksIntro { background: $drac-bg; }
     .notebooksIntro__h1 { color: $drac-fg; }
     .notebooksIntro__subtitle { color: $drac-muted; }
 
-    // ── Tags ──
-    .tags { background-color: $drac-bg; }
-    .tags__header { color: $drac-fg; }
+    // ── Tags and Notebooks (card grid) ──
+    .cardGrid { background-color: $drac-bg; }
+    .cardGrid__header { color: $drac-fg; }
 
-    .tag__container {
+    .cardGrid__card {
         background: $drac-current;
         border-color: rgba($drac-comment, 0.3);
         color: $drac-fg;
 
-        @include tag-card-active { border-color: $drac-purple; }
+        @include card-active { border-color: $drac-purple; }
     }
 
-    // Each tag card gets a Dracula accent color
-    .tag__container--0 { border-left: 3px solid $drac-purple; .tag__link { color: $drac-purple; } }
-    .tag__container--1 { border-left: 3px solid $drac-pink; .tag__link { color: $drac-pink; } }
-    .tag__container--2 { border-left: 3px solid $drac-cyan; .tag__link { color: $drac-cyan; } }
-    .tag__container--3 { border-left: 3px solid $drac-green; .tag__link { color: $drac-green; } }
-    .tag__container--4 { border-left: 3px solid $drac-orange; .tag__link { color: $drac-orange; } }
-    .tag__container--5 { border-left: 3px solid $drac-yellow; .tag__link { color: $drac-yellow; } }
-    .tag__container--6 { border-left: 3px solid $drac-red; .tag__link { color: $drac-red; } }
-    .tag__container--7 { border-left: 3px solid $drac-fg; .tag__link { color: $drac-fg; } }
+    // Each card gets a Dracula accent color
+    .cardGrid__card--0 { border-left: 3px solid $drac-purple; .cardGrid__link { color: $drac-purple; } }
+    .cardGrid__card--1 { border-left: 3px solid $drac-pink; .cardGrid__link { color: $drac-pink; } }
+    .cardGrid__card--2 { border-left: 3px solid $drac-cyan; .cardGrid__link { color: $drac-cyan; } }
+    .cardGrid__card--3 { border-left: 3px solid $drac-green; .cardGrid__link { color: $drac-green; } }
+    .cardGrid__card--4 { border-left: 3px solid $drac-orange; .cardGrid__link { color: $drac-orange; } }
+    .cardGrid__card--5 { border-left: 3px solid $drac-yellow; .cardGrid__link { color: $drac-yellow; } }
+    .cardGrid__card--6 { border-left: 3px solid $drac-red; .cardGrid__link { color: $drac-red; } }
+    .cardGrid__card--7 { border-left: 3px solid $drac-fg; .cardGrid__link { color: $drac-fg; } }
 
-    .tag__numOfItems { color: $drac-muted; }
-    .tag__icon {
+    .cardGrid__meta { color: $drac-muted; }
+    .cardGrid__icon {
         color: $drac-muted;
         @include hover { color: $drac-red; background: rgba($drac-red, 0.12); }
     }

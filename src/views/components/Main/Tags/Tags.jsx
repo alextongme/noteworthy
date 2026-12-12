@@ -12,19 +12,19 @@ const Tags = (props) => {
         // A tag no note uses any more is hidden, not deleted: rendering
         // should never change data.
         return tagsObj.filter((tag) => tag.note_ids.length > 0).map((tag) => (
-            <div className={`tag__container tag__container--${tag.id % 8}`} key={tag.id}>
+            <div className={`cardGrid__card cardGrid__card--${tag.id % 8}`} key={tag.id}>
                 <NavLink 
                     to={`/main/tags/${tag.id}/notes`}
-                    className="tag__link">
+                    className="cardGrid__link">
                     {tag.name}
                 </NavLink>
 
-                <h2 className="universal__h2 tag__numOfItems">{tag.note_ids.length} {tag.note_ids.length === 1 ? 'note' : 'notes'}</h2>
+                <h2 className="universal__h2 cardGrid__meta">{tag.note_ids.length} {tag.note_ids.length === 1 ? 'note' : 'notes'}</h2>
 
-                <section className="tag__footer--container">
+                <section className="cardGrid__footer">
                     <button
                         type="button"
-                        className="tag__icon"
+                        className="cardGrid__icon"
                         aria-label={`Delete tag ${tag.name}`}
                         title="Delete tag"
                         onClick={() => dispatch(deleteTag(tag.id))}>
@@ -36,13 +36,13 @@ const Tags = (props) => {
     }
 
     return (
-        <div className="tags">
-            <section className="tags__header">
-                <i className="fas fa-tag tags__header--icon" aria-hidden="true"></i>
+        <div className="cardGrid">
+            <section className="cardGrid__header">
+                <i className="fas fa-tag cardGrid__header--icon" aria-hidden="true"></i>
                 <h2 className="universal__h2">Tags</h2>
             </section>
 
-            <section className="tags__grid">
+            <section className="cardGrid__grid">
                 {tagBoxes()}
             </section>
         </div>

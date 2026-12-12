@@ -91,8 +91,7 @@
     // sets later in the stylesheet.
     .main .notesNav,
     .main .noteEditor,
-    .main .notebooks,
-    .main .tags {
+    .main .cardGrid {
         grid-row: 2 / 3;
         grid-column: 1 / -1;
         min-height: 0;
