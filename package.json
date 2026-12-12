@@ -1,7 +1,7 @@
 {
   "name": "noteworthy",
   "version": "2.0.0",
-  "description": "an evernote clone worthy of its predecessor",
+  "description": "A rich text note editor with notebooks, tags, a dark mode and autosave",
   "main": "server/app.js",
   "dependencies": {
     "@babel/core": "^7.1.2",
@@ -51,7 +51,7 @@
     "test": "node --test"
   },
   "author": "Alex Tong",
-  "license": "ISC",
+  "license": "MIT",
   "devDependencies": {
     "@electric-sql/pglite": "^0.6.3"
   }
