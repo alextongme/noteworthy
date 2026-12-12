@@ -4,11 +4,11 @@
 
 *Notes worthy for any moment.* A rich text note editor with notebooks, tags, a dark mode and autosave, built with React, Redux, Express and PostgreSQL.
 
-**Live demo: https://noteworthy-zmkd.onrender.com**
+**Live demo: https://noteworthy.alextong.me**
 
 ![noteworthy's editor: the sidebar with colored icons, the list of notes with its search box, and the Welcome note open with its headings, the formatting toolbar and a tutorial tag](./docs/app.jpg)
 
-Click **DEMO** on the login form to sign in as the demo user, with sample notes, notebooks and tags. It runs on Render's free plan, so the first load after a quiet spell takes about half a minute while the server wakes up. Works on a phone, a tablet or a desktop browser.
+Click **DEMO** on the login form to sign in as the demo user, with sample notes, notebooks and tags. Works on a phone, a tablet or a desktop browser.
 
 noteworthy started as a clone of [Evernote](https://www.evernote.com) and became its own app. It takes design cues from Mattia Astorino's Material theme and editing cues from Evernote's note editor, to make daily note taking simple and pleasant.
 
@@ -60,7 +60,7 @@ Autosave is the part that had to be right, because a lost note is the one thing 
 - **Editor:** [React Quill](https://github.com/zenoamaro/react-quill), a rich text editor that keeps each note's formatting, pictures, videos and links
 - **Landing page:** React Typist, to type the title out as if someone were at the keyboard
 - **Timestamps:** Javascript Time Ago, which turns each note's `updated_at` into "Updated just now"
-- **Hosting:** Render
+- **Hosting:** Vercel (the page and its scripts from Vercel's CDN, the Express API as one serverless function) and Neon for PostgreSQL
 
 The backend was first written in Ruby on Rails and later rebuilt in Node.js and Express.
 

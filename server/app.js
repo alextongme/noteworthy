@@ -8,6 +8,7 @@ const { PORT } = require("./constants");
 const cookieParser = require("cookie-parser");
 const passport = require("passport");
 const { securityHeaders } = require("./middlewares/securityHeaders");
+const db = require("./db");
 
 // ROUTES
 const authRoute = require("./routes/auth");
@@ -18,8 +19,8 @@ const usersRoute = require("./routes/users");
 
 const port = PORT || 3001;
 
-// Render sits one proxy in front of the app; trust its X-Forwarded-For so
-// req.ip is the visitor (the DEMO throttle counts per IP).
+// Render and Vercel each sit one proxy in front of the app; trust its
+// X-Forwarded-For so req.ip is the visitor (the DEMO throttle counts per IP).
 app.set("trust proxy", 1);
 app.disable("x-powered-by");
 
@@ -40,12 +41,38 @@ app.get("/healthz", (req, res) => {
     res.set("Cache-Control", "no-store").type("text/plain").send("ok");
 });
 
+// WARM-UP: the alextong.me /work card calls this before a visitor clicks.
+// Unlike /healthz it runs one query, so the function and the database (which
+// naps after 5 quiet minutes) are both awake by the time the page loads.
+app.get("/api/warm", async (req, res) => {
+    res.set("Cache-Control", "no-store").type("text/plain");
+    try {
+        await db.query("SELECT 1");
+        res.send("ok");
+    } catch (error) {
+        console.error("Warm-up query failed:", error.message);
+        res.status(503).send("database unavailable");
+    }
+});
+
+// MOVED: once the app lives at its new address, the old host sets REDIRECT_TO
+// (never set where the app is live). A page visit is sent to the same path
+// there. /api is left alone so tabs already open on the old address keep
+// saving, and /healthz so the host's health check still passes.
+app.use((req, res, next) => {
+    const redirectTo = (process.env.REDIRECT_TO || "").replace(/\/+$/, "");
+    const exempt = req.path === "/healthz" || req.path === "/api" || req.path.startsWith("/api/");
+    if (!redirectTo || req.method !== "GET" || exempt) return next();
+    res.redirect(302, redirectTo + req.originalUrl);
+});
+
 if (process.env.NODE_ENV !== "test") app.use(morgan("dev"));
 // Quill stores a pasted image inside the note as base64, so one photo passes
 // express's 100 KB default. Kept at 2 MB because GET /api/notes sends every
-// full body.
+// full body. JSON only: the frontend never sends a form body, and a plain
+// HTML form can't send JSON, so a form on a sibling subdomain of alextong.me
+// can't post to the API with the visitor's login cookie.
 app.use(express.json({ limit: "2mb" }));
-app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());
 app.use(passport.initialize());
 

@@ -68,8 +68,8 @@ test("index.html points shares at the live site with a correct image", () => {
 
     assert.match(html, /<html lang="en">/);
     assert.match(html, /<meta name="description" content="[^"]+">/);
-    assert.equal(meta("og:url"), "https://noteworthy-zmkd.onrender.com/");
-    assert.equal(meta("og:image"), "https://noteworthy-zmkd.onrender.com/images/noteworthy.png");
+    assert.equal(meta("og:url"), "https://noteworthy.alextong.me/");
+    assert.equal(meta("og:image"), "https://noteworthy.alextong.me/images/noteworthy.png");
     assert.equal(meta("og:image:type"), "image/png");
     assert.ok(meta("og:description"), "og:description uses property=, not name=");
     assert.doesNotMatch(meta("og:description"), /Evernote|Material/, "the old clone copy is gone");
