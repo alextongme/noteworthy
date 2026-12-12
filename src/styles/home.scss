@@ -60,7 +60,6 @@ $sun-gold: #F5B625;
 // SNAP CONTAINER
 // ============================================
 .home__snapContainer {
-    scroll-snap-type: y mandatory;
     height: 100vh;
     overflow-y: scroll;
     scroll-behavior: smooth;
@@ -70,7 +69,6 @@ $sun-gold: #F5B625;
     width: 100vw;
     display: flex;
     align-items: center;
-    scroll-snap-align: start;
 }
 
 // ============================================
@@ -548,7 +546,6 @@ $sun-gold: #F5B625;
 // ============================================
 .home__content--fifth {
     height: 100vh;
-    scroll-snap-align: start;
     display: flex;
     align-items: center;
     padding-left: 8%;
@@ -802,11 +799,6 @@ $sun-gold: #F5B625;
 
     .home__scrollHint {
         display: none;
-    }
-
-    // No snapping on mobile: plain free scrolling
-    .home__snapContainer {
-        scroll-snap-type: none;
     }
 
     .home__content {
