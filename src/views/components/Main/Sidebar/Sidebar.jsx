@@ -147,7 +147,7 @@ const Sidebar = ({ mobileOpen = false, onCloseMobile = () => {} }) => {
                     to="/home" 
                     className="sidebar__navlink" 
                     activeClassName="sidebar__navlink--active">
-                    <img src={window.nLogo} className="sidebar__image--logo" />
+                    <img src={window.nLogo} alt="" className="sidebar__image--logo" />
                     <h1 
                         className="sidebar__logo">
                         noteworthy

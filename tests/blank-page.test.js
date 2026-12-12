@@ -370,3 +370,21 @@ test("a 401 while logged in logs out and sends the browser to the login page", a
         setUnauthorizedHandler(null);
     }
 });
+
+// ---- modal ----
+
+test("an open modal is a labelled dialog", () => {
+    const Modal = require("../src/views/components/Main/Modal/Modal").default;
+    const store = createStore(rootReducer, {
+        entities: { users: { 3: user }, notebooks, notes: {}, tags: {} },
+        session: { id: 3 },
+        ui: { modal: "Create notebook" },
+    }, applyMiddleware(thunk));
+
+    const html = renderToStaticMarkup(
+        React.createElement(Provider, { store },
+            React.createElement(MemoryRouter, { initialEntries: ["/main/notebooks"] }, React.createElement(Modal)))
+    );
+
+    assert.match(html, /<section class="modal__child" role="dialog" aria-modal="true" aria-label="Create notebook">/);
+});

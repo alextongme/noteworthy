@@ -7,7 +7,16 @@ import NoteMove from '../Notes/NoteMove/NoteMove';
 import Tags from '../Tags/Tags'
 
 const Modal = ({modal, closeModal}) => {
-    
+    // Escape closes an open modal, as clicking outside it does.
+    React.useEffect(() => {
+      if (!modal) return undefined;
+      const closeOnEscape = (event) => {
+        if (event.key === 'Escape') closeModal();
+      };
+      document.addEventListener('keydown', closeOnEscape);
+      return () => document.removeEventListener('keydown', closeOnEscape);
+    }, [modal, closeModal]);
+
     if (!modal) {
       return null;
     }
@@ -34,7 +43,7 @@ const Modal = ({modal, closeModal}) => {
     return (
       <div className="modal__background" onClick={closeModal}>
 
-        <section className="modal__child" onClick={(e) => {
+        <section className="modal__child" role="dialog" aria-modal="true" aria-label={modal} onClick={(e) => {
             return (e.stopPropagation());
             } }>
           { component }

@@ -89,3 +89,37 @@ test("index.html has no inline script or event handler, which script-src would b
     assert.ok(!/\son[a-z]+\s*=/i.test(html), "no onload= or other handler");
     assert.ok(!/cdn\.quilljs\.com/.test(html), "Quill's stylesheet comes from the bundle");
 });
+
+test("every image on the landing page has alt text, empty when it is decoration", () => {
+    const store = createStore(rootReducer, applyMiddleware(thunk));
+    const html = renderToStaticMarkup(
+        React.createElement(Provider, { store },
+            React.createElement(MemoryRouter, null, React.createElement(Home)))
+    );
+    const images = html.match(/<img[^>]*>/g) || [];
+
+    assert.ok(images.length > 0);
+    for (const img of images) assert.match(img, /alt="/, img);
+    assert.match(html, /<img[^>]*alt="noteworthy home"/, "the logo is the home link's only content");
+});
+
+test("with reduced motion, the headline shows whole instead of typing itself out", () => {
+    const render = () => {
+        const store = createStore(rootReducer, applyMiddleware(thunk));
+        return renderToStaticMarkup(
+            React.createElement(Provider, { store },
+                React.createElement(MemoryRouter, null, React.createElement(Home)))
+        );
+    };
+
+    window.matchMedia = (query) => ({ matches: query === "(prefers-reduced-motion: reduce)" });
+    try {
+        const html = render();
+        assert.match(html, /<div class="home__h1--left">Notes<br\/>worthy<br\/>for any moment\.<\/div>/);
+        assert.doesNotMatch(html, /class="Typist/);
+    } finally {
+        delete window.matchMedia;
+    }
+
+    assert.match(render(), /class="Typist home__h1--left"/, "typed out when motion is fine");
+});
