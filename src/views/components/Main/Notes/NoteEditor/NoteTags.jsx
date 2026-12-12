@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { NavLink } from "react-router-dom";
 
 // The name to send when someone types a tag and presses Enter, or null when
 // there is nothing to send: a blank box, or a tag the note already has.
@@ -25,7 +26,9 @@ const NoteTags = ({ tags, onAdd, onRemove }) => {
             <ul className="noteEditor__tags--list">
                 {tags.map((tag) => (
                     <li className="noteEditor__link--tags" key={tag.id}>
-                        {tag.name}
+                        <NavLink to={`/main/tags/${tag.id}/notes`} className="noteEditor__tags--name">
+                            {tag.name}
+                        </NavLink>
                         <button
                             type="button"
                             className="noteEditor__tags--remove"

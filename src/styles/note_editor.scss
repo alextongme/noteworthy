@@ -269,6 +269,16 @@ $radius-sm: 6px;
     font-family: $font-sans;
 }
 
+// A tag's name opens every note with that tag.
+.noteEditor__tags--name {
+    color: inherit;
+    text-decoration: none;
+
+    &:hover {
+        text-decoration: underline;
+    }
+}
+
 .noteEditor__tags--remove {
     display: inline-flex;
     align-items: center;
