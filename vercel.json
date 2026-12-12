@@ -5,8 +5,7 @@
   "outputDirectory": "dist",
   "rewrites": [
     { "source": "/api/(.*)", "destination": "/api" },
-    { "source": "/healthz", "destination": "/api" },
-    { "source": "/((?!.*\\.).*)", "destination": "/index.html" }
+    { "source": "/healthz", "destination": "/api" }
   ],
   "headers": [
     {
