@@ -1,156 +1,67 @@
 import React from "react";
 import { NavLink } from 'react-router-dom';
-import NoteItemsContainer from '../NoteItems/NoteItemsContainer';
 import DropdownContainer from '../../Dropdown/DropdownContainer';
 import * as ComUtil from '../../../utils/utils';
 
+// One notebook card. The name's link covers the card and opens the
+// notebook's notes; the actions button sits above it with rename and delete.
 class NotebookItem extends React.Component {
     constructor(props) {
         super(props);
-        this.state = {
-            expanded: false,
-            expandButton: "fas fa-chevron-circle-right",
-            dropdown: false,
-        }
-        this.cssName = props.cssName;
-        this.openDropdown = props.openDropdown;
-        this.currentUser = Object.values(props.users)[0];
+        this.state = { dropdown: false };
 
-        this.time = this.time.bind(this);
-        this.noteItems = this.noteItems.bind(this);
-        this.toggleNoteIndex = this.toggleNoteIndex.bind(this);
-        this.dropdown = this.dropdown.bind(this);
         this.toggleDropdown = this.toggleDropdown.bind(this);
         this.toggleNextDropdown = this.toggleNextDropdown.bind(this);
     }
 
-
-    time() {
-        const timestamp = ComUtil.time(this.props.notebook.updated_at);
-        return (
-            <td className="notebooks__tableCol">
-                {timestamp}
-            </td>)
+    // Closes the menu when a menu item opens the rename modal.
+    toggleNextDropdown() {
+        this.setState((state) => ({ dropdown: !state.dropdown }));
     }
 
-    ////// showing/hiding notes
-    noteItems() {
-        if(this.state.expanded === true) {
-            return (
-                <NoteItemsContainer notebook={this.props.notebook} cssName={this.cssName} />
-            );
-        }
-    }
-
-    
-    toggleNoteIndex(){
-        if (this.state.expanded == true){
-            this.setState({
-                expanded: false,
-                expandButton: "fas fa-chevron-circle-right"
-            });
-        } else {
-            this.setState({
-                expanded: true,
-                expandButton: "fas fa-chevron-circle-down"
-            });
-        }
-    }
-
-
-    
-    ////////////////////////////////////////////////// showing hiding dropdown
-    
-    toggleNextDropdown(){
-        if (this.state.dropdown == true){
-            this.setState({
-                dropdown: false,
-            });
-        } else {
-            this.setState({
-                dropdown: true,
-            });
-        }
-    }
-        
-    dropdown() {
-        if(this.state.dropdown === true) {
-            return (
-                <DropdownContainer
-                    toggleDropdown={this.toggleDropdown}
-                    toggleNextDropdown={this.toggleNextDropdown}
-                    notebookId={this.props.notebook.id} 
-
-                    />
-            );
-        }
-    }
-
-    toggleDropdown(){
-        if (this.state.dropdown == true){
-            this.props.editNotebookId(null);
-            this.setState({
-                dropdown: false,
-            });
-        } else {
-            this.props.editNotebookId(this.props.notebook.id);
-            this.setState({
-                dropdown: true,
-            });
-        }
+    toggleDropdown() {
+        this.props.editNotebookId(this.state.dropdown ? null : this.props.notebook.id);
+        this.setState((state) => ({ dropdown: !state.dropdown }));
     }
 
     render() {
+        const { notebook } = this.props;
+        const count = notebook.note_ids.length;
+
         return (
-            <>
-                <tr className={this.cssName}>
-                    <td
-                        className="notebooks__tableCol">
+            <div className={`cardGrid__card cardGrid__card--${notebook.id % 8}`}>
+                <NavLink
+                    to={`/main/notebooks/${notebook.id}/notes`}
+                    className="cardGrid__link">
+                    {notebook.name}
+                </NavLink>
+
+                <p className="cardGrid__meta">
+                    {count} {count === 1 ? 'note' : 'notes'} · updated {ComUtil.time(notebook.updated_at)}
+                </p>
+
+                <section className="cardGrid__footer">
+                    <div className="notebooks__actions">
                         <button
                             type="button"
-                            className="notebooks__expand"
-                            aria-expanded={this.state.expanded}
-                            aria-label={`Show the notes in ${this.props.notebook.name}`}
-                            onClick={this.toggleNoteIndex}>
-                            <i className={this.state.expandButton} aria-hidden="true" />
-                        </button>
-                        <NavLink
-                            to={`/main/notebooks/${this.props.notebook.id}/notes`}
-                            className="notebooks__links">
-                            {this.props.notebook.name}
-                        </NavLink>
-                    </td>
-
-                    <td
-                        className="notebooks__tableCol">
-                        {ComUtil.displayName(this.currentUser)}
-                    </td>
-
-                    {this.time()}
-
-                    <td
-                        className="notebooks__tableCol">
-                        Only you
-                    </td>
-
-                    <td
-                        className="notebooks__tableCol">
-                        <button
-                            type="button"
-                            className="notebooks__actions"
+                            className="cardGrid__icon"
                             aria-haspopup="true"
                             aria-expanded={this.state.dropdown}
-                            aria-label={`Actions for ${this.props.notebook.name}`}
+                            aria-label={`Actions for ${notebook.name}`}
+                            title="Rename or delete"
                             onClick={this.toggleDropdown}>
                             <i className="fas fa-ellipsis-h" aria-hidden="true" />
                         </button>
-                        {this.dropdown()}
-                    </td>
-                </tr>
-                
-                {this.noteItems()}
-            </>
-        )
+                        {this.state.dropdown && (
+                            <DropdownContainer
+                                toggleDropdown={this.toggleDropdown}
+                                toggleNextDropdown={this.toggleNextDropdown}
+                                notebookId={notebook.id} />
+                        )}
+                    </div>
+                </section>
+            </div>
+        );
     }
 }
 

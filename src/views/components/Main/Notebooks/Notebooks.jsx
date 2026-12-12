@@ -5,79 +5,36 @@ import { openModal } from '../../../../state/actions/modal';
 import { fetchNotebooks } from '../../../../state/actions/notebook';
 import { fetchNotes } from '../../../../state/actions/note';
 
+// Laid out like the Tags view: one card per notebook (card_grid.scss).
 const Notebooks = () => {
-    // map state and dispatch
     const dispatch = useDispatch();
     useEffect(() => {
         dispatch(fetchNotebooks());
         dispatch(fetchNotes());
     }, []);
 
-    const notebooksObj = useSelector(state => state.entities.notebooks);
-    const notebooks = Object.values(notebooksObj);
-
-    const notebookItems = notebooks.map((notebook, idx) => {
-        let className;
-        if(idx % 2 == 0) {
-            className = "notebooks__tableRow notebooks__tableRow--even";
-        } else {
-            className = "notebooks__tableRow notebooks__tableRow--odd";
-        }
-        return (
-            <NotebookItemContainer key={notebook.id} notebook={notebook} cssName={className} />
-        );
-    });
+    const notebooks = useSelector(state => Object.values(state.entities.notebooks));
 
     return (
-        <div className="notebooks">
-            <header className="notebooks__header">
-                <h1 className="notebooks__h1--title">Notebooks</h1>
-                
-                    {/* search functionality */}
-                    {/* <input className="notebooks__search" placeholder="search for notebooks" /> */}
+        <div className="cardGrid">
+            <section className="cardGrid__header">
+                <i className="fas fa-book cardGrid__header--icon" aria-hidden="true"></i>
+                <h2 className="universal__h2">Notebooks</h2>
+                <button
+                    type="button"
+                    className="notebooks__button--add"
+                    onClick={() => dispatch(openModal("Create notebook"))}>
+                    <i className="fas fa-plus" aria-hidden="true" /> New notebook
+                </button>
+            </section>
 
-            </header>
-            <section className="notebooks__section--bottom">
-                <nav className="notebooks__nav">
-                    <h2 className="notebooks__h2--title">My notebook list</h2>
-
-                    <button
-                        className="notebooks__button--add"
-                        onClick={() => dispatch(openModal("Create notebook"))}>
-                        <i className="fas fa-plus" /> New notebook
-                    </button>
-
-                </nav>
-                <div className="notebooks__tableContainer">
-                    <table className="notebooks__table">
-                        <tbody className="notebooks__tableBody">
-                            <tr className="notebooks__tableRow--header">
-                                <th className="notebooks__tableCol--header">
-                                    NAME
-                                </th>
-                                <th className="notebooks__tableCol--header">
-                                    CREATED BY
-                                </th>
-                                <th className="notebooks__tableCol--header">
-                                    UPDATED AT
-                                </th>
-                                <th className="notebooks__tableCol--header">
-                                    SHARED WITH
-                                </th>
-                                <th className="notebooks__tableCol--header">
-                                    ACTIONS
-                                </th>
-                            </tr>
-                                {notebookItems}
-                                
-                        </tbody>
-                    </table>
-                </div>
+            <section className="cardGrid__grid">
+                {notebooks.map((notebook) => (
+                    <NotebookItemContainer key={notebook.id} notebook={notebook} />
+                ))}
             </section>
         </div>
     );
-            }
-    
-// };
+};
 
 export default Notebooks;

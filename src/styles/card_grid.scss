@@ -1,5 +1,5 @@
 // ============================================
-// TAGS VIEW
+// CARD GRID: the Tags and Notebooks views
 // ============================================
 $bg-dark: #263238;
 $bg-dark-secondary: #2c3940;
@@ -14,8 +14,8 @@ $text-inverse-muted: rgba(253, 246, 228, 0.6);
 $font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 $radius-lg: 16px;
 
-// Tag palette
-$tag-colors: (
+// Card palette
+$card-colors: (
     0: #01A82D,
     1: #e17055,
     2: #F5B625,
@@ -26,7 +26,7 @@ $tag-colors: (
     7: #FDF6E4,
 );
 
-.tags {
+.cardGrid {
     grid-column: 2 / 4;
     grid-row: 1 / 2;
     background-color: $bg-dark;
@@ -35,7 +35,7 @@ $tag-colors: (
     overflow-y: auto;
 }
 
-.tags__header {
+.cardGrid__header {
     width: 100%;
     grid-row: 1 / 2;
     display: flex;
@@ -47,22 +47,24 @@ $tag-colors: (
     padding: 0 32px;
 }
 
-.tags__header--icon {
+.cardGrid__header--icon {
     margin-right: 12px;
     font-size: 24px;
 }
 
-.tags__grid {
+.cardGrid__grid {
     grid-row: 2 / 3;
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    // A few cards stay together at the top instead of spreading down the page
+    align-content: start;
     gap: 20px;
     padding: 0 32px 32px;
 }
 
-// The whole card opens the tag: the name's link stretches over it, and the
+// The whole card opens the tag or notebook: the name's link stretches over it, and the
 // delete button sits above that.
-.tag__container {
+.cardGrid__card {
     position: relative;
     height: 240px;
     background: rgba(255, 255, 255, 0.03);
@@ -79,16 +81,16 @@ $tag-colors: (
 
 // A card flashes its own color when a mouse is over it, and the same when
 // the keyboard is on its link. Flat: no lift, no shadow (guide rules 2 and 3).
-@mixin tag-card-active {
+@mixin card-active {
     @media (hover: hover) and (pointer: fine) {
         &:hover { @content; }
     }
-    &:has(.tag__link:focus-visible) { @content; }
+    &:has(.cardGrid__link:focus-visible) { @content; }
 }
 
-@each $num, $color in $tag-colors {
-    .tag__container--#{$num} {
-        @include tag-card-active {
+@each $num, $color in $card-colors {
+    .cardGrid__card--#{$num} {
+        @include card-active {
             background: $color;
             border-color: $color;
             color: white !important;
@@ -97,13 +99,13 @@ $tag-colors: (
 }
 
 // White text is unreadable on the cream card.
-.tag__container--7 {
-    @include tag-card-active {
+.cardGrid__card--7 {
+    @include card-active {
         color: #2d3436 !important;
     }
 }
 
-.tag__link {
+.cardGrid__link {
     grid-row: 1 / 2;
     font-family: $font-sans;
     font-size: 36px;
@@ -123,7 +125,7 @@ $tag-colors: (
     }
 }
 
-.tag__numOfItems {
+.cardGrid__meta {
     grid-row: 2 / 3;
     align-self: center;
     font-family: $font-sans;
@@ -132,7 +134,7 @@ $tag-colors: (
     font-weight: 500;
 }
 
-.tag__footer--container {
+.cardGrid__footer {
     grid-row: 3 / 4;
     width: 100%;
     display: flex;
@@ -140,7 +142,7 @@ $tag-colors: (
     align-self: flex-end;
 }
 
-.tag__icon {
+.cardGrid__icon {
     @include bare-button;
     position: relative;
     z-index: 1;
@@ -155,16 +157,16 @@ $tag-colors: (
 }
 
 @media (max-width: 900px) {
-    .tags__header {
+    .cardGrid__header {
         padding: 0 16px;
     }
 
-    .tags__grid {
+    .cardGrid__grid {
         grid-template-columns: 1fr;
         padding: 0 16px 16px;
     }
 
-    .tag__container {
+    .cardGrid__card {
         height: 180px;
         padding: 20px;
     }
