@@ -4,7 +4,7 @@
     <title>Notes worthy for any moment - Document Your Thoughts & Your Life with Noteworthy</title>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Noteworthy is a free note-taking app: a rich-text editor with notebooks, tags, autosave and a dark mode. Press DEMO to try it without signing up.">
+    <meta name="description" content="Noteworthy is a free note-taking app by Alex Tong: a rich-text editor with notebooks, tags, autosave and a dark mode. Press DEMO to try it without signing up.">
     <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preconnect" href="https://kit.fontawesome.com" crossorigin>
@@ -19,13 +19,36 @@
     <meta property="og:description" content="A free note-taking app: a rich-text editor with notebooks, tags, autosave and a dark mode. Press DEMO to try it without signing up.">
     <meta name="author" content="Alex Tong">
     <meta property="og:url" content="https://noteworthy.alextong.me/">
+    <link rel="canonical" href="https://noteworthy.alextong.me/">
     <meta property="og:site_name" content="noteworthy">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+    <!-- Names the author for search engines and AI tools that read the HTML
+         without running the app. The @id is the Person on alextong.me, so
+         this site counts toward that one person. A data block never runs,
+         so script-src does not apply to it. -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "noteworthy",
+      "url": "https://noteworthy.alextong.me/",
+      "description": "A free note-taking app: a rich-text editor with notebooks, tags, autosave and a dark mode.",
+      "author": {
+        "@type": "Person",
+        "@id": "https://alextong.me/#person",
+        "name": "Alex Tong",
+        "url": "https://alextong.me"
+      }
+    }
+    </script>
 
     <script src="https://kit.fontawesome.com/4430340848.js" crossorigin="anonymous" defer></script>
   </head>
   <body>
     <div id="root"></div>
+    <noscript>
+      <p>noteworthy is a note-taking app built by Alex Tong, and it needs JavaScript to run. <a href="https://alextong.me/work?utm_source=github&amp;utm_medium=bio&amp;utm_campaign=evergreen&amp;utm_content=footer">See Alex Tong's work</a>.</p>
+    </noscript>
   </body>
 </html>

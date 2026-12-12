@@ -83,11 +83,27 @@ test("index.html points shares at the live site with a correct image", () => {
 test("index.html has no inline script or event handler, which script-src would block", () => {
     const html = fs.readFileSync(path.join(__dirname, "..", "src", "index.html"), "utf8");
 
-    const scripts = [...html.matchAll(/<script\b[^>]*>/g)].map((m) => m[0]);
+    // A JSON-LD data block never runs, so script-src does not apply to it.
+    const code = html.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, "");
+    const scripts = [...code.matchAll(/<script\b[^>]*>/g)].map((m) => m[0]);
     scripts.forEach((tag) => assert.match(tag, /\ssrc="https:\/\/kit\.fontawesome\.com\//, tag));
-    assert.ok(!/<script\b[^>]*>[^<\s]/.test(html), "no inline script body");
+    assert.ok(!/<script\b[^>]*>[^<\s]/.test(code), "no inline script body");
     assert.ok(!/\son[a-z]+\s*=/i.test(html), "no onload= or other handler");
     assert.ok(!/cdn\.quilljs\.com/.test(html), "Quill's stylesheet comes from the bundle");
+});
+
+test("index.html credits Alex Tong and alextong.me before the app runs", () => {
+    const html = fs.readFileSync(path.join(__dirname, "..", "src", "index.html"), "utf8");
+
+    assert.match(html, /<meta name="description" content="[^"]*by Alex Tong[^"]*">/);
+    assert.match(html, /<link rel="canonical" href="https:\/\/noteworthy\.alextong\.me\/">/);
+    const block = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+    assert.ok(block, "a JSON-LD block");
+    const data = JSON.parse(block[1]);
+    assert.equal(data.url, "https://noteworthy.alextong.me/");
+    assert.equal(data.author["@id"], "https://alextong.me/#person", "the same Person as alextong.me");
+    assert.equal(data.author.name, "Alex Tong");
+    assert.match(html, /<noscript>[\s\S]*href="https:\/\/alextong\.me\/work\?[^"]*"[\s\S]*<\/noscript>/);
 });
 
 test("every image on the landing page has alt text, empty when it is decoration", () => {
