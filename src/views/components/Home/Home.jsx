@@ -42,12 +42,14 @@ export default function Home() {
         function handleKeyDown(e) {
             const container = snapRef.current;
             if (!container || isTypingTarget(e.target)) return;
-            const vh = window.innerHeight;
-            if (e.key === 'ArrowDown' || e.key === 's' || e.key === 'S') {
-                container.scrollBy({ top: vh, behavior: 'smooth' });
-            } else if (e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W') {
-                container.scrollBy({ top: -vh, behavior: 'smooth' });
-            }
+            const down = e.key === 'ArrowDown' || e.key === 's' || e.key === 'S';
+            const up = e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W';
+            if (!down && !up) return;
+            // Go to the next or previous section's top, wherever free scrolling left off
+            const containerTop = container.getBoundingClientRect().top;
+            const offsets = Array.from(container.children, (s) => s.getBoundingClientRect().top - containerTop);
+            const offset = down ? offsets.find((o) => o > 1) : offsets.filter((o) => o < -1).pop();
+            if (offset !== undefined) container.scrollBy({ top: offset, behavior: 'smooth' });
         }
         window.addEventListener('keydown', handleKeyDown);
         return () => window.removeEventListener('keydown', handleKeyDown);
