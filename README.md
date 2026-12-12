@@ -110,4 +110,4 @@ Pull requests are welcome. For a major change, please open an issue first.
 
 ---
 
-Built by [Alex Tong](https://alextong.me/?utm_source=github&utm_medium=bio&utm_campaign=evergreen&utm_content=footer). [Email](mailto:alextongme@gmail.com) · [LinkedIn](https://linkedin.com/in/alextongme)
+Built by [Alex Tong](https://alextong.me/?utm_source=github&utm_medium=bio&utm_campaign=evergreen&utm_content=footer). [Email](mailto:alextongme@gmail.com) · [LinkedIn](https://www.linkedin.com/in/alextongme)
