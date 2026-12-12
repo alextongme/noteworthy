@@ -4,9 +4,12 @@ set -o errexit
 
 npm run build
 
-# Copy public assets (images, fonts) into dist/, which Vercel serves from its CDN
+# Copy public assets (images, fonts, robots.txt, sitemap.xml) into dist/, which
+# Vercel serves from its CDN. A file in dist/ is served as itself; without
+# these two, /robots.txt and /sitemap.xml came back as the app's HTML page.
 cp -r public/images dist/images
 cp -r public/fonts dist/fonts
+cp public/robots.txt public/sitemap.xml dist/
 
 # Database schema + seed. bin/migrate.js runs only for production builds.
 node bin/migrate.js

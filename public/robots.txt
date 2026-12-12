@@ -1,1 +1,5 @@
-# See http://www.robotstxt.org/robotstxt.html for documentation on how to use the robots.txt file
+# noteworthy is one page; the app's own addresses live after the # (HashRouter).
+User-agent: *
+Allow: /
+
+Sitemap: https://noteworthy.alextong.me/sitemap.xml
