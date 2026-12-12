@@ -3,32 +3,31 @@
   "framework": null,
   "buildCommand": "bash bin/vercel-build.sh",
   "outputDirectory": "dist",
-  "rewrites": [
-    { "source": "/api/(.*)", "destination": "/api" },
-    { "source": "/healthz", "destination": "/api" }
-  ],
-  "headers": [
+  "routes": [
     {
-      "source": "/(.*)",
-      "headers": [
-        { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "X-Frame-Options", "value": "DENY" },
-        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
-        { "key": "Content-Security-Policy", "value": "script-src 'self' https://kit.fontawesome.com https://ka-f.fontawesome.com; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; form-action 'self'" },
-        { "key": "Strict-Transport-Security", "value": "max-age=31536000" }
-      ]
+      "src": "/(.*)",
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Referrer-Policy": "strict-origin-when-cross-origin",
+        "Content-Security-Policy": "script-src 'self' https://kit.fontawesome.com https://ka-f.fontawesome.com; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; form-action 'self'",
+        "Strict-Transport-Security": "max-age=31536000"
+      },
+      "continue": true
     },
     {
-      "source": "/(.*)\\.(js|css)",
-      "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
-      ]
+      "src": "/(.*)\\.(js|css)",
+      "headers": { "Cache-Control": "public, max-age=31536000, immutable" },
+      "continue": true
     },
     {
-      "source": "/(images|fonts)/(.*)",
-      "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=604800" }
-      ]
-    }
+      "src": "/(images|fonts)/(.*)",
+      "headers": { "Cache-Control": "public, max-age=604800" },
+      "continue": true
+    },
+    { "handle": "filesystem" },
+    { "src": "/api/(.*)", "dest": "/api" },
+    { "src": "/healthz", "dest": "/api" },
+    { "src": "/(.*)", "status": 404, "dest": "/404.html" }
   ]
 }
