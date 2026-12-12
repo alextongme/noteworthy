@@ -50,7 +50,7 @@ noteworthy started as a clone of [Evernote](https://www.evernote.com) and became
 Autosave is the part that had to be right, because a lost note is the one thing a note app can't do. Each open note gets a `NoteSaver` ([`src/state/util/noteSaver.js`](./src/state/util/noteSaver.js)):
 
 - **One save in flight at a time.** Text typed while a save is on its way waits for it, so an older save can never land after a newer one. Nothing counts as saved until the server says so.
-- **Retries for a sleeping server.** Render's free plan answers 502 for about 30 seconds while it wakes, so a failed save is retried after 5, 10 and 20 seconds before the editor reports an error.
+- **Retries for a failed save.** A save that fails on the network, hits the rate limit or gets a server error is retried after 5, 10 and 20 seconds before the editor reports an error, so a dropped connection or a brief outage doesn't lose the edit. It was built for Render's free plan, which answered 502 for about 30 seconds while it woke.
 - **Saving on close.** When the tab is hidden or closed, unsaved text goes out as a `keepalive` request, which can outlive the page. Browsers refuse keepalive bodies past 64 KB in total, so if a bigger save is still on its way, the page asks before it closes.
 
 ## Built with
