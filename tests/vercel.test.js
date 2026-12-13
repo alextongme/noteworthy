@@ -102,11 +102,10 @@ test("a form-encoded body is ignored, so a form on another site can't create any
 });
 
 test("vercel.json sends the same security headers as Express", () => {
-    const all = vercelConfig.headers.find((rule) => rule.source === "/(.*)");
-    const header = (key) => {
-        const found = all.headers.find((h) => h.key === key);
-        return found && found.value;
-    };
+    // vercel.json uses "routes" (headers are a key→value object on the rule),
+    // not the "headers" list, because routes and headers can't be mixed.
+    const all = vercelConfig.routes.find((rule) => rule.src === "/(.*)" && rule.headers);
+    const header = (key) => all.headers[key];
 
     assert.equal(header("Content-Security-Policy"), CSP);
     assert.equal(header("X-Content-Type-Options"), "nosniff");
