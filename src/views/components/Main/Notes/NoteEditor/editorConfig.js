@@ -14,6 +14,34 @@ export const FORMATS = [
     'link', 'image', 'video'
 ];
 
+// What each toolbar control does, shown on hover. Keyed by the format Quill
+// names the control after (its ql-* class), then by the button's value where
+// one format has several buttons.
+export const TOOLBAR_TITLES = {
+    header: 'Heading',
+    font: 'Font',
+    size: 'Text size',
+    bold: 'Bold',
+    italic: 'Italic',
+    underline: 'Underline',
+    strike: 'Strikethrough',
+    blockquote: 'Quote',
+    'code-block': 'Code block',
+    list: { ordered: 'Numbered list', bullet: 'Bullet list', check: 'Checklist' },
+    indent: { '-1': 'Decrease indent', '+1': 'Increase indent' },
+    color: 'Text color',
+    background: 'Highlight color',
+    link: 'Insert link',
+    image: 'Insert image',
+    video: 'Embed video',
+    clean: 'Clear formatting',
+};
+
+export const toolbarTitle = (format, value) => {
+    const title = TOOLBAR_TITLES[format];
+    return typeof title === 'object' ? title[value] : title;
+};
+
 // The note's words, counted from Quill's plain text.
 export const countWords = (text) => (String(text || '').match(/\S+/g) || []).length;
 

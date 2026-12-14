@@ -3,7 +3,7 @@ import ReactQuill from 'react-quill';
 import {NavLink} from 'react-router-dom';
 import NoteTags from './NoteTags';
 import SlashMenu from './SlashMenu';
-import { FORMATS, countWords } from './editorConfig';
+import { FORMATS, TOOLBAR_TITLES, countWords, toolbarTitle } from './editorConfig';
 import PortfolioLinks from '../../../utils/PortfolioLinks';
 import NoteSaver from '../../../../../state/util/noteSaver';
 
@@ -117,9 +117,24 @@ class NoteEditor extends React.Component {
         // Quill exists only once ReactQuill has mounted; the "/" menu needs it.
         const editor = this.quill.current.getEditor();
         this.setState({ words: countWords(editor.getText()), editor });
+        this.titleToolbar(editor.getModule('toolbar').container);
         window.addEventListener('beforeunload', this.confirmLeave);
         window.addEventListener('pagehide', this.flush);
         document.addEventListener('visibilitychange', this.flushOnHide);
+    }
+
+    // Quill's buttons are bare icons, so each gets a title: the browser shows
+    // it on hover and a screen reader reads it as the button's name. A picker
+    // (heading, font, size, colors) gets it on the label that opens it.
+    titleToolbar(toolbar) {
+        toolbar.querySelectorAll('button, .ql-picker').forEach((control) => {
+            const format = [...control.classList]
+                .map((name) => name.replace(/^ql-/, ''))
+                .find((name) => name in TOOLBAR_TITLES);
+            const title = format && toolbarTitle(format, control.value);
+            const target = control.matches('.ql-picker') ? control.querySelector('.ql-picker-label') : control;
+            if (title && target) target.title = title;
+        });
     }
 
     componentWillUnmount() {
