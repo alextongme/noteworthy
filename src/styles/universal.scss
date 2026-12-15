@@ -131,7 +131,7 @@ select,
     padding: 12px 28px;
     border: none;
     border-radius: $radius-md;
-    transition: background-color $transition-fast;
+    transition: background-color $transition-fast, color $transition-fast;
     letter-spacing: 0.02em;
     cursor: pointer;
     display: inline-flex;
