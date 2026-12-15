@@ -9,6 +9,10 @@
     transition: grid-template-columns 0.4s cubic-bezier(0.4, 0, 0.2, 1);
     overflow: hidden;
     position: relative;
+
+    @media (prefers-reduced-motion: reduce) {
+        transition: none;
+    }
 }
 
 // The collapse button at the foot of the sidebar shrinks it to its icons.

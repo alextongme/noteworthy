@@ -49,11 +49,11 @@ export default function Home() {
             const containerTop = container.getBoundingClientRect().top;
             const offsets = Array.from(container.children, (s) => s.getBoundingClientRect().top - containerTop);
             const offset = down ? offsets.find((o) => o > 1) : offsets.filter((o) => o < -1).pop();
-            if (offset !== undefined) container.scrollBy({ top: offset, behavior: 'smooth' });
+            if (offset !== undefined) container.scrollBy({ top: offset, behavior: reduceMotion ? 'auto' : 'smooth' });
         }
         window.addEventListener('keydown', handleKeyDown);
         return () => window.removeEventListener('keydown', handleKeyDown);
-    }, []);
+    }, [reduceMotion]);
 
     // State vars
     const [password, setPassword] = useState('');
