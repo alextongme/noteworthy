@@ -3,6 +3,7 @@ import { NavLink, useHistory, useRouteMatch } from 'react-router-dom';
 import {matchPath} from 'react-router';
 import { useDispatch, useSelector } from "react-redux";
 import * as ComUtil from '../../utils/utils';
+import { ALEX_TONG, RHINO } from '../../utils/PortfolioLinks';
 
 import { logout } from '../../../../state/actions/session';
 import { openModal } from '../../../../state/actions/modal';
@@ -179,6 +180,15 @@ const Sidebar = ({ mobileOpen = false, onCloseMobile = () => {} }) => {
                 {notebookSelector()}
 
                 {darkModeLink()}
+
+            {/* The way back to alextong.me from every signed-in screen; the
+                footer rhino shows only on the landing page and in an open note. */}
+            <a href={ALEX_TONG} target="_blank" rel="noopener" className="sidebar__navlink">
+                <svg className="sidebar__icons sidebar__rhino" viewBox="-20 -117 450 450" aria-hidden="true" focusable="false">
+                    <path fill="#EF5B2A" fillRule="evenodd" d={RHINO} />
+                </svg>
+                <span className="sidebar__titles">alextong.me</span>
+            </a>
 
             <button type="button" className="sidebar__navlink" onClick={ () => dispatch(logout()) }>
                 <i className="fas fa-sign-out-alt sidebar__icons" aria-hidden="true" />

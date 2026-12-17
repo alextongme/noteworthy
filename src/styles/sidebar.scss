@@ -137,6 +137,12 @@ $radius-sm: 6px;
     object-fit: cover;
 }
 
+// The alextong.me rhino, sized like the Font Awesome icons beside it.
+.sidebar__rhino {
+    width: 26px;
+    height: 26px;
+}
+
 .sidebar__titles {
     grid-column: 2 / 3;
     font-size: 14px;
